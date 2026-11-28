@@ -417,11 +417,13 @@ def main(argv=None) -> None:
     sub.add_parser("refresh")
     sub.add_parser("tiktok")
     sub.add_parser("tiktok-check")
+    sub.add_parser("tiktok-cleanup")
     args = ap.parse_args(argv)
     cfg = Config.load()
     {"check": cmd_check, "plan": cmd_plan, "publish": cmd_publish,
      "reply": cmd_reply, "tour": cmd_tour, "sync": cmd_sync, "refresh": cmd_refresh,
-     "tiktok": lambda c, a: tiktok.sync(c, notify), "tiktok-check": lambda c, a: tiktok.check(c)}[args.cmd](cfg, args)
+     "tiktok": lambda c, a: tiktok.sync(c, notify), "tiktok-check": lambda c, a: tiktok.check(c),
+     "tiktok-cleanup": lambda c, a: tiktok.cleanup(c, notify)}[args.cmd](cfg, args)
 
 
 if __name__ == "__main__":

@@ -172,6 +172,32 @@ def sync(cfg, notify) -> None:
     notify(cfg, ["### טיקטוק – תוזמן ב-Buffer", *lines])
 
 
+def cleanup(cfg, notify) -> None:
+    """Delete scheduled TikTok posts in Buffer that have no caption and were not created by the agent."""
+    key = os.getenv("BUFFER_API_KEY", "")
+    if not key:
+        raise SystemExit("חסר הסוד BUFFER_API_KEY")
+    buf = Buffer(key)
+    ch = buf.tiktok_channel()
+    ours = {p.get("buffer_id") for p in load() if p.get("buffer_id")}
+    q = """query($i: PostsInput!) { posts(input: $i, first: 50) { edges { node { id text dueAt status } } } }"""
+    nodes = [e["node"] for e in buf.gql(q, {"i": {"organizationId": ch["org"],
+             "filter": {"channelIds": [ch["id"]], "status": ["scheduled"]}}})["posts"]["edges"]]
+    lines = []
+    for n in nodes:
+        if n["id"] in ours or (n.get("text") or "").strip():
+            continue
+        d = buf.gql("""mutation($i: DeletePostInput!) { deletePost(input: $i) {
+                       ... on DeletePostSuccess { __typename } ... on VoidMutationError { message } } }""",
+                    {"i": {"id": n["id"]}})["deletePost"]
+        ok = d.get("__typename") == "DeletePostSuccess"
+        lines.append(f"- {'🗑️ נמחק' if ok else '❌ לא נמחק'} פוסט בלי כיתוב שתוזמן ל-{n.get('dueAt')} ({n['id']}) {d.get('message','')}")
+    print("\n".join(lines) or "לא נמצאו פוסטים מיותרים.")
+    print(f"נשארו מתוזמנים: {len(nodes) - sum('נמחק' in l and '❌' not in l for l in lines)}")
+    if lines:
+        notify(cfg, ["### טיקטוק – ניקוי Buffer", *lines])
+
+
 def check(cfg) -> None:
     key = os.getenv("BUFFER_API_KEY", "")
     if not key:
