@@ -399,6 +399,9 @@ def cmd_refresh(cfg: Config, _args) -> None:
     print(f"הטוקן חודש, בתוקף לעוד {days} ימים.")
 
 
+from . import tiktok  # noqa: E402
+
+
 def main(argv=None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ap = argparse.ArgumentParser(prog="agent")
@@ -412,10 +415,13 @@ def main(argv=None) -> None:
     t.add_argument("--days", type=int, default=2, help="כמה ימים קדימה לבדוק בלוח")
     sub.add_parser("sync")
     sub.add_parser("refresh")
+    sub.add_parser("tiktok")
+    sub.add_parser("tiktok-check")
     args = ap.parse_args(argv)
     cfg = Config.load()
     {"check": cmd_check, "plan": cmd_plan, "publish": cmd_publish,
-     "reply": cmd_reply, "tour": cmd_tour, "sync": cmd_sync, "refresh": cmd_refresh}[args.cmd](cfg, args)
+     "reply": cmd_reply, "tour": cmd_tour, "sync": cmd_sync, "refresh": cmd_refresh,
+     "tiktok": lambda c, a: tiktok.sync(c, notify), "tiktok-check": lambda c, a: tiktok.check(c)}[args.cmd](cfg, args)
 
 
 if __name__ == "__main__":
