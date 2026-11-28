@@ -178,9 +178,13 @@ posts:
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #בילוילדים #קרקס #רילס'
   idea: רילס AI חדש – ג׳אגלינג, בסקולה, טיסו
   approved: true
-  status: scheduled
+  status: published
   ai_generated: true
   image_prompt: 'Colorful festive digital illustration in a magical circus style: a little illustrated girl in a cozy nightgown, seen from behind, stands in a dreamy night scene looking up at a giant glowing dreamcatcher. Shimmering golden and violet feathers drift away from it into a starry purple sky. Behind her is a red-and-gold striped circus tent glowing with string lights, a distant Ferris wheel, floating balloons and sparkling purple crystals. Warm gold and deep purple palette, velvet red curtains framing the scene, ornate golden frame feeling, whimsical storybook atmosphere. Portrait composition, bold focal point that stands out in a feed. No text, no letters, no logos, no real people, no famous characters. Clearly an artistic illustration, not a photograph.'
+  ig_id: '18106371170051230'
+  published_at: 2026-11-28T19:02+02:00
+  story_id: '17935693128162679'
+  fb_id: '1004307428891170'
 - date: '2026-11-29'
   time: '10:00'
   media:
