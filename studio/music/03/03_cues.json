@@ -1,0 +1,63 @@
+{
+ "reel": "03",
+ "length_s": 10.3,
+ "gain_applied_db": 0.6,
+ "mix_ref": {
+  "I_LUFS": -14.0,
+  "TP_dBTP": -1.5
+ },
+ "stem_rms_vs_voice_music_db": {
+  "sfx": -18.7,
+  "applause": -24.3,
+  "room": -34.1
+ },
+ "events": [
+  {
+   "type": "whoosh",
+   "t": 0.55,
+   "gain_db": 0
+  },
+  {
+   "type": "whoosh",
+   "t": 2.86,
+   "gain_db": -6
+  },
+  {
+   "type": "hit",
+   "t": 2.86,
+   "gain_db": -9
+  },
+  {
+   "type": "subhit",
+   "t": 5.97,
+   "gain_db": -10
+  },
+  {
+   "type": "puff",
+   "t": 7.3,
+   "gain_db": -7
+  },
+  {
+   "type": "hit",
+   "t": 8.19,
+   "gain_db": -8
+  },
+  {
+   "type": "sparkle",
+   "t": 8.19,
+   "gain_db": -14
+  }
+ ],
+ "applause": [
+  {
+   "cut": "applause_tail_logo_3.8s",
+   "t": 8.1,
+   "gain_db": -19
+  }
+ ],
+ "notes": [
+  "ducking before the 6.86 cut is not possible on the combined narrator+music track; the natural dip before D (7.17) does that job",
+  "applause only under the logo; no applause on the landing (it falls inside the narrator sentence)"
+ ],
+ "how_to_mix": "sum 4 stems at 0 dB from t=0, then alimiter=limit=0.84 (true-peak safe); or use mix_ref.wav"
+}

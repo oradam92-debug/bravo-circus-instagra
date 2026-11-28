@@ -1,0 +1,48 @@
+{
+ "reel": "01",
+ "length_s": 7.55,
+ "gain_applied_db": 0.4,
+ "mix_ref": {
+  "I_LUFS": -14.0,
+  "TP_dBTP": -1.5
+ },
+ "stem_rms_vs_voice_music_db": {
+  "sfx": -21.9,
+  "applause": -22.4,
+  "room": -34.2
+ },
+ "events": [
+  {
+   "type": "sparkle",
+   "t": 0.4,
+   "gain_db": -9
+  },
+  {
+   "type": "whoosh",
+   "t": 2.34,
+   "gain_db": -7
+  },
+  {
+   "type": "hit",
+   "t": 4.56,
+   "gain_db": -8
+  },
+  {
+   "type": "sparkle",
+   "t": 5.0,
+   "gain_db": -15
+  }
+ ],
+ "applause": [
+  {
+   "cut": "applause_tail_logo_3.8s",
+   "t": 4.95,
+   "gain_db": -19
+  }
+ ],
+ "notes": [
+  "no riser: sound starts at frame 0 with the sparkle swell",
+  "hit + bell at 4.56 = the \"צלצול\" of the script (bell partials inside the hit tail via sparkle at 5.00)"
+ ],
+ "how_to_mix": "sum 4 stems at 0 dB from t=0, then alimiter=limit=0.84 (true-peak safe); or use mix_ref.wav"
+}
