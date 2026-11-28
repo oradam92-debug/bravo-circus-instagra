@@ -1,0 +1,44 @@
+name: טיקטוק – תזמון פוסטים ב-Buffer
+on:
+  schedule:
+    - cron: "12 * * * *"   # כל שעה: מעביר ל-Buffer פוסטים מאושרים של ה-36 שעות הקרובות
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "בדיקת חיבור בלבד (true/false)"
+        default: "false"
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: bravo-agent-state
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      TIKTOK_DRY_RUN: ${{ vars.TIKTOK_DRY_RUN || 'false' }}
+      TIKTOK_HORIZON_HOURS: ${{ vars.TIKTOK_HORIZON_HOURS || '36' }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - if: ${{ inputs.check == 'true' }}
+        run: python -m agent.main tiktok-check
+      - if: ${{ inputs.check != 'true' }}
+        run: python -m agent.main tiktok
+      - name: Save state
+        if: ${{ inputs.check != 'true' }}
+        run: |
+          git config user.name "bravo-agent"
+          git config user.email "bravo-agent@users.noreply.github.com"
+          git add content/tiktok.yaml
+          git diff --cached --quiet && exit 0
+          git commit -m "agent: tiktok scheduled in Buffer"
+          git pull --rebase
+          git push
