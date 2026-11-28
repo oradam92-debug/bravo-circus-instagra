@@ -316,6 +316,7 @@ def cmd_tour(cfg: Config, args) -> None:
     schedule = T.load_tour()
     queue = load_queue()
     have = {p.get("tour_key") for p in queue if p.get("tour_key")}
+    have_dates = {str(k).split("|")[0] for k in have}  # one "tomorrow" post per show date, even if the city spelling changes
     today = now(cfg).date()
     post_time = os.getenv("TOUR_POST_TIME") or schedule.get("post_time") or "10:00"
     base_name = schedule.get("poster_base") or ""
@@ -327,7 +328,7 @@ def cmd_tour(cfg: Config, args) -> None:
         show_day = today + dt.timedelta(days=offset)
         for stop in T.stops_for(show_day, schedule):
             key = f"{stop['date']}|{stop['city']}"
-            if key in have:
+            if key in have or key.split("|")[0] in have_dates:
                 continue
             if stop.get("poster"):
                 media = [stop["poster"]]

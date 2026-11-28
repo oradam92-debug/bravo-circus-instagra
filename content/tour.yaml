@@ -1,23 +1,3 @@
-# לוח ההופעות של קרקס בראבו – ממנו הסוכן מעלה כל יום פוסט "מחר אנחנו מגיעים ל..."
-# הפוסט עולה יום לפני כל הופעה, בשעה post_time, עם פוסטר שנוצר אוטומטית + קישור לקופת תל אביב.
-#
-# לכל הופעה:
-#   date:   תאריך ההופעה (YYYY-MM-DD)
-#   time:   שעה ("16:00"). כמה הופעות באותה עיר ובאותו יום = כמה שורות; יאוחדו לפוסט אחד.
-#   city:   עיר
-#   venue:  אולם
-#   link:   קישור המכירה בקופת תל אביב לעיר הזו (אם אין – default_link)
-#   poster: (לא חובה) שם קובץ פוסטר מוכן מתיקיית media/ במקום פוסטר אוטומטי
-#   note:   (לא חובה) משהו מיוחד שהסוכן יזכיר בפוסט
-
-# מתעדכן אוטומטית כל בוקר מאתר קופת תל אביב (python -m agent.main sync).
-
-# מתעדכן אוטומטית כל בוקר מאתר קופת תל אביב (python -m agent.main sync).
-
-# מתעדכן אוטומטית כל בוקר מאתר קופת תל אביב (python -m agent.main sync).
-
-# מתעדכן אוטומטית כל בוקר מאתר קופת תל אביב (python -m agent.main sync).
-
 post_time: '10:00'
 default_link: https://tickets.kupat.co.il/booking/features/3013?display=list
 default_posters:
@@ -48,11 +28,13 @@ shows:
   city: מודיעין-מכבים-רעות
   venue: היכל התרבות מודיעין מכבים רעות
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
+  poster: city/2026-11-30-eeee6a.jpg
 - date: '2026-11-30'
   time: '18:30'
   city: מודיעין-מכבים-רעות
   venue: היכל התרבות מודיעין מכבים רעות
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
+  poster: city/2026-11-30-eeee6a.jpg
 - date: '2026-12-01'
   time: '16:30'
   city: חיפה
@@ -100,16 +82,19 @@ shows:
   city: קריית מוצקין
   venue: היכל התיאטרון מוצקין
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
+  poster: city/2026-12-07-031e16.jpg
 - date: '2026-12-07'
   time: '16:00'
   city: קריית מוצקין
   venue: היכל התיאטרון מוצקין
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
+  poster: city/2026-12-07-031e16.jpg
 - date: '2026-12-07'
   time: '18:00'
   city: קריית מוצקין
   venue: היכל התיאטרון מוצקין
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
+  poster: city/2026-12-07-031e16.jpg
 - date: '2026-12-08'
   time: '12:30'
   city: יגור

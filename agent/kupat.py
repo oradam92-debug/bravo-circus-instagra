@@ -57,7 +57,8 @@ def merge(new_shows: list[dict], tour: dict) -> dict:
     extras = {(str(s.get("date")), str(s.get("city"))): s for s in tour.get("shows") or []}
     out = []
     for s in sorted(new_shows, key=lambda s: (str(s["date"]), str(s.get("time", "")))):
-        old = extras.get((str(s["date"]), str(s["city"])), {})
+        old = extras.get((str(s["date"]), str(s["city"]))) or next(
+            (v for (d, _), v in extras.items() if d == str(s["date"]) and v.get("poster")), {})  # city spelling may change
         row = {k: s[k] for k in ("date", "time", "city", "venue", "link") if s.get(k)}
         for k in ("poster", "note"):
             if old.get(k):
