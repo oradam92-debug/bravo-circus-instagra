@@ -149,7 +149,16 @@ class Instagram:
         is_video = media_url.lower().endswith((".mp4", ".mov"))
         params = {"media_type": "STORIES"}
         params["video_url" if is_video else "image_url"] = media_url
-        cid = self._write(f"{self.user_id}/media", **params)["id"]
+        tags = [c.strip().lstrip("@") for c in os.getenv("IG_STORY_TAGS", "").split(",") if c.strip()]
+        try:
+            cid = self._write(f"{self.user_id}/media", **params,
+                              **({"user_tags": json.dumps([{"username": u, "x": 0.5, "y": 0.85 - 0.06 * i}
+                                                           for i, u in enumerate(tags[:20])])} if tags else {}))["id"]
+        except InstagramError:
+            if not tags:
+                raise
+            log.warning("story tagging failed – publishing without tags")
+            cid = self._write(f"{self.user_id}/media", **params)["id"]
         self._wait_container(cid)
         return self._write(f"{self.user_id}/media_publish", creation_id=cid)["id"]
 
