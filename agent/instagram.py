@@ -5,6 +5,8 @@ import logging
 import time
 from typing import Any
 
+import os
+import json
 import requests
 
 log = logging.getLogger(__name__)
@@ -110,10 +112,12 @@ class Instagram:
         if not media_urls:
             raise InstagramError("no media")
         flags = {"is_ai_generated": "true"} if ai_generated else {}
+        collab = [c.strip().lstrip("@") for c in os.getenv("IG_COLLABORATORS", "").split(",") if c.strip()]
         is_video = [u.lower().endswith((".mp4", ".mov")) for u in media_urls]
 
         if len(media_urls) == 1:
-            cid = self._container(media_urls[0], is_video[0], caption=caption, **flags)
+            extra = {"collaborators": json.dumps(collab[:3])} if collab else {}
+            cid = self._container(media_urls[0], is_video[0], caption=caption, **flags, **extra)
         else:
             children = [
                 self._container(u, v, is_carousel_item="true", **flags)
@@ -124,6 +128,7 @@ class Instagram:
                 media_type="CAROUSEL",
                 children=",".join(children),
                 caption=caption,
+                **({"collaborators": json.dumps(collab[:3])} if collab else {}),
             )["id"]
             self._wait_container(cid)
         return self._write(f"{self.user_id}/media_publish", creation_id=cid)["id"]
