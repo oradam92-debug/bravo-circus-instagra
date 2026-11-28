@@ -112,23 +112,34 @@ class Instagram:
         if not media_urls:
             raise InstagramError("no media")
         flags = {"is_ai_generated": "true"} if ai_generated else {}
-        collab = [c.strip().lstrip("@") for c in os.getenv("IG_COLLABORATORS", "").split(",") if c.strip()]
+        # hidden tags: people tagged on the media itself (visible only on tap), not in the caption
+        tags = [c.strip().lstrip("@") for c in os.getenv("IG_USER_TAGS", "").split(",") if c.strip()]
         is_video = [u.lower().endswith((".mp4", ".mov")) for u in media_urls]
 
         if len(media_urls) == 1:
-            extra = {"collaborators": json.dumps(collab[:3])} if collab else {}
-            cid = self._container(media_urls[0], is_video[0], caption=caption, **flags, **extra)
+            extra = {}
+            if tags:
+                extra["user_tags"] = json.dumps([{"username": u} if is_video[0] else {"username": u, "x": 0.5, "y": 0.9 - 0.05 * i}
+                                                  for i, u in enumerate(tags[:20])])
+            try:
+                cid = self._container(media_urls[0], is_video[0], caption=caption, **flags, **extra)
+            except InstagramError:
+                if not extra:
+                    raise
+                log.warning("tagging failed – publishing without hidden tags")
+                cid = self._container(media_urls[0], is_video[0], caption=caption, **flags)
         else:
             children = [
-                self._container(u, v, is_carousel_item="true", **flags)
-                for u, v in zip(media_urls[:10], is_video[:10])
+                self._container(u, v, is_carousel_item="true", **flags,
+                                **({"user_tags": json.dumps([{"username": t, "x": 0.5, "y": 0.9 - 0.05 * i} for i, t in enumerate(tags[:20])])}
+                                   if tags and not v and j == 0 else {}))
+                for j, (u, v) in enumerate(zip(media_urls[:10], is_video[:10]))
             ]
             cid = self._write(
                 f"{self.user_id}/media",
                 media_type="CAROUSEL",
                 children=",".join(children),
                 caption=caption,
-                **({"collaborators": json.dumps(collab[:3])} if collab else {}),
             )["id"]
             self._wait_container(cid)
         return self._write(f"{self.user_id}/media_publish", creation_id=cid)["id"]
