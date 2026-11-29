@@ -503,8 +503,8 @@ posts:
 - date: '2026-12-03'
   time: '10:00'
   media:
-  - reel-03-rosh-haayin.mp4
-  caption: 'ראש העין, מי עף הכי גבוה – מקבל סופגנייה 🍩😄
+  - real/2026-12-03-10-roshhaayin.mp4
+  caption: 'ראש העין, היום עפים הכי גבוה 🤸✨
 
 
     קרקס החלומות מבית בראבו מגיע היום להיכל התרבות ראש העין
@@ -512,17 +512,16 @@ posts:
     📅 יום חמישי, 3.12 · 🕐 16:30 | 18:30
 
 
-    ריבה או שוקולד – מה אתם לוקחים? 👇
+    מי מגיע איתנו היום? 👇
 
 
     🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #ראשהעין'
-  idea: רילס אולפן 03 – בסקולה ראש העין, הפיה והסופגנייה (אושר ע״י ישראל)
+  idea: רילס ראש העין מהמופע האמיתי
   approved: true
   status: scheduled
-  ai_generated: true
 - date: '2026-12-03'
   time: '13:00'
   media:
@@ -540,47 +539,31 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #בילוילדים #קרקס #רילס'
-  idea: רילס קצר AI – ג׳אגלינג, לוגו קופת ת״א
-  approved: true
+  idea: בוטל – הג׳אגלר עבר ל-10.12 13:00 (צילום אמיתי)
+  approved: false
   status: scheduled
   ai_generated: true
 - date: '2026-12-03'
-  time: '19:00'
+  time: '15:00'
   media:
-  - ai/2026-12-03-71747711.jpg
-  caption: '🎪 היום אנחנו בראש העין! ✨
+  - real/2026-12-03-15-story.mp4
+  caption: 'ראש העין – עוד שעה וחצי מתחילים! 🎪
+
+    🕐 16:30 | 18:30 · היכל התרבות ראש העין
 
 
-    קרקס החלומות מבית בראבו נוחת בהיכל התרבות ראש העין.
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
 
 
-    🕐 16:30 | 18:30
-
-    📍 היכל התרבות ראש העין
-
-
-    שעה ורבע של אקרובטיקה, הומור, מוזיקה ואפקטים, בהנחיית אחינומי 🤹‍♀️ ועלילה קסומה על מכשף, פיה ונוצות שנעלמו.
-
-
-    מי מגיע לחגוג איתנו את חנוכה? 🎉
-
-
-    🎟️ כל המועדים והכרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
-
-
-    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים #ראשהעין #קרקס'
-  idea: פוסט "היום אנחנו ב..." – ראש העין עם השעות, מאיור של אקרובטים על טרפזים באוהל הקרקס.
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #ראשהעין'
+  idea: עוד שעה וחצי – ראש העין (מהמופע)
   approved: true
   status: scheduled
-  ai_generated: true
-  image_prompt: 'Colorful festive digital illustration in a magical circus style: inside a grand red-and-gold striped circus tent, two illustrated acrobats in sparkly purple and gold costumes fly gracefully between swinging trapezes high above the ring. Warm golden spotlights, glittering stars, floating balloons and red velvet curtains in the background. A rich purple and gold color palette with a dreamy glow. Vertical portrait composition with a bold central focal point that stands out in a social feed. Whimsical, cartoon-like illustrated characters with no recognizable figures. No text, no letters, no logos. Clearly a stylized artistic illustration, not a photograph.'
 - date: '2026-12-04'
   time: '10:00'
   media:
-  - reel-01-first-candle.mp4
-  caption: 'הערב נדלק הנר הראשון – והחלום מתחיל לעוף 🕎✨
+  - real/2026-12-04-10-first-candle-ai.mp4
+  caption: 'הערב נדלק הנר הראשון – והקסם עולה לבמה 🕎✨
 
 
     קרקס החלומות מבית בראבו בהנחיית אחינומי – מופע קרקס משפחתי לחנוכה, בכל רחבי הארץ 🎪
@@ -593,35 +576,34 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #הנרהראשון'
-  idea: רילס אולפן 01 – הנר הראשון, הפיה מדליקה (אושר ע״י ישראל)
+  idea: הנר הראשון – פתיחת AI (הפיה) + צילום אמיתי
   approved: true
   status: scheduled
   ai_generated: true
 - date: '2026-12-04'
   time: '16:00'
   media:
-  - reels/2026-12-05.mp4
-  caption: '💫 גן שמואל, זה הזמן לחלום בגדול
+  - real/2026-12-04-16-ganshmuel.mp4
+  caption: 'גן שמואל, מחר בבוקר קופצים לעולם החלומות 🌙✨
 
 
-    מופע קרקס בינלאומי לכל המשפחה בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
 
     📅 יום שבת, 5.12 · 🕐 11:00
 
-    📍 היכל התרבות מנשה - גן שמואל
+    📍 היכל התרבות מנשה – גן שמואל
 
 
-    🎟️ כרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
+    מה הכי שווה בבוקר שבת של חנוכה? 👇
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #גןשמואל #מופעלילדים #בילוילדים #רילס'
-  idea: רילס קלינג – גן שמואל
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #גןשמואל'
+  idea: רילס גן שמואל מהמופע האמיתי
   approved: true
   status: scheduled
-  reel_key: '2026-12-05'
-  ai_generated: true
 - date: '2026-12-04'
   time: '19:00'
   media:
@@ -664,86 +646,75 @@ posts:
 - date: '2026-12-05'
   time: '16:00'
   media:
-  - reels/2026-12-06.mp4
-  caption: '✨ פתח תקווה, הקסם בדרך אליכם!
+  - real/2026-12-05-16-petahtikva.mp4
+  caption: 'פתח תקווה, מחר החלום מתחיל 🌙🎪
 
 
-    מופע קרקס בינלאומי לכל המשפחה בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם
 
     📅 יום ראשון, 6.12 · 🕐 12:30 | 16:00
 
     📍 היכל התרבות פתח תקווה
 
 
-    🎟️ כרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
+    צהריים או אחר הצהריים – מתי אתם באים? 👇
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #פתחתקווה #מופעלילדים #בילוילדים #רילס'
-  idea: רילס קלינג – פתח תקווה
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #פתחתקווה'
+  idea: רילס פתח תקווה מהמופע האמיתי
   approved: true
   status: scheduled
-  reel_key: '2026-12-06'
-  ai_generated: true
 - date: '2026-12-05'
   time: '19:00'
   media:
-  - ai/2026-12-05-40297455.jpg
-  caption: '🌙 סיפור לפני השינה… ✨
+  - real/2026-12-05-19-carousel-1.jpg
+  - real/2026-12-05-19-carousel-2.jpg
+  - real/2026-12-05-19-carousel-3.jpg
+  caption: 'נוצה אחת של לוכד החלומות – ומתחיל מסע 🪶✨
 
 
-    פעם הייתה ילדה קטנה שאהבה לחלום. לילה אחד, מכשף מרושע גנב את נוצות הקסם של לוכד החלומות, ומאותו רגע היא כבר לא הצליחה לישון ולחלום 😢
+    בקרקס החלומות, ילדה אחת יוצאת לעולם של חלומות, ובדרך פוגשת אקרובטים, ליצנים וקסם. איך זה נגמר? את זה תגלו באולם 🎪
+
+    חנוכה 2026 – היום היינו בגן שמואל, ומחר בפתח תקווה
 
 
-    אבל אז הגיעה פיה, ויחד הן יוצאות למסע להחזיר את הנוצות: דרך עולמות קסומים, דמויות פנטזיה ואמני קרקס מכל העולם 🎪
+    אם הייתם מוצאים נוצת קסם – על מה הייתם חולמים? 👇
 
 
-    ומה קורה כשהן פוגשות את המכשף? את זה מגלים רק במופע 🤹‍♀️
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
 
 
-    היום בבוקר, ב-11:00, היינו בהיכל התרבות מנשה – גן שמואל. הסיבוב ממשיך ביום ראשון 6.12 בפתח תקווה (12:30 | 16:00).
-
-
-    שאלה לכם: איזה חלום הייתם שמים בלוכד החלומות? כתבו לנו בתגובות 👇
-
-
-    🎟️ כל המועדים והכרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
-
-
-    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים #גןשמואל #קרקס'
-  idea: סיפור העלילה (בלי לחשוף את הסוף) + שאלה לקהל להנעת תגובות, עם איזכור קצר של ההופעה של היום בגן שמואל ושל פתח תקווה ביום ראשון.
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #בילוילדים'
+  idea: קרוסלת העלילה – תמונות מהמופע
   approved: true
   status: scheduled
-  ai_generated: true
-  image_prompt: 'Dreamy digital illustration in a magical circus style: a small illustrated girl in pajamas stands in a moonlit enchanted circus field, gazing up at a huge glowing dreamcatcher. Only a few of its shimmering feathers remain, and several glowing feathers float away into a starry purple sky. Beside her, a small friendly fairy with sparkling wings glows softly in gold. A red-and-gold striped circus tent, balloons and a faint Ferris wheel appear in the background. Purple, gold and deep blue palette with a magical glow. Portrait composition with a clear focal point that stands out in a social feed. Original whimsical characters, not recognizable figures. No text, no letters, no logos. Clearly a stylized artistic illustration, not a photograph.'
 - date: '2026-12-06'
   time: '16:00'
   media:
-  - reels/2026-12-07.mp4
-  caption: '🎪 קריית מוצקין – מוכנים לחלום?
+  - real/2026-12-06-16-kiryatmotzkin-captions.mp4
+  caption: 'קריית מוצקין, מחר הווילון עולה שלוש פעמים ✨🎪
 
 
-    מופע קרקס בינלאומי לכל המשפחה בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם
 
     📅 יום שני, 7.12 · 🕐 12:30 | 16:00 | 18:00
 
     📍 היכל התיאטרון מוצקין
 
 
-    🎟️ כרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
+    איזו שעה הכי מתאימה לכם? 👇
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #קרייתמוצקין #מופעלילדים #בילוילדים #רילס'
-  idea: רילס קלינג – קריית מוצקין
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #קרייתמוצקין'
+  idea: רילס הכיתובים המקוריים – לקראת קריית מוצקין
   approved: true
   status: scheduled
-  reel_key: '2026-12-07'
-  ai_generated: true
 - date: '2026-12-06'
   time: '19:00'
   media:
@@ -773,91 +744,79 @@ posts:
 - date: '2026-12-07'
   time: '16:00'
   media:
-  - reels/2026-12-08.mp4
-  caption: '🌙 מחר קרקס החלומות מגיע ליגור!
+  - real/2026-12-07-16-yagur.mp4
+  caption: 'יגור, מחר הליצנים כבר מחכים לכם 🤡✨
 
 
-    מופע קרקס בינלאומי לכל המשפחה בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
 
     📅 יום שלישי, 8.12 · 🕐 12:30 | 16:00
 
     📍 תיאטרון יד למגינים יגור
 
 
-    🎟️ כרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
+    מי אצלכם צוחק הכי חזק? 👇
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #יגור #מופעלילדים #בילוילדים #רילס'
-  idea: רילס קלינג – יגור
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #יגור'
+  idea: רילס יגור מהמופע האמיתי
   approved: true
   status: scheduled
-  reel_key: '2026-12-08'
-  ai_generated: true
 - date: '2026-12-07'
   time: '19:00'
   media:
-  - ai/2026-12-07-08726535.jpg
-  caption: '⏳ ספירה לאחור: נשארו 5 ימים לסיום הסיבוב של קרקס החלומות!
+  - real/2026-12-07-19-carousel-1.jpg
+  - real/2026-12-07-19-carousel-2.jpg
+  - real/2026-12-07-19-carousel-3.jpg
+  caption: 'עוד 5 ימים – והחלום יוצא לחופשה 🌙
 
 
-    התחנות הקרובות שלנו:
+    קרקס החלומות מבית בראבו – התחנות האחרונות של חנוכה 2026 🎪
 
-    🎪 יגור – 8.12
-
-    🎪 באר שבע – 9.12
-
-    🎪 ראשון לציון – 10.12
-
-    🎪 נתניה – 11.12
-
-    🎪 תל אביב – 12.12, ההופעה האחרונה בסיבוב ✨
+    📍 יגור 8.12 · באר שבע 9.12 · ראשון לציון 10.12 · נתניה 11.12 · תל אביב 12.12
 
 
-    חנוכה בעיצומו, זה הזמן לשריין כרטיסים ולהגיע עם כל המשפחה.
+    באיזו תחנה נתראה? 👇
 
 
-    כל המועדים, השעות והאולמות:
-
-    🎟️ https://www.kupat.co.il/bravo_circus
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה #חנוכה2026 #מופעלילדים #בילוילדים #קרקס #בילוימשפחתי'
-  idea: פוסט ספירה לאחור לסיום הסיבוב (12.12), עם רשימת התחנות הקרובות לפי הלוח ותזכורת לשריין כרטיסים.
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #בילוילדים'
+  idea: קרוסלה – התחנות האחרונות
   approved: true
   status: scheduled
-  ai_generated: true
-  image_prompt: 'Vibrant festive digital illustration in a magical circus style: two illustrated acrobats in sparkly purple and gold costumes swinging on trapezes high inside a grand red-and-gold striped big top. Golden string lights and glowing stars fill the tent, and oversized spinning dreidels and glowing golden candles float in the air for a Hanukkah feeling. Swirling confetti, balloons and warm golden light beams from above. Dramatic upward-looking composition with rich purple, gold and red colors. Joyful, energetic and festive. Portrait composition, bold and eye-catching in a feed. No text, no letters, no logos, no real people, no recognizable characters. Clearly an artistic illustration, not a photograph.'
 - date: '2026-12-08'
   time: '16:00'
   media:
-  - reels/2026-12-09.mp4
-  caption: '🪶 נוצות הקסם עפו… ונחתו בבאר שבע!
+  - real/2026-12-08-16-beersheva.mp4
+  caption: 'באר שבע, מחר הקרקס נוחת בדרום 🌙✨
 
 
-    מופע קרקס בינלאומי לכל המשפחה בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
 
     📅 יום רביעי, 9.12 · 🕐 12:30 | 16:00
 
     📍 סינמה סיטי באר שבע
 
 
-    🎟️ כרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
+    מה הילדים שלכם הכי מחכים לראות? 👇
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #בארשבע #מופעלילדים #בילוילדים #רילס'
-  idea: רילס קלינג – באר שבע
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #בארשבע'
+  idea: רילס באר שבע מהמופע האמיתי
   approved: true
   status: scheduled
-  reel_key: '2026-12-09'
-  ai_generated: true
 - date: '2026-12-08'
   time: '19:00'
   media:
-  - ai/2026-12-08-24125796.jpg
+  - real/2026-12-08-19-story.mp4
   caption: 'טיפים קטנים להורים לפני שיוצאים לקרקס 🎪
 
 
@@ -882,36 +841,33 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #חנוכה2026 #מופעלילדים #בילוילדים #קרקס #בילוימשפחתי'
-  idea: 'פוסט מידע מעשי והורים: משך המופע, גילאים, כרטיס לכל גיל, אולמות מקורים ומושבים נגישים, הזמנות קבוצתיות וקישור להטבות.'
+  idea: מידע מעשי להורים – וידאו מהמופע
   approved: true
   status: scheduled
-  ai_generated: true
-  image_prompt: 'Charming colorful digital illustration in a magical circus style: a friendly illustrated cartoon clown with a big smile, a purple and gold polka-dot costume and a tall hat, holding a huge bunch of floating balloons in purple, gold and red. Behind the clown, heavy red velvet curtains are drawn open inside an ornate golden-framed stage, with rows of plush theater seats in soft focus. Sparkling stars, golden lights and small purple crystals float around. Warm, welcoming and festive mood, rich purple-gold-red palette. Square composition, bright central subject that stands out in a feed. No text, no letters, no logos, no real people, no recognizable characters. Clearly an artistic illustration, not a photograph.'
 - date: '2026-12-09'
   time: '16:00'
   media:
-  - reels/2026-12-10.mp4
-  caption: '🤸‍♀️ ראשון לציון, תפנו מקום לקסם!
+  - real/2026-12-09-16-rishon.mp4
+  caption: 'ראשון לציון, מחר החלום מגיע אליכם 🌙🎪
 
 
-    מופע קרקס בינלאומי לכל המשפחה בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם
 
     📅 יום חמישי, 10.12 · 🕐 12:30 | 16:00
 
     📍 היכל התרבות ראשון לציון
 
 
-    🎟️ כרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
+    את מי אתם מביאים איתכם? 👇
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #ראשוןלציון #מופעלילדים #בילוילדים #רילס'
-  idea: רילס קלינג – ראשון לציון
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #ראשוןלציון'
+  idea: רילס ראשון לציון מהמופע האמיתי
   approved: true
   status: scheduled
-  reel_key: '2026-12-10'
-  ai_generated: true
 - date: '2026-12-09'
   time: '19:00'
   media:
@@ -945,6 +901,26 @@ posts:
   status: scheduled
   ai_generated: true
   image_prompt: 'Colorful festive digital illustration in a magical circus fairytale style: a small illustrated girl in pajamas sits on a floating velvet cushion in a dreamy night sky, holding a glowing dreamcatcher whose feathers are shimmering purple and gold. A few magic feathers drift away on a sparkling breeze, surrounded by twinkling stars, glowing purple crystals and tiny floating balloons. In the background is a faint red-and-gold striped circus tent and a small Ferris wheel on a distant hill. Rich purple and gold palette with warm lights and a whimsical atmosphere. Absolutely no text, letters or logos. No real people and no known characters. Stylized artistic illustration, not a photograph. Square composition, eye-catching focal point in the center.'
+- date: '2026-12-10'
+  time: '13:00'
+  media:
+  - real/2026-12-10-13-jugglers.mp4
+  caption: 'כדורים באוויר, אור בחושך 🤹✨
+
+
+    קרקס החלומות מבית בראבו – אקרובטיקה, ג׳אגלינג, הומור וקסם לכל המשפחה, בחנוכה בכל רחבי הארץ 🎪
+
+
+    כמה כדורים אתם מצליחים להחזיק באוויר? 👇
+
+
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #להטוטנות'
+  idea: רילס קצר – ג׳אגלרים מהמופע האמיתי
+  approved: true
+  status: scheduled
 - date: '2026-12-10'
   time: '16:00'
   media:
