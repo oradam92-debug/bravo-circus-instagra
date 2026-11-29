@@ -459,7 +459,7 @@ posts:
 - date: '2026-12-02'
   time: '16:00'
   media:
-  - real/2026-12-02-16-roshhaayin.mp4
+  - real/2026-12-02-16-roshhaayin-v3.mp4
   caption: 'ראש העין, מחר החלום נוחת אצלכם 🌙🎪
 
 
@@ -470,14 +470,14 @@ posts:
     📍 היכל התרבות ראש העין
 
 
-    מי אצלכם הכי אוהב ליצנים? 👇
+    מה הכי מחכים לראות מחר – המעופפים, הג׳אגלר או הקובייה הזוהרת? 👇
 
 
     🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #ראשהעין'
-  idea: רילס ראש העין מהמופע האמיתי
+  idea: רילס ראש העין מהמופע האמיתי – v3 (אושר רוני+אלון+ישראל)
   approved: true
   status: scheduled
 - date: '2026-12-02'
@@ -918,8 +918,8 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #להטוטנות'
-  idea: רילס קצר – ג׳אגלרים מהמופע האמיתי
-  approved: true
+  idea: 'רילס קצר – ג׳אגלרים מהמופע האמיתי – יצא מהתור (S39 ביומיים צמודים); יוחלף ב"אל תנסו" #4'
+  approved: false
   status: scheduled
 - date: '2026-12-10'
   time: '16:00'
@@ -1004,36 +1004,24 @@ posts:
 - date: '2026-12-11'
   time: '19:00'
   media:
-  - ai/2026-12-11-43527376.jpg
-  caption: 'הסיבוב מתקרב לסיום ✨
+  - real/2026-12-11-19-carousel-v2-1.jpg
+  - real/2026-12-11-19-carousel-v2-2.jpg
+  - real/2026-12-11-19-carousel-v2-3.jpg
+  caption: 'תודה לכל התחנות שחלמו איתנו בחנוכה ✨
 
 
-    קרקס החלומות כבר עבר בחצי מדינה, והמופעים האחרונים של חנוכה 2026 כאן 🎪
+    גבעת ברנר · מעלה אדומים · מודיעין · חיפה · נס ציונה · ראש העין · גן שמואל · פתח תקווה · קריית מוצקין · יגור · באר שבע · ראשון לציון · נתניה 🎪
+
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – חנוכה 2026
 
 
-    המופע האחרון בסיבוב:
-
-    📅 שבת, 12.12
-
-    📍 אולם סמולרש, תל אביב
-
-    🕐 10:00 | 12:30
+    באיזו תחנה פגשתם אותנו? 👇
 
 
-    עוד רגע החופש, עוד רגע חנוכה, ועוד הזדמנות אחרונה לקחת את כל המשפחה לשעה ורבע של אקרובטיקה, הומור ומוזיקה 🎉
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
 
 
-    🎟️ כל המועדים והכרטיסים:
-
-    https://www.kupat.co.il/bravo_circus
-
-
-    מי כבר מתכנן את התוכנית לסוף השבוע עם הילדים? 👇
-
-
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #חנוכה #מופעלילדים #בילוילדים #תלאביב #קרקס'
-  idea: 'ספירה לאחור לסיום הסיבוב: ההופעה האחרונה בשבת 12.12 בסמולרש. שאלה לקהל על תוכניות לסופ"ש.'
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #תודה'
+  idea: קרוסלה "תודה לכל התחנות" – צילום אמיתי
   approved: true
   status: scheduled
-  ai_generated: true
-  image_prompt: 'Dazzling festive digital illustration in magical circus fantasy style: two illustrated acrobats (stylized, faceless, in sparkling purple and gold costumes) flying gracefully through the air between high trapezes under a huge red-and-gold striped big top, one mid-flip and the other reaching out. Dramatic spotlight beams, shimmering golden stars, floating balloons and glowing purple crystals fill the scene, with golden Hanukkah-style candle lights glowing softly along the tent. Rich purple, gold and red palette, dynamic upward composition with a clear central focal point. Absolutely no text, letters, numbers or logos. No real people and no known characters. Stylized artistic illustration, not a photograph. Square composition, striking and eye-catching in a feed.'
