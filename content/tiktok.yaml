@@ -246,6 +246,7 @@ posts:
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
   buffer_id: 6b0c07f0b0c89c1e60216bf6
   scheduled_for: 2026-11-30 17:00
+  cover_group: city-2026-12-01
 - id: real-city-2026-12-02
   date: '2026-12-01'
   time: '17:00'
@@ -258,6 +259,7 @@ posts:
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
   buffer_id: 6b0c07f0b0c89c1e60216c3f
   scheduled_for: 2026-12-01 17:00
+  cover_group: city-2026-12-02
 - id: real-city-2026-12-03
   date: '2026-12-02'
   time: '17:00'
@@ -270,6 +272,7 @@ posts:
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
   buffer_id: 6b0c512bccd88670280d9622
   scheduled_for: 2026-12-02 17:00
+  cover_group: city-2026-12-03
 - id: real-city-2026-12-05
   date: '2026-12-04'
   time: '17:00'
@@ -280,6 +283,8 @@ posts:
   status: pending
   source: צילום אמיתי + פתיח AI של 2 שנ׳
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
+  cover_group: city-2026-12-05
+  cover_ms: 10000
 - id: real-city-2026-12-06
   date: '2026-12-05'
   time: '17:00'
@@ -290,6 +295,8 @@ posts:
   status: pending
   source: צילום אמיתי + פתיח AI של 2 שנ׳
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
+  cover_group: city-2026-12-06
+  cover_ms: 10000
 - id: real-city-2026-12-07
   date: '2026-12-06'
   time: '17:00'
@@ -300,6 +307,8 @@ posts:
   status: pending
   source: צילום אמיתי + פתיח AI של 2 שנ׳
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
+  cover_group: city-2026-12-07
+  cover_ms: 10000
 - id: real-city-2026-12-08
   date: '2026-12-07'
   time: '17:00'
@@ -310,6 +319,8 @@ posts:
   status: pending
   source: צילום אמיתי + פתיח AI של 2 שנ׳
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
+  cover_group: city-2026-12-08
+  cover_ms: 10000
 - id: real-city-2026-12-09
   date: '2026-12-08'
   time: '17:00'
@@ -320,6 +331,8 @@ posts:
   status: pending
   source: צילום אמיתי + פתיח AI של 2 שנ׳
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
+  cover_group: city-2026-12-09
+  cover_ms: 10000
 - id: real-city-2026-12-10
   date: '2026-12-09'
   time: '17:00'
@@ -330,6 +343,8 @@ posts:
   status: pending
   source: צילום אמיתי + פתיח AI של 2 שנ׳
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
+  cover_group: city-2026-12-10
+  cover_ms: 10000
 - id: real-city-2026-12-11
   date: '2026-12-10'
   time: '17:00'
@@ -340,6 +355,8 @@ posts:
   status: pending
   source: צילום אמיתי + פתיח AI של 2 שנ׳
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
+  cover_group: city-2026-12-11
+  cover_ms: 10000
 - id: real-city-2026-12-12
   date: '2026-12-11'
   time: '17:00'
@@ -350,6 +367,8 @@ posts:
   status: pending
   source: צילום אמיתי + פתיח AI של 2 שנ׳
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
+  cover_group: city-2026-12-12
+  cover_ms: 10000
 - id: spot-30
   date: '2026-11-29'
   time: '15:30'
@@ -368,32 +387,35 @@ posts:
   media: tiktok/real/beat-13s.mp4
   caption: '13 שניות בלי לנשום 😮‍💨 מה עשה לכם הכי וואו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #אקרובטיקה'
   ai: false
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   source: צילום אמיתי / הפרומו הערוך של המשתמש
   review: חדר העריכה סבבים 3–4 – אושר ע״י המשתמש 29.11
   buffer_id: 6b0c1cfb7efd61abd3386704
   scheduled_for: 2026-12-01 19:00
+  withdrawn_reason: השער זהה ל"רגע... הוא באמת עף" – מתוזמן מחדש עם שער אחר
 - id: crowd-beat
   date: '2026-12-03'
   time: '19:30'
   media: tiktok/real/crowd-beat-12s.mp4
   caption: 'מה הכי הצחיק את הילדים? 😂 ספרו לנו בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #ליצנים'
   ai: false
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
   source: צילום אמיתי / הפרומו הערוך של המשתמש
   review: חדר העריכה סבבים 3–4 – אושר ע״י המשתמש 29.11
+  withdrawn_reason: דומה מדי ל"הקהל צוחק" (30.11)
 - id: spot-19
   date: '2026-12-04'
   time: '19:00'
   media: tiktok/real/promo-19s.mp4
   caption: 'שחלום עולה על כל דמיון ✨ קרקס החלומות מגיע אליכם בחנוכה! מי כבר קנה כרטיסים? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
   ai: false
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
   source: צילום אמיתי / הפרומו הערוך של המשתמש
   review: חדר העריכה סבבים 3–4 – אושר ע״י המשתמש 29.11
+  withdrawn_reason: זהה לרילס מודיעין שכבר עלה
 - id: spot19-modiin
   date: '2026-11-29'
   time: '18:30'
@@ -406,3 +428,17 @@ posts:
   review: אושר ע״י המשתמש 29.11 18:19
   buffer_id: 6b0c512accd88670280d95cd
   scheduled_for: 2026-11-29 18:32
+- id: beat-13-led
+  date: '2026-12-01'
+  time: '19:00'
+  media: tiktok/real/beat-13s.mp4
+  caption: '13 שניות בלי לנשום 😮‍💨 מה עשה לכם הכי וואו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #אקרובטיקה'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי / הפרומו הערוך של המשתמש
+  review: חדר העריכה סבבים 3–4 – אושר ע״י המשתמש 29.11
+  buffer_id: null
+  scheduled_for: 2026-12-01 19:00
+  cover_ms: 3600
+  cover_group: beat

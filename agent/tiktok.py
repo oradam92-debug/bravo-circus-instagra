@@ -62,7 +62,7 @@ class Buffer:
             log.warning("could not count scheduled posts: %s", e)
             return 0
 
-    def schedule_video(self, channel: str, text: str, video_url: str, due: dt.datetime, ai: bool) -> tuple[str, bool]:
+    def schedule_video(self, channel: str, text: str, video_url: str, due: dt.datetime, ai: bool, cover_ms: int = 1500) -> tuple[str, bool]:
         """Returns (post_id, ai_flag_applied)."""
         mutation = """mutation($input: CreatePostInput!) { createPost(input: $input) {
             ... on PostActionSuccess { post { id dueAt } }
@@ -70,7 +70,7 @@ class Buffer:
         base = {
             "text": text, "channelId": channel, "schedulingType": "automatic",
             "mode": "customScheduled", "dueAt": due.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
-            "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": 1500}}}],
+            "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": int(cover_ms)}}}],
         }
         attempts = [({**base, "metadata": {"tiktok": {"isAiGenerated": True}}}, True)] if ai else []
         attempts.append((base, False))
@@ -105,14 +105,21 @@ def save(posts: list[dict]) -> None:
 
 
 def validate(posts: list[dict]) -> list[str]:
-    errs, seen = [], {}
+    errs, seen, seen_cover = [], {}, {}
     for p in posts:
         m = p.get("media")
+        if p.get("status") == "withdrawn" and not p.get("buffer_id"):
+            continue
         if m in seen:
             errs.append(f"{p.get('id')}: הקובץ {m} כבר משמש את {seen[m]}")
         seen[m] = p.get("id")
         if not (ROOT / "media" / m).exists():
             errs.append(f"{p.get('id')}: חסר קובץ media/{m}")
+        key = (p.get("cover_group") or p.get("media"), p.get("cover_ms", 1500))
+        if p.get("status") != "withdrawn" and p.get("cover_group"):
+            if key in seen_cover:
+                errs.append(f"{p.get('id')}: תמונת שער כמו {seen_cover[key]} – ייראה כפול בעמוד")
+            seen_cover[key] = p.get("id")
         if any(b in p.get("caption", "") for b in BANNED):
             errs.append(f"{p.get('id')}: בכיתוב יש מחיר/הנחה")
     return errs
@@ -157,7 +164,7 @@ def sync(cfg, notify) -> None:
             due, slot = slot, slot + dt.timedelta(minutes=4)
         url = f"{cfg.media_base_url}/{p['media']}"
         try:
-            pid, ai_ok = buf.schedule_video(ch["id"], p["caption"], url, due, p.get("ai", True))
+            pid, ai_ok = buf.schedule_video(ch["id"], p["caption"], url, due, p.get("ai", True), p.get("cover_ms", 1500))
         except BufferError as e:
             lines.append(f"- ❌ {p['id']}: {e}")
             continue
