@@ -173,25 +173,30 @@ def sync(cfg, notify) -> None:
 
 
 def cleanup(cfg, notify) -> None:
-    """Delete scheduled TikTok posts in Buffer that have no caption and were not created by the agent."""
+    """Delete from Buffer: withdrawn posts, and caption-less posts the agent did not create."""
     key = os.getenv("BUFFER_API_KEY", "")
     if not key:
         raise SystemExit("חסר הסוד BUFFER_API_KEY")
     buf = Buffer(key)
     ch = buf.tiktok_channel()
-    ours = {p.get("buffer_id") for p in load() if p.get("buffer_id")}
+    posts = load()
+    ours = {p.get("buffer_id") for p in posts if p.get("buffer_id") and p.get("status") != "withdrawn"}
+    withdrawn = {p.get("buffer_id"): p for p in posts if p.get("buffer_id") and p.get("status") == "withdrawn"}
     q = """query($i: PostsInput!) { posts(input: $i, first: 50) { edges { node { id text dueAt status } } } }"""
     nodes = [e["node"] for e in buf.gql(q, {"i": {"organizationId": ch["org"],
              "filter": {"channelIds": [ch["id"]], "status": ["scheduled"]}}})["posts"]["edges"]]
     lines = []
     for n in nodes:
-        if n["id"] in ours or (n.get("text") or "").strip():
+        if n["id"] in ours or (n["id"] not in withdrawn and (n.get("text") or "").strip()):
             continue
         d = buf.gql("""mutation($i: DeletePostInput!) { deletePost(input: $i) {
                        ... on DeletePostSuccess { __typename } ... on VoidMutationError { message } } }""",
                     {"i": {"id": n["id"]}})["deletePost"]
         ok = d.get("__typename") == "DeletePostSuccess"
-        lines.append(f"- {'🗑️ נמחק' if ok else '❌ לא נמחק'} פוסט בלי כיתוב שתוזמן ל-{n.get('dueAt')} ({n['id']}) {d.get('message','')}")
+        if ok and n["id"] in withdrawn:
+            withdrawn[n["id"]]["buffer_id"] = None
+        lines.append(f"- {'🗑️ נמחק' if ok else '❌ לא נמחק'} פוסט שתוזמן ל-{n.get('dueAt')} ({n['id']}) {d.get('message','')}")
+    save(posts)
     print("\n".join(lines) or "לא נמצאו פוסטים מיותרים.")
     print(f"נשארו מתוזמנים: {len(nodes) - sum('נמחק' in l and '❌' not in l for l in lines)}")
     if lines:

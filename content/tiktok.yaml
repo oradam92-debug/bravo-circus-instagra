@@ -78,109 +78,122 @@ posts:
   media: reels/2026-11-30.mp4
   caption: 'מודיעין, אנחנו בדרך אליכם! ✨ איזה פעלול הכי מחכים לראות? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #מודיעין'
   ai: true
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   buffer_id: 6b0b3723c2c05b6cf49bfb34
   scheduled_for: 2026-11-29 16:00
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: juggling
   date: '2026-11-30'
   time: '12:00'
   media: reel15-juggling-bascule-silks.mp4
   caption: 'שלושה אקרובטים, קרש אחד, אפס פחד 😱 הייתם עולים לשם? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #אקרובטיקה'
   ai: true
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   buffer_id: 6b0b87245d4376bde3f5de1e
   scheduled_for: 2026-11-30 12:00
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-01
   date: '2026-11-30'
   time: '17:00'
   media: reels/2026-12-01.mp4
   caption: 'מחר אנחנו מגיעים לחיפה! 🎪 אודיטוריום חיפה · 16:30 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חיפה'
   ai: true
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   buffer_id: 6b0bf369ddde5ee10f137500
   scheduled_for: 2026-11-30 17:00
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-02
   date: '2026-12-01'
   time: '17:00'
   media: reels/2026-12-02.mp4
   caption: 'מחר אנחנו מגיעים לנס ציונה! 🎪 היכל נס ציונה · 16:45 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #נסציונה'
   ai: true
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   buffer_id: 6b0bf36a6bb6589bea629d8a
   scheduled_for: 2026-12-01 17:00
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-03
   date: '2026-12-02'
   time: '17:00'
   media: reels/2026-12-03.mp4
   caption: 'מחר אנחנו מגיעים לראש העין! 🎪 היכל התרבות ראש העין · 16:30 ו־18:30 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #ראשהעין'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-05
   date: '2026-12-04'
   time: '17:00'
   media: reels/2026-12-05.mp4
   caption: 'מחר אנחנו מגיעים לגן שמואל! 🎪 היכל התרבות מנשה - גן שמואל · 11:00 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #גןשמואל'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-06
   date: '2026-12-05'
   time: '17:00'
   media: reels/2026-12-06.mp4
   caption: 'מחר אנחנו מגיעים לפתח תקווה! 🎪 היכל התרבות פ"ת · 12:30 ו־16:00 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #פתחתקווה'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-07
   date: '2026-12-06'
   time: '17:00'
   media: reels/2026-12-07.mp4
   caption: 'מחר אנחנו מגיעים לקריית מוצקין! 🎪 היכל התיאטרון מוצקין · 12:30 ו־16:00 ו־18:00 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרייתמוצקין'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-08
   date: '2026-12-07'
   time: '17:00'
   media: reels/2026-12-08.mp4
   caption: 'מחר אנחנו מגיעים ליגור! 🎪 תיאטרון יד למגינים יגור · 12:30 ו־16:00 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #יגור'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-09
   date: '2026-12-08'
   time: '17:00'
   media: reels/2026-12-09.mp4
   caption: 'מחר אנחנו מגיעים לבאר שבע! 🎪 סינמה סיטי באר שבע · 12:30 ו־16:00 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #בארשבע'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-10
   date: '2026-12-09'
   time: '17:00'
   media: reels/2026-12-10.mp4
   caption: 'מחר אנחנו מגיעים לראשון לציון! 🎪 היכל התרבות ראשון לציון · 12:30 ו־16:00 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #ראשוןלציון'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-11
   date: '2026-12-10'
   time: '17:00'
   media: reels/2026-12-11.mp4
   caption: 'מחר אנחנו מגיעים לנתניה! 🎪 היכל התרבות נתניה · 12:00 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #נתניה'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
 - id: city-2026-12-12
   date: '2026-12-11'
   time: '17:00'
   media: reels/2026-12-12.mp4
   caption: 'מחר אנחנו מגיעים לתל אביב! 🎪 אולם סמולרש תל אביב · 10:00 ו־12:30 · מי מגיע? תייגו 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #תלאביב'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
+  withdrawn_reason: AI – הוחלף בצילום אמיתי
