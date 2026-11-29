@@ -638,8 +638,8 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים #חנוכה2026 #קרקס'
-  idea: ספירה לאחור/ברכת כניסת חג – חנוכה מתחיל הערב, עם מידע מעשי קצר וקריאה לבחור עיר ומועד.
-  approved: true
+  idea: ספירה לאחור/ברכת כניסת חג – חנוכה מתחיל הערב, עם מידע מעשי קצר וקריאה לבחור עיר ומועד. – יצא (הוחלף בסטורי/קרוסלה מצילום אמיתי, אישור ישראל 22:08)
+  approved: false
   status: scheduled
   ai_generated: true
   image_prompt: 'Festive digital illustration in a magical circus style: a giant glowing golden candelabra with nine softly lit flames stands in the center of a whimsical circus fairground at dusk. Behind it are a red-and-gold striped circus tent, a sparkling Ferris wheel and floating balloons in purple, gold and blue. Purple crystals glitter at the sides and a starry night sky glows above. Square composition with a strong central focal point that stands out in a social feed. Warm Hanukkah atmosphere with an enchanted circus feel. No people, no text, no letters, no logos. Clearly a stylized artistic illustration, not a photograph.'
@@ -736,11 +736,35 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #חנוכה2026 #מופעלילדים #בילוילדים #קרקס #בילוימשפחתי'
-  idea: פוסט שאלה לקהל על בסיס עלילת המופע (נוצות הקסם של לוכד החלומות), בלי לחשוף את הסוף, כדי לעודד תגובות.
-  approved: true
+  idea: פוסט שאלה לקהל על בסיס עלילת המופע (נוצות הקסם של לוכד החלומות), בלי לחשוף את הסוף, כדי לעודד תגובות. – יצא (הוחלף בסטורי/קרוסלה מצילום אמיתי, אישור ישראל 22:08)
+  approved: false
   status: scheduled
   ai_generated: true
   image_prompt: 'Colorful festive digital illustration in a magical circus storybook style: a large glowing dreamcatcher floating in a deep purple night sky above a red-and-gold striped circus tent. Shimmering golden and violet feathers drift out of it like sparks, and a few feathers glow with swirling light. Twinkling stars, soft golden string lights, small floating balloons and sparkling purple crystals in the foreground. Ornate gold frame-like swirls at the corners, rich purple and gold palette with warm red accents. Dreamy, whimsical and celebratory. Square composition, strong central focal point that stands out in a feed. No text, no letters, no logos, no real people, no recognizable characters. Clearly an artistic illustration, not a photograph.'
+- date: '2026-12-06'
+  time: '20:30'
+  media:
+  - real/2026-12-06-2030-dont-try-1.mp4
+  caption: 'אל תנסו את זה בבית 🚫🏠 #1: סלטה אחת מול השער ✨
+
+    פעלול של אמנים מקצועיים, אחרי שנים של אימונים – בבית רק מוחאים כפיים 👏
+
+
+    שנייה אחת באוויר, ארבע פעמים על המסך – כי בפעם הראשונה לא מספיקים לראות 🤸
+
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – חנוכה 2026, בכל רחבי הארץ עד 12.12 🎪
+
+
+    כמה פעמים צפיתם עד שקלטתם? 👇
+
+
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #אלתנסואתזהבבית #אקרובטיקה'
+  idea: 'אל תנסו את זה בבית #1 – סלטה (S53), צילום אמיתי'
+  approved: true
+  status: scheduled
 - date: '2026-12-07'
   time: '16:00'
   media:
@@ -896,8 +920,8 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #חנוכה #מופעלילדים #בילוילדים #קרקס #בילוימשפחתי'
-  idea: 'סיפור העלילה: הילדה, המכשף, הנוצות והפיה, בלי לחשוף את הסוף. שאלה לקהל על חלום.'
-  approved: true
+  idea: 'סיפור העלילה: הילדה, המכשף, הנוצות והפיה, בלי לחשוף את הסוף. שאלה לקהל על חלום. – יצא (הוחלף בסטורי/קרוסלה מצילום אמיתי, אישור ישראל 22:08)'
+  approved: false
   status: scheduled
   ai_generated: true
   image_prompt: 'Colorful festive digital illustration in a magical circus fairytale style: a small illustrated girl in pajamas sits on a floating velvet cushion in a dreamy night sky, holding a glowing dreamcatcher whose feathers are shimmering purple and gold. A few magic feathers drift away on a sparkling breeze, surrounded by twinkling stars, glowing purple crystals and tiny floating balloons. In the background is a faint red-and-gold striped circus tent and a small Ferris wheel on a distant hill. Rich purple and gold palette with warm lights and a whimsical atmosphere. Absolutely no text, letters or logos. No real people and no known characters. Stylized artistic illustration, not a photograph. Square composition, eye-catching focal point in the center.'
@@ -971,35 +995,35 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #חנוכה #מופעלילדים #בילוילדים #קרקס #בילוימשפחתי'
-  idea: 'מידע מעשי והטיפ להורים: גילאים, משך, אולמות מקורים, כרטיס לכל גיל. שאלה לקהל בסוף.'
-  approved: true
+  idea: 'מידע מעשי והטיפ להורים: גילאים, משך, אולמות מקורים, כרטיס לכל גיל. שאלה לקהל בסוף. – יצא (הוחלף בסטורי/קרוסלה מצילום אמיתי, אישור ישראל 22:08)'
+  approved: false
   status: scheduled
   ai_generated: true
   image_prompt: 'Vibrant festive digital illustration in a whimsical magical circus style: a cheerful red-and-gold striped circus tent glowing at dusk, with a grand ornate golden entrance framed by red velvet curtains. A cartoon family of illustrated animal-free characters (a parent and two small children, drawn as faceless stylized silhouettes in warm colors, not real people) walks toward the entrance holding colorful balloons. Strings of warm lights, floating balloons, sparkling stars and a small Ferris wheel glow in the background, with Hanukkah-inspired golden stars in the sky. Purple and gold color scheme. Absolutely no text, letters, numbers or logos. No real people and no known characters. Artistic illustration, not a photograph. Portrait composition, bold and eye-catching in a feed.'
 - date: '2026-12-11'
   time: '16:00'
   media:
-  - reels/2026-12-12.mp4
-  caption: '💫 תל אביב, זה הזמן לחלום בגדול
+  - real/2026-12-11-16-telaviv-ai-v2.mp4
+  caption: 'הערב נדלק הנר השמיני – ומחר ההופעה האחרונה של החלום 🕎✨
 
 
-    מופע קרקס בינלאומי לכל המשפחה בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
 
     📅 יום שבת, 12.12 · 🕐 10:00 | 12:30
 
-    📍 אולם סמולרש, אוניברסיטת תל אביב
+    📍 אודיטוריום סמולרש, אוניברסיטת תל אביב
 
 
-    🎟️ כרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
+    בוקר או צהריים – מתי נתראה בפעם האחרונה? 👇
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #תלאביב #מופעלילדים #בילוילדים #רילס'
-  idea: רילס קלינג – תל אביב
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #תלאביב'
+  idea: רילס תל אביב v2 – פתיחת פיה AI (fairy-3) + צילום אמיתי
   approved: true
   status: scheduled
-  reel_key: '2026-12-12'
   ai_generated: true
 - date: '2026-12-11'
   time: '19:00'
