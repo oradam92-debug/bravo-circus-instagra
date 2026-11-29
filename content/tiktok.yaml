@@ -391,7 +391,7 @@ posts:
   status: withdrawn
   source: צילום אמיתי / הפרומו הערוך של המשתמש
   review: חדר העריכה סבבים 3–4 – אושר ע״י המשתמש 29.11
-  buffer_id: 6b0c1cfb7efd61abd3386704
+  buffer_id: null
   scheduled_for: 2026-12-01 19:00
   withdrawn_reason: השער זהה ל"רגע... הוא באמת עף" – מתוזמן מחדש עם שער אחר
 - id: crowd-beat
