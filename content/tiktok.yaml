@@ -435,10 +435,10 @@ posts:
   caption: '13 שניות בלי לנשום 😮‍💨 מה עשה לכם הכי וואו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #אקרובטיקה'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי / הפרומו הערוך של המשתמש
   review: חדר העריכה סבבים 3–4 – אושר ע״י המשתמש 29.11
-  buffer_id: null
+  buffer_id: 6b0c8b847409e3e862accdfd
   scheduled_for: 2026-12-01 19:00
   cover_ms: 3600
   cover_group: beat
