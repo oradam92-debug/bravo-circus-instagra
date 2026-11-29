@@ -1,7 +1,7 @@
 name: טיקטוק – תזמון פוסטים ב-Buffer
 on:
   schedule:
-    - cron: "12 * * * *"   # כל שעה: מעביר ל-Buffer פוסטים מאושרים של ה-36 שעות הקרובות
+    - cron: "12 * * * *"   # כל שעה: מעביר ל-Buffer פוסטים מאושרים של ה-72 שעות הקרובות
   workflow_dispatch:
     inputs:
       check:
@@ -19,7 +19,7 @@ jobs:
     env:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       TIKTOK_DRY_RUN: ${{ vars.TIKTOK_DRY_RUN || 'false' }}
-      TIKTOK_HORIZON_HOURS: ${{ vars.TIKTOK_HORIZON_HOURS || '36' }}
+      TIKTOK_HORIZON_HOURS: ${{ vars.TIKTOK_HORIZON_HOURS || '72' }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4

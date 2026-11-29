@@ -126,7 +126,7 @@ def sync(cfg, notify) -> None:
         raise SystemExit("שגיאות בתור הטיקטוק:\n" + "\n".join(errs))
     tz = ZoneInfo(cfg.timezone)
     now = dt.datetime.now(tz)
-    horizon = now + dt.timedelta(hours=float(os.getenv("TIKTOK_HORIZON_HOURS", "36")))
+    horizon = now + dt.timedelta(hours=float(os.getenv("TIKTOK_HORIZON_HOURS", "72")))
     todo = []
     for p in posts:
         if not p.get("approved") or p.get("buffer_id") or p.get("status") in {"scheduled", "published"}:
@@ -186,3 +186,13 @@ def check(cfg) -> None:
         print("introspection:", e)
     errs = validate(load())
     print("תור טיקטוק תקין" if not errs else "\n".join(errs))
+    q = """query($i: PostsInput!) { posts(input: $i, first: 50) { edges { node { id text dueAt status error { message } } } } }"""
+    for st in ("sent", "error", "sending", "scheduled"):
+        try:
+            nodes = [e["node"] for e in buf.gql(q, {"i": {"organizationId": ch["org"],
+                     "filter": {"channelIds": [ch["id"]], "status": [st]}}})["posts"]["edges"]]
+        except BufferError as e:
+            print(st, "?", e); continue
+        for n in nodes:
+            err = (n.get("error") or {}).get("message", "")
+            print(f"STATUS {st} | {n.get('dueAt')} | {(n.get('text') or '')[:40]} | {err}")
