@@ -7,6 +7,9 @@ on:
       check:
         description: "בדיקת חיבור בלבד (true/false)"
         default: "false"
+      cleanup:
+        description: "למחוק מ-Buffer פוסטים מתוזמנים בלי כיתוב שהסוכן לא יצר (true/false)"
+        default: "false"
 permissions:
   contents: write
   issues: write
@@ -30,7 +33,9 @@ jobs:
       - run: pip install -r requirements.txt
       - if: ${{ inputs.check == 'true' }}
         run: python -m agent.main tiktok-check
-      - if: ${{ inputs.check != 'true' }}
+      - if: ${{ inputs.cleanup == 'true' }}
+        run: python -m agent.main tiktok-cleanup
+      - if: ${{ inputs.check != 'true' && inputs.cleanup != 'true' }}
         run: python -m agent.main tiktok
       - name: Save state
         if: ${{ inputs.check != 'true' }}
