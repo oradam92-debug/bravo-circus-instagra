@@ -59,5 +59,5 @@
   "ducking before the 6.86 cut is not possible on the combined narrator+music track; the natural dip before D (7.17) does that job",
   "applause only under the logo; no applause on the landing (it falls inside the narrator sentence)"
  ],
- "how_to_mix": "sum 4 stems at 0 dB from t=0, then alimiter=limit=0.84 (true-peak safe); or use mix_ref.wav"
+ "how_to_mix": "sum 4 stems at 0 dB from t=0 (amix=inputs=4:normalize=0), then aresample=192000,alimiter=limit=0.84:attack=1:release=50:level=disabled,aresample=48000 - level=disabled is REQUIRED (alimiter auto-gains by default); or simply use mix_ref.wav"
 }

@@ -105,7 +105,7 @@ def build(reel,length,vm_filter,events,applause,notes):
     info={'reel':reel,'length_s':round(N/SR,3),'gain_applied_db':round(20*np.log10(g),2),'mix_ref':{'I_LUFS':I2,'TP_dBTP':tp},
           'stem_rms_vs_voice_music_db':rel,'events':[{'type':k,'t':t,'gain_db':gg} for k,t,gg in events],
           'applause':[{'cut':a,'t':t,'gain_db':gg} for a,t,gg,_ in applause],'notes':notes,
-          'how_to_mix':'sum 4 stems at 0 dB from t=0, then alimiter=limit=0.84 (true-peak safe); or use mix_ref.wav'}
+          'how_to_mix':'sum 4 stems at 0 dB from t=0 (amix=inputs=4:normalize=0), then aresample=192000,alimiter=limit=0.84:attack=1:release=50:level=disabled,aresample=48000 - level=disabled is REQUIRED (alimiter auto-gains by default); or simply use mix_ref.wav'}
     json.dump(info,open(f'{d}/{reel}_cues.json','w'),ensure_ascii=False,indent=1); print(json.dumps(info,ensure_ascii=False))
 X='acrossfade=d=0.14:c1=tri:c2=tri'
 # ---- 03 : A+B continuous 0.70-8.01 + D 11.87-15.00 (10.30) ; beat phase 0.19

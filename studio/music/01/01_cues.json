@@ -44,5 +44,5 @@
   "no riser: sound starts at frame 0 with the sparkle swell",
   "hit + bell at 4.56 = the \"צלצול\" of the script (bell partials inside the hit tail via sparkle at 5.00)"
  ],
- "how_to_mix": "sum 4 stems at 0 dB from t=0, then alimiter=limit=0.84 (true-peak safe); or use mix_ref.wav"
+ "how_to_mix": "sum 4 stems at 0 dB from t=0 (amix=inputs=4:normalize=0), then aresample=192000,alimiter=limit=0.84:attack=1:release=50:level=disabled,aresample=48000 - level=disabled is REQUIRED (alimiter auto-gains by default); or simply use mix_ref.wav"
 }
