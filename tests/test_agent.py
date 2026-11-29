@@ -32,8 +32,8 @@ def repo(tmp_path, monkeypatch):
 class FakeIG:
     def __init__(self): self.calls = []
     def me(self): return {"username": "circusbravo"}
-    def publish(self, urls, caption, ai_generated=False): self.calls.append(("pub", urls)); return "IG1"
-    def publish_story(self, url): self.calls.append(("story", url)); return "S1"
+    def publish(self, urls, caption, ai_generated=False, cover_url=None): self.calls.append(("pub", urls)); return "IG1"
+    def publish_story(self, url, ai_generated=False): self.calls.append(("story", url)); return "S1"
     def publish_facebook(self, urls, caption): self.calls.append(("fb", urls)); return "F1"
     def recent_media(self, limit=10): return [{"id": "M1", "caption": "פוסט", "permalink": "http://x"}]
     def comments(self, mid):

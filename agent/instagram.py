@@ -107,11 +107,14 @@ class Instagram:
         self._wait_container(cid)
         return cid
 
-    def publish(self, media_urls: list[str], caption: str, ai_generated: bool = False) -> str:
+    def publish(self, media_urls: list[str], caption: str, ai_generated: bool = False,
+                cover_url: str | None = None) -> str:
         """Publish a single image, a reel (single .mp4) or a carousel (2-10 items)."""
         if not media_urls:
             raise InstagramError("no media")
         flags = {"is_ai_generated": "true"} if ai_generated else {}
+        if cover_url and len(media_urls) == 1 and media_urls[0].lower().endswith((".mp4", ".mov")):
+            flags["cover_url"] = cover_url  # custom reel cover image (JPG)
         # hidden tags: people tagged on the media itself (visible only on tap), not in the caption
         tags = [c.strip().lstrip("@") for c in os.getenv("IG_USER_TAGS", "").split(",") if c.strip()]
         is_video = [u.lower().endswith((".mp4", ".mov")) for u in media_urls]
@@ -144,10 +147,12 @@ class Instagram:
             self._wait_container(cid)
         return self._write(f"{self.user_id}/media_publish", creation_id=cid)["id"]
 
-    def publish_story(self, media_url: str) -> str:
+    def publish_story(self, media_url: str, ai_generated: bool = False) -> str:
         """Publish an image or video as an Instagram Story."""
         is_video = media_url.lower().endswith((".mp4", ".mov"))
         params = {"media_type": "STORIES"}
+        if ai_generated:
+            params["is_ai_generated"] = "true"
         params["video_url" if is_video else "image_url"] = media_url
         tags = [c.strip().lstrip("@") for c in os.getenv("IG_STORY_TAGS", "").split(",") if c.strip()]
         try:
@@ -155,9 +160,10 @@ class Instagram:
                               **({"user_tags": json.dumps([{"username": u, "x": 0.5, "y": 0.85 - 0.06 * i}
                                                            for i, u in enumerate(tags[:20])])} if tags else {}))["id"]
         except InstagramError:
-            if not tags:
+            if not tags and not ai_generated:
                 raise
-            log.warning("story tagging failed – publishing without tags")
+            log.warning("story with tags/AI flag failed – publishing plain (AI text is burned into the media)")
+            params.pop("is_ai_generated", None)
             cid = self._write(f"{self.user_id}/media", **params)["id"]
         self._wait_container(cid)
         return self._write(f"{self.user_id}/media_publish", creation_id=cid)["id"]
