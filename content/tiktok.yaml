@@ -215,12 +215,13 @@ posts:
   media: tiktok/real/crowd-10s.mp4
   caption: 'ככה צוחקים בקרקס החלומות 😂 תייגו מישהו שחייב לראות את זה 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #ליצנים'
   ai: false
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   source: צילום אמיתי מהמופע (bravo_v01.mov)
   review: 'חדר העריכה: עורך/סאונדמן/בודק תוכן/יועץ טיקטוק – אושר ע״י המשתמש 29.11'
   buffer_id: 6b0c00f36bb6589bea68e014
   scheduled_for: 2026-11-30 19:30
+  withdrawn_reason: פנים של ילדים מזוהים – החלטת המשתמש 30.11
 - id: real-promo
   date: '2026-12-01'
   time: '19:00'
