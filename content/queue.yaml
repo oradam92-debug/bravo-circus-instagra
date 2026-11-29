@@ -272,52 +272,52 @@ posts:
 - date: '2026-11-30'
   time: '13:00'
   media:
-  - short-silks-kupat.mp4
-  caption: 'רגע לפני שהבד נפתח באוויר… 🤸‍♀️✨
+  - real/2026-11-30-13-short.mp4
+  caption: 'מעוף אחד – וכבר בתוך המופע 🤸✨
 
 
-    קרקס החלומות מבית בראבו – מופע חנוכה לכל המשפחה, בכל רחבי הארץ 🎪
+    קרקס החלומות מבית בראבו – מופע קרקס משפחתי לחנוכה, בכל רחבי הארץ 🎪
+
+
+    איזה רגע הכי הייתם רוצים לראות מקרוב? 👇
 
 
     🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
 
 
-    מי מכם כבר יודע לאיזו עיר מגיעים? 👇
-
-
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #בילוילדים #קרקס #רילס'
-  idea: רילס קצר AI – טיסו, לוגו קופת ת״א
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #אקרובטיקה'
+  idea: רילס קצר מהמופע האמיתי
   approved: true
   status: scheduled
-  ai_generated: true
 - date: '2026-11-30'
   time: '16:00'
   media:
-  - reels/2026-12-01.mp4
-  caption: '🪶 נוצות הקסם עפו… ונחתו בחיפה!
+  - real/2026-11-30-16-haifa.mp4
+  caption: 'חיפה, מחר כל זה על הבמה אצלכם ✨
 
 
-    מופע קרקס בינלאומי לכל המשפחה בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
 
     📅 יום שלישי, 1.12 · 🕐 16:30
 
     📍 אודיטוריום חיפה
 
 
-    🎟️ כרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
+    מי אצלכם הכי מחכה – הקטנים או הגדולים? 👇
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #חיפה #מופעלילדים #בילוילדים #רילס'
-  idea: רילס קלינג – חיפה
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #חיפה'
+  idea: רילס חיפה מהמופע האמיתי
   approved: true
   status: scheduled
   reel_key: '2026-12-01'
 - date: '2026-11-30'
   time: '19:00'
   media:
-  - ai/2026-11-30-08890973.jpg
+  - real/2026-11-30-19-story.mp4
   caption: '🌙 שאלה לפני השינה: על מה חלמתם הלילה? 🌙
 
 
@@ -340,11 +340,9 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים #קרקס #שחלוםעולהעלכלדמיון'
-  idea: 'שאלה לקהל: על מה הילדים חלמו, כדי לעודד תגובות ולקשור לעלילת לוכד החלומות.'
+  idea: שאלת החלום – שמלת הלד מהמופע האמיתי
   approved: true
   status: scheduled
-  ai_generated: true
-  image_prompt: 'Vibrant festive digital illustration, magical circus art style: a cheerful illustrated juggler in a sparkly purple-and-gold costume tosses glowing golden hoops and colorful balls in the air. Around them float dreamy translucent bubbles, each holding a different tiny dream scene: a rocket, a castle, a rainbow, a sleepy moon. Background: red-and-gold striped circus tent, warm string lights, twinkling stars, drifting balloons. Rich purple, gold and red palette with a soft magical glow. Square composition, centered eye-catching subject. No text, no letters, no logos, no real people, no famous characters. Clearly an artistic illustration, not a photograph.'
 - date: '2026-12-01'
   time: '13:00'
   media:
