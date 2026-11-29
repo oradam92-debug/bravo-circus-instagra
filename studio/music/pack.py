@@ -128,3 +128,11 @@ build('01',7.55,f"[0]atrim=3.45:8.01,asetpts=N/SR/TB,afade=t=in:d=0.06[b];[0]atr
    ('sparkle',5.00,-15)],   # small bell on logo 5.00 (beat)
   [('applause_tail_logo_3.8s',4.95,-19,6.6)],
   ['no riser: sound starts at frame 0 with the sparkle swell','hit + bell at 4.56 = the "צלצול" of the script (bell partials inside the hit tail via sparkle at 5.00)'])
+# ---- 01-ad (Daniel v4-ad): hard cut 1->2 moved to 1.4475 (beat 0.114+3P); leak 4.49-4.61, logo 5.00 unchanged
+build('01-ad',7.55,f"[0]atrim=3.45:8.01,asetpts=N/SR/TB,afade=t=in:d=0.06[b];[0]atrim=11.87:15.0,asetpts=N/SR/TB[d];[b][d]{X},alimiter=limit=0.89",
+  [('sparkle',0.40,-9),     # wand flares at frame 0, feather 0.2-0.4
+   ('whoosh',1.4475,-7),    # feather -> hard cut to the curtains, peak exactly on the cut
+   ('hit',4.56,-8),         # light-leak peak 4.55 (beat)
+   ('sparkle',5.00,-15)],   # bell on logo
+  [('applause_tail_logo_3.8s',4.95,-19,6.6)],
+  ['v4-ad: cut 1->2 is a hard cut at 1.4475 (was zoom-through 2.34)'])

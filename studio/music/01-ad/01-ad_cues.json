@@ -1,0 +1,47 @@
+{
+ "reel": "01-ad",
+ "length_s": 7.55,
+ "gain_applied_db": 0.4,
+ "mix_ref": {
+  "I_LUFS": -14.0,
+  "TP_dBTP": -1.5
+ },
+ "stem_rms_vs_voice_music_db": {
+  "sfx": -21.8,
+  "applause": -22.4,
+  "room": -34.2
+ },
+ "events": [
+  {
+   "type": "sparkle",
+   "t": 0.4,
+   "gain_db": -9
+  },
+  {
+   "type": "whoosh",
+   "t": 1.4475,
+   "gain_db": -7
+  },
+  {
+   "type": "hit",
+   "t": 4.56,
+   "gain_db": -8
+  },
+  {
+   "type": "sparkle",
+   "t": 5.0,
+   "gain_db": -15
+  }
+ ],
+ "applause": [
+  {
+   "cut": "applause_tail_logo_3.8s",
+   "t": 4.95,
+   "gain_db": -19
+  }
+ ],
+ "notes": [
+  "v4-ad: cut 1->2 is a hard cut at 1.4475 (was zoom-through 2.34)"
+ ],
+ "how_to_mix": "sum 4 stems at 0 dB from t=0 (amix=inputs=4:normalize=0), then aresample=192000,alimiter=limit=0.84:attack=1:release=50:level=disabled,aresample=48000 - level=disabled is REQUIRED (alimiter auto-gains by default); or simply use mix_ref.wav"
+}
