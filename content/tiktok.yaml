@@ -219,7 +219,7 @@ posts:
   status: withdrawn
   source: צילום אמיתי מהמופע (bravo_v01.mov)
   review: 'חדר העריכה: עורך/סאונדמן/בודק תוכן/יועץ טיקטוק – אושר ע״י המשתמש 29.11'
-  buffer_id: 6b0c00f36bb6589bea68e014
+  buffer_id: null
   scheduled_for: 2026-11-30 19:30
   withdrawn_reason: פנים של ילדים מזוהים – החלטת המשתמש 30.11
 - id: real-promo
