@@ -423,11 +423,12 @@ posts:
   caption: 'מחר אנחנו במודיעין! 🎪 היכל התרבות מודיעין מכבים רעות · יום שני 30.11 · 16:45 ו־18:30. מי מגיע? תייגו את מי שבא איתכם 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #מודיעין'
   ai: false
   approved: true
-  status: scheduled
+  status: deleted-by-user
   source: הפרומו הערוך של המשתמש (גרסה קצרה) + פס עיר
   review: אושר ע״י המשתמש 29.11 18:19
   buffer_id: 6b0c512accd88670280d95cd
   scheduled_for: 2026-11-29 18:32
+  note: נמחק באפליקציה – נראה כפול לפרומו
 - id: beat-13-led
   date: '2026-12-01'
   time: '19:00'
@@ -442,3 +443,15 @@ posts:
   scheduled_for: 2026-12-01 19:00
   cover_ms: 3600
   cover_group: beat
+- id: modiin-beat
+  date: '2026-11-29'
+  time: '22:55'
+  media: tiktok/real/modiin-beat-11s.mp4
+  cover_ms: 9600
+  cover_group: modiin-beat
+  caption: 'מחר אנחנו במודיעין! 🎪 היכל התרבות מודיעין מכבים רעות · יום שני 30.11 · 16:45 ו־18:30. מי מגיע? תייגו את מי שבא איתכם 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #מודיעין'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – עריכה על הביט
+  review: אושר ע״י המשתמש 29.11 22:45
