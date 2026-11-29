@@ -132,6 +132,24 @@ def cmd_publish(cfg: Config, _args) -> None:
             if not m.lower().endswith(tuple(MEDIA_EXT)):
                 raise SystemExit(f"{m}: אינסטגרם מקבל רק JPG לתמונות ו-MP4 לסרטונים")
         urls = [f"{cfg.media_base_url}/{m}" for m in p["media"]]
+        if p.get("story_only"):
+            # Story only (no feed post, no stickers – all info is burned into the media)
+            if cfg.dry_run:
+                print(f"[DRY_RUN] סטורי בלבד: {p['date']} {p['media']}")
+                continue
+            try:
+                p["story_id"] = ig.publish_story(urls[0])
+            except InstagramError as e:
+                log.error("story-only failed for %s: %s", p["date"], e)
+                p["last_error"] = str(e)[:300]
+                continue
+            p.update(status="published", published_at=t.isoformat(timespec="minutes"))
+            p.pop("last_error", None)
+            save_queue(queue)
+            done += 1
+            published.append(f"📱 **פורסם סטורי** – {p.get('idea') or p['media'][0]}")
+            print(f"סטורי פורסם: {p['date']} -> {p['story_id']}")
+            continue
         try:
             ig_id = ig.publish(urls, p["caption"], ai_generated=bool(p.get("ai_generated")))
         except InstagramError as e:
