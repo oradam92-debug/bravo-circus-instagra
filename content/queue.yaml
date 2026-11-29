@@ -470,6 +470,29 @@ posts:
   approved: true
   status: scheduled
 - date: '2026-12-03'
+  time: '10:00'
+  media:
+  - reel-03-rosh-haayin.mp4
+  caption: 'ראש העין, מי עף הכי גבוה – מקבל סופגנייה 🍩😄
+
+
+    קרקס החלומות מבית בראבו מגיע היום להיכל התרבות ראש העין
+
+    📅 יום חמישי, 3.12 · 🕐 16:30 | 18:30
+
+
+    ריבה או שוקולד – מה אתם לוקחים? 👇
+
+
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #ראשהעין'
+  idea: רילס אולפן 03 – בסקולה ראש העין, הפיה והסופגנייה (אושר ע״י ישראל)
+  approved: true
+  status: scheduled
+  ai_generated: true
+- date: '2026-12-03'
   time: '13:00'
   media:
   - short-juggler-kupat.mp4
@@ -522,6 +545,27 @@ posts:
   status: scheduled
   ai_generated: true
   image_prompt: 'Colorful festive digital illustration in a magical circus style: inside a grand red-and-gold striped circus tent, two illustrated acrobats in sparkly purple and gold costumes fly gracefully between swinging trapezes high above the ring. Warm golden spotlights, glittering stars, floating balloons and red velvet curtains in the background. A rich purple and gold color palette with a dreamy glow. Vertical portrait composition with a bold central focal point that stands out in a social feed. Whimsical, cartoon-like illustrated characters with no recognizable figures. No text, no letters, no logos. Clearly a stylized artistic illustration, not a photograph.'
+- date: '2026-12-04'
+  time: '10:00'
+  media:
+  - reel-01-first-candle.mp4
+  caption: 'הערב נדלק הנר הראשון – והחלום מתחיל לעוף 🕎✨
+
+
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – מופע קרקס משפחתי לחנוכה, בכל רחבי הארץ 🎪
+
+
+    איזו משאלה הייתם מבקשים מהנר הראשון? 👇
+
+
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #הנרהראשון'
+  idea: רילס אולפן 01 – הנר הראשון, הפיה מדליקה (אושר ע״י ישראל)
+  approved: true
+  status: scheduled
+  ai_generated: true
 - date: '2026-12-04'
   time: '16:00'
   media:
