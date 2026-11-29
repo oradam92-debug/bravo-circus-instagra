@@ -287,9 +287,7 @@ posts:
 
     📍 אודיטוריום חיפה
 
-    📅 2026-12-01
-
-    🕓 16:30
+    📅 יום שלישי, 1.12 · 🕐 16:30
 
 
     מי מגיע עם הילדים? 👇
@@ -354,7 +352,7 @@ posts:
   time: '19:00'
   media:
   - real/2026-11-30-19-story.mp4
-  caption: '🌙 שאלה לפני השינה: על מה חלמתם הלילה? 🌙
+  caption: '🌙 שאלה לפני השינה: על מה הילדים שלכם הכי רוצים לחלום הלילה? 🌙
 
 
     אנחנו אוהבים לשמוע חלומות, גדולים כקטנים. 💭
@@ -362,9 +360,7 @@ posts:
     מצחיקים, מוזרים או מלאי קסם.
 
 
-    כתבו לנו בתגובות מה הילדים שלכם חלמו. 👇
-
-    או מה הם היו רוצים לחלום, אם יש להם מכשף לשכנע… 😉
+    כתבו לנו בתגובות מה הם הכי רוצים לחלום 👇
 
 
     בקרקס החלומות החלום תמיד עולה על כל דמיון. 🎪
@@ -382,52 +378,51 @@ posts:
 - date: '2026-12-01'
   time: '13:00'
   media:
-  - short-bascule-kupat.mp4
-  caption: 'עפים לגובה בלי הכנה מוקדמת 😮🎪
+  - real/2026-12-01-13-short.mp4
+  caption: 'אש, אור ומעוף – רגע אחד מתוך המופע 🔥✨
 
 
-    בסקולה, ג׳אגלינג וטיסו אווירי – קרקס החלומות מבית בראבו, חנוכה 2026 בכל רחבי הארץ
+    קרקס החלומות מבית בראבו – אקרובטיקה, הומור וקסם לכל המשפחה, בחנוכה בכל רחבי הארץ 🎪
+
+
+    איזה קטע אתם הכי רוצים לראות? 👇
 
 
     🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
 
 
-    עם מי אתם באים למופע? ספרו לנו בתגובות 👇
-
-
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #בילוילדים #קרקס #רילס'
-  idea: רילס קצר AI – בסקולה, לוגו קופת ת״א
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #קרקס'
+  idea: רילס קצר מהמופע האמיתי
   approved: true
   status: scheduled
-  ai_generated: true
 - date: '2026-12-01'
   time: '16:00'
   media:
-  - reels/2026-12-02.mp4
-  caption: '🤸‍♀️ נס ציונה, תפנו מקום לקסם!
+  - real/2026-12-01-16-nesziona.mp4
+  caption: 'נס ציונה, מחר הווילון נפתח בשבילכם ✨
 
 
-    מופע קרקס בינלאומי לכל המשפחה בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
 
     📅 יום רביעי, 2.12 · 🕐 16:45
 
     📍 היכל נס ציונה
 
 
-    🎟️ כרטיסים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
+    עם מי אתם באים – סבא וסבתא או כל החבורה? 👇
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #נסציונה #מופעלילדים #בילוילדים #רילס'
-  idea: רילס קלינג – נס ציונה
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #נסציונה'
+  idea: רילס נס ציונה מהמופע האמיתי
   approved: true
   status: scheduled
-  reel_key: '2026-12-02'
 - date: '2026-12-01'
   time: '19:00'
   media:
-  - ai/2026-12-01-35624683.jpg
+  - real/2026-12-01-19-story.mp4
   caption: '🕎 עוד 3 ימים וחנוכה מתחיל! 🕎
 
 
@@ -454,53 +449,51 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #חנוכה2026 #מופעלילדים #בילוילדים #קרקס #שחלוםעולהעלכלדמיון'
-  idea: ספירה לאחור לחנוכה עם מידע מעשי (משך, גילאים, כרטיס לכל גיל, אולמות מקורים) והפניה לכל המועדים.
+  idea: ספירה לאחור ומידע מעשי – וידאו מהמופע האמיתי
   approved: true
   status: scheduled
-  ai_generated: true
-  image_prompt: 'Festive magical digital illustration in a circus fantasy style: a large ornate nine-branch Hanukkah menorah (hanukkiah) with unlit candles stands in the foreground, made of gold and decorated with violet crystals. Behind it is a glowing red-and-gold striped circus tent, a Ferris wheel lit with tiny lights, floating balloons and a night sky full of golden stars. Tiny sparkles hint at the holiday about to begin. Deep purple and gold palette, velvet red curtains framing the sides, ornate golden frame details. Portrait composition, strong central focal point that stands out in a feed. No text, no letters, no numbers, no logos, no real people, no famous characters. Clearly an artistic illustration, not a photograph.'
 - date: '2026-12-02'
   time: '16:00'
   media:
-  - reels/2026-12-03.mp4
-  caption: '🎉 עוד יום אחד וקרקס החלומות בראש העין!
+  - real/2026-12-02-16-roshhaayin.mp4
+  caption: 'ראש העין, מחר החלום נוחת אצלכם 🌙🎪
 
 
-    מופע קרקס בינלאומי לכל המשפחה בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם 🎪
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור, מוזיקה וקסם
 
     📅 יום חמישי, 3.12 · 🕐 16:30 | 18:30
 
     📍 היכל התרבות ראש העין
 
 
-    🎟️ כרטיסים בקופת תל אביב:
+    מי אצלכם הכי אוהב ליצנים? 👇
 
-    https://www.kupat.co.il/bravo_circus
-
-
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #ראשהעין #מופעלילדים #בילוילדים #רילס'
-  idea: רילס קלינג – ראש העין
-  approved: true
-  status: scheduled
-  reel_key: '2026-12-03'
-- date: '2026-12-02'
-  time: '20:00'
-  media:
-  - promo-reel-square.mp4
-  idea: רילס – טריילר הקמפיין (ריבועי)
-  caption: 'הקסם כבר בדרך אליכם! 🎪✨
-
-    קרקס החלומות מבית בראבו – מופע חדש לכל המשפחה, מומלץ לגילאי 3–12
-
-
-    🌙 שעה ורבע של אקרובטיקה, צבע ודמיון בלי גבולות
-
-    📍 מודיעין · חיפה · נס ציונה · ראש העין · פתח תקווה · קריית מוצקין · באר שבע · ראשון לציון · נתניה · תל אביב ועוד
 
     🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
 
 
-    #קרקסבראבו #קרקסהחלומות #חנוכה #חנוכה2026 #מופעלילדים #בילוילדים #קרקס #רילס'
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #ראשהעין'
+  idea: רילס ראש העין מהמופע האמיתי
+  approved: true
+  status: scheduled
+- date: '2026-12-02'
+  time: '20:00'
+  media:
+  - real/2026-12-02-20-real-c-achinomi.mp4
+  idea: מתוך המופע – צילום אמיתי
+  caption: 'מעוף אמיתי, קהל אמיתי – מתוך המופע 🤸‍♂️✨
+
+
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – אקרובטיקה, הומור וקסם לכל המשפחה. חנוכה 2026, בכל רחבי הארץ עד 12.12 🕎🎪
+
+
+    איזה רגע עצר לכם את הנשימה? 👇
+
+
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #אקרובטיקה'
   approved: true
   status: scheduled
 - date: '2026-12-03'
@@ -624,6 +617,7 @@ posts:
   approved: true
   status: scheduled
   reel_key: '2026-12-05'
+  ai_generated: true
 - date: '2026-12-04'
   time: '19:00'
   media:
@@ -687,6 +681,7 @@ posts:
   approved: true
   status: scheduled
   reel_key: '2026-12-06'
+  ai_generated: true
 - date: '2026-12-05'
   time: '19:00'
   media:
@@ -744,6 +739,7 @@ posts:
   approved: true
   status: scheduled
   reel_key: '2026-12-07'
+  ai_generated: true
 - date: '2026-12-06'
   time: '19:00'
   media:
@@ -794,6 +790,7 @@ posts:
   approved: true
   status: scheduled
   reel_key: '2026-12-08'
+  ai_generated: true
 - date: '2026-12-07'
   time: '19:00'
   media:
@@ -852,6 +849,7 @@ posts:
   approved: true
   status: scheduled
   reel_key: '2026-12-09'
+  ai_generated: true
 - date: '2026-12-08'
   time: '19:00'
   media:
@@ -909,6 +907,7 @@ posts:
   approved: true
   status: scheduled
   reel_key: '2026-12-10'
+  ai_generated: true
 - date: '2026-12-09'
   time: '19:00'
   media:
@@ -966,6 +965,7 @@ posts:
   approved: true
   status: scheduled
   reel_key: '2026-12-11'
+  ai_generated: true
 - date: '2026-12-10'
   time: '19:00'
   media:
@@ -1020,6 +1020,7 @@ posts:
   approved: true
   status: scheduled
   reel_key: '2026-12-12'
+  ai_generated: true
 - date: '2026-12-11'
   time: '19:00'
   media:
