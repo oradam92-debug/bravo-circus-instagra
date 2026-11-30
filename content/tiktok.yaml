@@ -458,3 +458,39 @@ posts:
   review: אושר ע״י המשתמש 29.11 22:45
   buffer_id: 6b0c8f847409e3e862ae6eec
   scheduled_for: 2026-11-29 22:58
+- id: short-flips
+  date: '2026-11-30'
+  time: '12:30'
+  media: tiktok/real/short-flips.mp4
+  cover_ms: 2400
+  cover_group: short-flips
+  caption: 'כמה סלטות? תספרו 😱 כתבו את המספר בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #אקרובטיקה'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – קליפ קצר
+  review: צוות הטיקטוק – אושר ע״י המשתמש 30.11 02:01
+- id: short-light
+  date: '2026-11-30'
+  time: '20:30'
+  media: tiktok/real/short-light.mp4
+  cover_ms: 600
+  cover_group: short-light
+  caption: 'נס של אור ✨🕎 חג אורים שמח מקרקס החלומות! איזה רגע הכי יפה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – קליפ קצר
+  review: צוות הטיקטוק – אושר ע״י המשתמש 30.11 02:01
+- id: short-silks
+  date: '2026-12-01'
+  time: '12:30'
+  media: tiktok/real/short-silks.mp4
+  cover_ms: 600
+  cover_group: short-silks
+  caption: 'כמה כוח צריך בשביל זה? 💪 כתבו בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #אקרובטיקה'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – קליפ קצר
+  review: צוות הטיקטוק – אושר ע״י המשתמש 30.11 02:01
