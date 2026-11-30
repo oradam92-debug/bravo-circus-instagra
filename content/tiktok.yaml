@@ -554,9 +554,11 @@ posts:
   caption: 'מי יירטב? 😂 עצרו את הסרטון ונחשו לפני הסוף 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #ליצנים'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי (Bravo_V03) – קליפ קצר
   review: אושר ע״י המשתמש 30.11 13:17
+  buffer_id: 6b0d5bd76192a8b7461cfb02
+  scheduled_for: 2026-11-30 19:30
 - id: short-colors
   date: '2026-12-01'
   time: '15:00'
@@ -566,9 +568,11 @@ posts:
   caption: 'איזה צבע אתם? 🌈 כתבו בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי (Bravo_V03) – קליפ קצר
   review: אושר ע״י המשתמש 30.11 13:17
+  buffer_id: 6b0d5bd89a5a795287ab9f13
+  scheduled_for: 2026-12-01 15:00
 - id: short-cube
   date: '2026-12-02'
   time: '19:00'
@@ -578,6 +582,8 @@ posts:
   caption: 'מה זה הדבר הזה?! 🤯 כתבו לנו מה אתם רואים 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי (Bravo_V03) – קליפ קצר
   review: אושר ע״י המשתמש 30.11 13:17
+  buffer_id: 6b0d5bd90c23e82a0c1c8bd3
+  scheduled_for: 2026-12-02 19:00
