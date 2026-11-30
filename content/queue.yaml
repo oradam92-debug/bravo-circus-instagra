@@ -804,6 +804,15 @@ posts:
   approved: true
   status: scheduled
 - date: '2026-12-07'
+  time: 09:00
+  media:
+  - real/2026-12-07-09-story-v2.mp4
+  caption: ''
+  idea: סטורי בוקר – קריית מוצקין היום
+  approved: true
+  status: scheduled
+  story_only: true
+- date: '2026-12-07'
   time: '16:00'
   media:
   - real/2026-12-07-16-yagur.mp4
@@ -852,11 +861,54 @@ posts:
   approved: true
   status: scheduled
 - date: '2026-12-07'
+  time: '19:00'
+  media:
+  - real/2026-12-07-19-story-1-v3.mp4
+  caption: ''
+  idea: סטורי ערב – הגמר בתל אביב שבת 12.12
+  approved: true
+  status: scheduled
+  story_only: true
+- date: '2026-12-07'
   time: '19:01'
   media:
-  - real/2026-12-07-19-story-2-v2.mp4
+  - real/2026-12-07-19-story-2-v3.mp4
   caption: ''
   idea: סטורי ערב – יגור, טקסט צרוב
+  approved: true
+  status: scheduled
+  story_only: true
+- date: '2026-12-07'
+  time: '20:30'
+  media:
+  - real/2026-12-07-2030-dont-try-2-v2.mp4
+  cover: real/2026-12-07-2030-dont-try-2-cover.jpg
+  caption: 'אל תנסו את זה בבית 🚫🏠 #2: קרש אחד, קפיצה אחת – ואקרובט עף לגובה 🤸
+
+    פעלול של אמנים מקצועיים, אחרי שנים של אימונים – בבית רק מוחאים כפיים 👏
+
+
+    ככה זה נראה מקרוב, בהילוך איטי – ועוד יותר מדהים באולם ✨
+
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – חנוכה 2026, בכל רחבי הארץ עד 12.12 🎪
+
+
+    כמה זמן לדעתכם מתאמנים על פעלול כזה? 👇
+
+
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #אלתנסואתזהבבית #אקרובטיקה'
+  idea: 'אל תנסו את זה בבית #2 – בסקולה'
+  approved: true
+  status: scheduled
+- date: '2026-12-08'
+  time: 09:00
+  media:
+  - real/2026-12-08-09-story-v2.mp4
+  caption: ''
+  idea: סטורי בוקר – יגור היום
   approved: true
   status: scheduled
   story_only: true
@@ -887,7 +939,7 @@ posts:
 - date: '2026-12-08'
   time: '19:00'
   media:
-  - real/2026-12-08-19-story-v2.mp4
+  - real/2026-12-08-19-story-v3.mp4
   caption: ''
   idea: סטורי ערב – באר שבע, טקסט צרוב
   approved: true
@@ -902,7 +954,7 @@ posts:
     פעלול של אמנים מקצועיים, אחרי שנים של אימונים – בבית רק מוחאים כפיים 👏
 
 
-    בעיטה אחת מהמקפצה – ונדמה שהוא ממשיך עד הירח 🌙
+    בעיטה אחת מהמקפצה – ונדמה שהוא ממשיך עד הירח ✨
 
     קרקס החלומות מבית בראבו בהנחיית אחינומי – חנוכה 2026, בכל רחבי הארץ עד 12.12 🎪
 
@@ -918,10 +970,11 @@ posts:
   approved: true
   status: scheduled
   ai_generated: true
+  cover: real/2026-12-08-20-dont-try-3-cover.jpg
 - date: '2026-12-09'
   time: 09:00
   media:
-  - real/2026-12-09-08-story-v2.mp4
+  - real/2026-12-09-08-story-v3.mp4
   caption: ''
   idea: סטורי בוקר באר שבע – היום, טקסט צרוב
   approved: true
@@ -984,6 +1037,15 @@ posts:
   status: scheduled
   ai_generated: true
   image_prompt: 'Colorful festive digital illustration in a magical circus fairytale style: a small illustrated girl in pajamas sits on a floating velvet cushion in a dreamy night sky, holding a glowing dreamcatcher whose feathers are shimmering purple and gold. A few magic feathers drift away on a sparkling breeze, surrounded by twinkling stars, glowing purple crystals and tiny floating balloons. In the background is a faint red-and-gold striped circus tent and a small Ferris wheel on a distant hill. Rich purple and gold palette with warm lights and a whimsical atmosphere. Absolutely no text, letters or logos. No real people and no known characters. Stylized artistic illustration, not a photograph. Square composition, eye-catching focal point in the center.'
+- date: '2026-12-10'
+  time: 09:00
+  media:
+  - real/2026-12-10-09-story-v2.mp4
+  caption: ''
+  idea: סטורי בוקר – ראשון לציון היום
+  approved: true
+  status: scheduled
+  story_only: true
 - date: '2026-12-10'
   time: '13:00'
   media:
@@ -1065,6 +1127,15 @@ posts:
   - real/2026-12-10-19-story-v2.mp4
   caption: ''
   idea: סטורי ערב – נתניה, טקסט צרוב
+  approved: true
+  status: scheduled
+  story_only: true
+- date: '2026-12-11'
+  time: 08:30
+  media:
+  - real/2026-12-11-08-story-v3.mp4
+  caption: ''
+  idea: סטורי בוקר – נתניה היום (S47)
   approved: true
   status: scheduled
   story_only: true
