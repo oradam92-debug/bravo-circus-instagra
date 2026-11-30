@@ -583,6 +583,15 @@ posts:
   status: scheduled
   ai_generated: true
 - date: '2026-12-04'
+  time: '15:45'
+  media:
+  - real/2026-12-04-1545-story-v3.mp4
+  caption: ''
+  idea: סטורי – חג אורים שמח, גן שמואל (S39), טקסט צרוב
+  approved: true
+  status: scheduled
+  story_only: true
+- date: '2026-12-04'
   time: '16:00'
   media:
   - real/2026-12-04-16-ganshmuel.mp4
@@ -646,6 +655,15 @@ posts:
   ai_generated: true
   image_prompt: 'Festive digital illustration in a magical circus style: a giant glowing golden candelabra with nine softly lit flames stands in the center of a whimsical circus fairground at dusk. Behind it are a red-and-gold striped circus tent, a sparkling Ferris wheel and floating balloons in purple, gold and blue. Purple crystals glitter at the sides and a starry night sky glows above. Square composition with a strong central focal point that stands out in a social feed. Warm Hanukkah atmosphere with an enchanted circus feel. No people, no text, no letters, no logos. Clearly a stylized artistic illustration, not a photograph.'
 - date: '2026-12-05'
+  time: 08:30
+  media:
+  - real/2026-12-05-0830-story-v2.mp4
+  caption: ''
+  idea: סטורי בוקר – גן שמואל היום, טקסט צרוב
+  approved: true
+  status: scheduled
+  story_only: true
+- date: '2026-12-05'
   time: '16:00'
   media:
   - real/2026-12-05-16-petahtikva.mp4
@@ -693,6 +711,15 @@ posts:
   idea: קרוסלת העלילה – תמונות מהמופע
   approved: true
   status: scheduled
+- date: '2026-12-06'
+  time: 09:00
+  media:
+  - real/2026-12-06-09-story-v2.mp4
+  caption: ''
+  idea: סטורי בוקר – פתח תקווה היום (S36), טקסט צרוב
+  approved: true
+  status: scheduled
+  story_only: true
 - date: '2026-12-06'
   time: '16:00'
   media:
@@ -746,7 +773,7 @@ posts:
 - date: '2026-12-06'
   time: '19:00'
   media:
-  - real/2026-12-06-19-story-v2.mp4
+  - real/2026-12-06-19-story-v3.mp4
   caption: ''
   idea: סטורי ערב – קריית מוצקין יום שני 7.12, טקסט צרוב
   approved: true
@@ -824,6 +851,15 @@ posts:
   idea: קרוסלה – התחנות האחרונות
   approved: true
   status: scheduled
+- date: '2026-12-07'
+  time: '19:01'
+  media:
+  - real/2026-12-07-19-story-2-v2.mp4
+  caption: ''
+  idea: סטורי ערב – יגור, טקסט צרוב
+  approved: true
+  status: scheduled
+  story_only: true
 - date: '2026-12-08'
   time: '16:00'
   media:
@@ -883,7 +919,7 @@ posts:
   status: scheduled
   ai_generated: true
 - date: '2026-12-09'
-  time: 08:00
+  time: 09:00
   media:
   - real/2026-12-09-08-story-v2.mp4
   caption: ''
@@ -1081,3 +1117,12 @@ posts:
   idea: קרוסלה "תודה לכל התחנות" – צילום אמיתי
   approved: true
   status: scheduled
+- date: '2026-12-12'
+  time: 08:00
+  media:
+  - real/2026-12-12-08-story-v3.mp4
+  caption: ''
+  idea: סטורי בוקר – היום ההופעות האחרונות, ת״א (BOW)
+  approved: true
+  status: scheduled
+  story_only: true
