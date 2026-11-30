@@ -457,6 +457,15 @@ posts:
   approved: true
   status: scheduled
 - date: '2026-12-02'
+  time: 08:00
+  media:
+  - real/2026-12-02-08-story-v2.mp4
+  caption: ''
+  idea: סטורי בוקר נס ציונה – היום, טקסט צרוב
+  approved: true
+  status: scheduled
+  story_only: true
+- date: '2026-12-02'
   time: '16:00'
   media:
   - real/2026-12-02-16-roshhaayin-v3.mp4
@@ -546,19 +555,12 @@ posts:
 - date: '2026-12-03'
   time: '15:00'
   media:
-  - real/2026-12-03-15-story.mp4
-  caption: 'ראש העין – עוד שעה וחצי מתחילים! 🎪
-
-    🕐 16:30 | 18:30 · היכל התרבות ראש העין
-
-
-    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
-
-
-    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #ראשהעין'
-  idea: עוד שעה וחצי – ראש העין (מהמופע)
+  - real/2026-12-03-15-story-v2.mp4
+  caption: ''
+  idea: סטורי ראש העין – טקסט צרוב
   approved: true
   status: scheduled
+  story_only: true
 - date: '2026-12-04'
   time: '10:00'
   media:
@@ -742,6 +744,15 @@ posts:
   ai_generated: true
   image_prompt: 'Colorful festive digital illustration in a magical circus storybook style: a large glowing dreamcatcher floating in a deep purple night sky above a red-and-gold striped circus tent. Shimmering golden and violet feathers drift out of it like sparks, and a few feathers glow with swirling light. Twinkling stars, soft golden string lights, small floating balloons and sparkling purple crystals in the foreground. Ornate gold frame-like swirls at the corners, rich purple and gold palette with warm red accents. Dreamy, whimsical and celebratory. Square composition, strong central focal point that stands out in a feed. No text, no letters, no logos, no real people, no recognizable characters. Clearly an artistic illustration, not a photograph.'
 - date: '2026-12-06'
+  time: '19:00'
+  media:
+  - real/2026-12-06-19-story-v2.mp4
+  caption: ''
+  idea: סטורי ערב – קריית מוצקין יום שני 7.12, טקסט צרוב
+  approved: true
+  status: scheduled
+  story_only: true
+- date: '2026-12-06'
   time: '20:30'
   media:
   - real/2026-12-06-2030-dont-try-1.mp4
@@ -840,34 +851,46 @@ posts:
 - date: '2026-12-08'
   time: '19:00'
   media:
-  - real/2026-12-08-19-story.mp4
-  caption: 'טיפים קטנים להורים לפני שיוצאים לקרקס 🎪
-
-
-    ✨ המופע נמשך שעה ורבע, בלי הפסקה
-
-    ✨ מתאים לכל המשפחה, מומלץ לגילאי 3–12
-
-    ✨ כל גיל חייב בכרטיס, גם תינוקות
-
-    ✨ המופע מתקיים באולמות מקורים עם מושבים מסומנים, ויש מושבים נגישים
-
-
-    הזמנות קבוצתיות, גנים ובתי ספר: 📞 054-6303388
-
-
-    הטבות לבעלי כרטיסי אשראי ומועדונים מופיעות בעמוד הקרקס, בכפוף לתנאי ההטבה.
-
-
-    🎟️ כרטיסים וכל המועדים בקופת תל אביב:
-
-    https://www.kupat.co.il/bravo_circus
-
-
-    #קרקסבראבו #קרקסהחלומות #חנוכה #חנוכה2026 #מופעלילדים #בילוילדים #קרקס #בילוימשפחתי'
-  idea: מידע מעשי להורים – וידאו מהמופע
+  - real/2026-12-08-19-story-v2.mp4
+  caption: ''
+  idea: סטורי ערב – באר שבע, טקסט צרוב
   approved: true
   status: scheduled
+  story_only: true
+- date: '2026-12-08'
+  time: '20:00'
+  media:
+  - real/2026-12-08-20-dont-try-3-ai.mp4
+  caption: 'אל תנסו את זה בבית 🚫🏠 #3: קופצים עד הירח 🚀🌙
+
+    פעלול של אמנים מקצועיים, אחרי שנים של אימונים – בבית רק מוחאים כפיים 👏
+
+
+    בעיטה אחת מהמקפצה – ונדמה שהוא ממשיך עד הירח 🌙
+
+    קרקס החלומות מבית בראבו בהנחיית אחינומי – חנוכה 2026, בכל רחבי הארץ עד 12.12 🎪
+
+
+    כמה גבוה הוא עף לדעתכם? 👇
+
+
+    🎟️ כרטיסים בקופת תל אביב: https://www.kupat.co.il/bravo_circus
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #אלתנסואתזהבבית #אקרובטיקה'
+  idea: 'אל תנסו את זה בבית #3 – קופצים עד הירח (סגירת AI)'
+  approved: true
+  status: scheduled
+  ai_generated: true
+- date: '2026-12-09'
+  time: 08:00
+  media:
+  - real/2026-12-09-08-story-v2.mp4
+  caption: ''
+  idea: סטורי בוקר באר שבע – היום, טקסט צרוב
+  approved: true
+  status: scheduled
+  story_only: true
 - date: '2026-12-09'
   time: '16:00'
   media:
@@ -1000,6 +1023,15 @@ posts:
   status: scheduled
   ai_generated: true
   image_prompt: 'Vibrant festive digital illustration in a whimsical magical circus style: a cheerful red-and-gold striped circus tent glowing at dusk, with a grand ornate golden entrance framed by red velvet curtains. A cartoon family of illustrated animal-free characters (a parent and two small children, drawn as faceless stylized silhouettes in warm colors, not real people) walks toward the entrance holding colorful balloons. Strings of warm lights, floating balloons, sparkling stars and a small Ferris wheel glow in the background, with Hanukkah-inspired golden stars in the sky. Purple and gold color scheme. Absolutely no text, letters, numbers or logos. No real people and no known characters. Artistic illustration, not a photograph. Portrait composition, bold and eye-catching in a feed.'
+- date: '2026-12-10'
+  time: '19:00'
+  media:
+  - real/2026-12-10-19-story-v2.mp4
+  caption: ''
+  idea: סטורי ערב – נתניה, טקסט צרוב
+  approved: true
+  status: scheduled
+  story_only: true
 - date: '2026-12-11'
   time: '16:00'
   media:
