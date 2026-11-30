@@ -564,7 +564,7 @@ posts:
   status: withdrawn
   source: צילום אמיתי (Bravo_V03) – קליפ קצר
   review: אושר ע״י המשתמש 30.11 13:17
-  buffer_id: 6b0d5bd76192a8b7461cfb02
+  buffer_id: null
   scheduled_for: 2026-11-30 19:30
   withdrawn_reason: זמני – מעבירים ל-17:30 לבקשת המשתמש
 - id: short-colors
