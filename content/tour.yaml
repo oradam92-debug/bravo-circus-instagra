@@ -1,5 +1,7 @@
 # מתעדכן אוטומטית כל בוקר מאתר קופת תל אביב (python -m agent.main sync).
 
+# מתעדכן אוטומטית כל בוקר מאתר קופת תל אביב (python -m agent.main sync).
+
 post_time: '10:00'
 default_link: https://tickets.kupat.co.il/booking/features/3013?display=list
 default_posters:
@@ -7,18 +9,6 @@ default_posters:
 - poster-aerial-hanukkah.jpg
 - poster-juggler.jpg
 shows:
-- date: '2026-11-29'
-  time: '16:30'
-  city: מעלה אדומים
-  venue: היכל התרבות מעלה אדומים
-  link: https://tickets.kupat.co.il/booking/features/3013?display=list
-  poster: city/2026-11-29-43ecfd.jpg
-- date: '2026-11-29'
-  time: '18:30'
-  city: מעלה אדומים
-  venue: היכל התרבות מעלה אדומים
-  link: https://tickets.kupat.co.il/booking/features/3013?display=list
-  poster: city/2026-11-29-43ecfd.jpg
 - date: '2026-11-30'
   time: '16:45'
   city: מודיעין
