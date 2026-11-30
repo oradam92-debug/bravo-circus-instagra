@@ -503,3 +503,39 @@ posts:
   buffer_id: null
   scheduled_for: 2026-12-01 12:30
   withdrawn_reason: המשתמש ביקש לפרסם מיד – הועבר לפרסום עכשיו
+- id: short-flips-now
+  date: '2026-11-30'
+  time: 02:10
+  media: tiktok/real/short-flips.mp4
+  cover_ms: 2400
+  cover_group: short-flips
+  caption: 'כמה סלטות? תספרו 😱 כתבו את המספר בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #אקרובטיקה'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – קליפ קצר
+  review: אושר ע״י המשתמש – לפרסם מיד (30.11 02:09)
+- id: short-light-now
+  date: '2026-11-30'
+  time: 02:10
+  media: tiktok/real/short-light.mp4
+  cover_ms: 600
+  cover_group: short-light
+  caption: 'נס של אור ✨🕎 חג אורים שמח מקרקס החלומות! איזה רגע הכי יפה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – קליפ קצר
+  review: אושר ע״י המשתמש – לפרסם מיד (30.11 02:09)
+- id: short-silks-now
+  date: '2026-11-30'
+  time: 02:10
+  media: tiktok/real/short-silks.mp4
+  cover_ms: 600
+  cover_group: short-silks
+  caption: 'כמה כוח צריך בשביל זה? 💪 כתבו בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #אקרובטיקה'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – קליפ קצר
+  review: אושר ע״י המשתמש – לפרסם מיד (30.11 02:09)
