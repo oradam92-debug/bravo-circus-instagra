@@ -1031,16 +1031,15 @@ posts:
   approved: false
   status: withdrawn
 - id: r23-reply-age
-  date: '2026-12-04'
-  time: '13:30'
+  date: '2026-12-08'
+  time: '13:00'
   media: incoming/2026-12-01_reply-age.mp4
   caption: 'לאיזה גיל קרקס החלומות מתאים? 🎪 המופע מומלץ לגילאי 3-12 ומתאים לכל המשפחה. חשוב לדעת: כל גיל צריך כרטיס, גם תינוקות. כרטיסים בקופת תל אביב – הקישור בביו. יש לכם עוד שאלה לפני שאתם מגיעים? כתבו לנו 👇 #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
   buffer_id: null
-  status: withdrawn
+  status: pending
   scheduled_for: 2026-12-04 13:30
-  withdrawn_reason: זמני – מעבירים ל-8.12 13:00 (4.12 מלא)
 - id: r23-reply-length
   date: '2026-12-12'
   time: '17:00'
