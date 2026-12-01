@@ -687,9 +687,11 @@ posts:
   caption: 'רגע… ראיתם את זה?! 😱 צפו שוב בהילוך איטי – כמה סיבובים ספרתם? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי – פורמט "שוב!"
   review: אושר ע״י המשתמש 30.11 15:04
+  buffer_id: 6b0e28eb9c075e0c0e2d06c2
+  scheduled_for: 2026-12-03 19:00
 - id: hanukkah-break-yagur
   date: '2026-12-04'
   time: '19:00'
