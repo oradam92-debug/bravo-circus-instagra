@@ -703,9 +703,11 @@ posts:
   caption: 'יש תוכניות לחופשת חנוכה? 🕎 מה הכי אהבתם? כתבו בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חופשתחנוכה'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי – פורמט "חופשת חנוכה ב...?"
   review: אושר ע״י המשתמש 30.11 15:04
+  buffer_id: 6b0f1b9fdfc081cb31397936
+  scheduled_for: 2026-12-04 19:00
 - id: dream-real-new
   date: '2026-12-01'
   time: '21:00'
