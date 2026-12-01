@@ -934,67 +934,77 @@ posts:
   media: incoming/2026-12-01_candle-1.mp4
   caption: 'נר 1 מתוך 8 🕎 נוצת הקסם – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo) #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: true
-  approved: true
+  approved: false
+  status: withdrawn
 - id: refresh-candle-2
   date: '2026-12-05'
   time: '19:00'
   media: incoming/2026-12-01_candle-2.mp4
   caption: 'נר 2 מתוך 8 🕎 כדור האור – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo) #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: true
-  approved: true
+  approved: false
+  status: withdrawn
 - id: refresh-candle-3
   date: '2026-12-06'
   time: '18:30'
   media: incoming/2026-12-01_candle-3.mp4
   caption: 'נר 3 מתוך 8 🕎 קוביית האור – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo) #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: true
-  approved: true
+  approved: false
+  status: withdrawn
 - id: refresh-candle-4
   date: '2026-12-07'
   time: '18:30'
   media: incoming/2026-12-01_candle-4.mp4
   caption: 'נר 4 מתוך 8 🕎 בדי המשי – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo) #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: true
-  approved: true
+  approved: false
+  status: withdrawn
 - id: refresh-candle-5
   date: '2026-12-08'
   time: '18:30'
   media: incoming/2026-12-01_candle-5.mp4
   caption: 'נר 5 מתוך 8 🕎 כדורי הבדולח – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo) #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: true
-  approved: true
+  approved: false
+  status: withdrawn
 - id: refresh-candle-6
   date: '2026-12-09'
   time: '18:30'
   media: incoming/2026-12-01_candle-6.mp4
   caption: 'נר 6 מתוך 8 🕎 כדורים שלא נופלים – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo) #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: true
-  approved: true
+  approved: false
+  status: withdrawn
 - id: refresh-guess-what
   date: '2026-12-09'
   time: '21:00'
   media: incoming/2026-12-01_guess-what.mp4
   caption: '3 תקריבים מתוך המופע 🔍 ניחשתם לפני החשיפה? כמה ניחשתם נכון – 0, 1, 2 או 3? כתבו מספר 👇 #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
-  approved: true
+  approved: false
+  status: withdrawn
 - id: refresh-candle-7
   date: '2026-12-10'
   time: '18:00'
   media: incoming/2026-12-01_candle-7.mp4
   caption: 'נר 7 מתוך 8 🕎 סלטה מעל הידיים – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo) #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
-  approved: true
+  approved: false
+  status: withdrawn
 - id: refresh-backstage-imagined
   date: '2026-12-10'
   time: '21:00'
   media: incoming/2026-12-01_backstage-imagined.mp4
   caption: 'על הבמה ראיתם אותם. את הרגע שלפני – דמיינו והנפשנו ✨ איך אתם חושבים שזה באמת נראה מאחורי הקלעים? 1 – בדיוק ככה, 2 – הרבה יותר בלגן 👇 #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: true
-  approved: true
+  approved: false
+  status: withdrawn
 - id: refresh-candle-8
   date: '2026-12-11'
   time: '15:45'
   media: incoming/2026-12-01_candle-8.mp4
   caption: 'נר 8 מתוך 8 🕎 לוכד החלומות – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo) #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: true
-  approved: true
+  approved: false
+  status: withdrawn
