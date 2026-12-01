@@ -750,9 +750,11 @@ posts:
   caption: 'מה ראיתי אתמול בקרקס 😮 איזו תמונה הכי שלכם? כתבו מספר מ-1 עד 8 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: תמונות סטילס מהמופע (Alena Circus Photo)
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+  buffer_id: 6b0f3591c6467e3909b9ea5c
+  scheduled_for: 2026-12-02 13:00
 - id: zoom-reveal
   date: '2026-12-09'
   time: '13:00'
