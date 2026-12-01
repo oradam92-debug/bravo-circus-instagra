@@ -812,8 +812,8 @@ posts:
   cover_group: candle-1
   caption: 'נר 1 של חנוכה 🕎 הנס של האור – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
   ai: false
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5) · הוחלף ב-candle-1-3d באישור ישראל 1.12
   buffer_id: 6b0f4635667b9591ece6f1b2

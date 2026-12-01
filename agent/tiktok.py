@@ -136,7 +136,7 @@ def sync(cfg, notify) -> None:
     horizon = now + dt.timedelta(hours=float(os.getenv("TIKTOK_HORIZON_HOURS", "72")))
     todo = []
     for p in posts:
-        if not p.get("approved") or p.get("buffer_id") or p.get("status") in {"scheduled", "published"}:
+        if not p.get("approved") or p.get("buffer_id") or p.get("status") in {"scheduled", "published", "withdrawn"}:
             continue
         due = dt.datetime.fromisoformat(f"{p['date']}T{p.get('time', '12:00')}").replace(tzinfo=tz)
         if due <= horizon:

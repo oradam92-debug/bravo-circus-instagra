@@ -184,3 +184,19 @@ def test_never_republishes_item_with_ig_id(repo, monkeypatch):
                              "caption": "x", "approved": True, "status": "scheduled", "ig_id": "ALREADY"}], repo)
     m.cmd_publish(m.Config.load(), None)
     assert [c for c in ig.calls if c[0] == "pub"] == []
+
+
+def test_tiktok_sync_skips_withdrawn_even_if_approved(tmp_path, monkeypatch):
+    """נר 1 (1.12): רשומה שהוסרה וכבר נמחקה מ-Buffer (buffer_id=None) לא תתוזמן שוב."""
+    from agent import tiktok
+    (tmp_path / "media").mkdir(); (tmp_path / "media" / "a.mp4").write_bytes(b"x")
+    monkeypatch.setattr(tiktok, "ROOT", tmp_path)
+    monkeypatch.setattr(tiktok, "TIKTOK_FILE", tmp_path / "tiktok.yaml")
+    soon = (dt.datetime.now() + dt.timedelta(hours=2)).strftime("%Y-%m-%d %H:%M").split()
+    tiktok.save([{"id": "old", "date": soon[0], "time": soon[1], "media": "a.mp4", "caption": "x",
+                  "approved": True, "status": "withdrawn", "buffer_id": None}])
+    monkeypatch.setenv("TIKTOK_DRY_RUN", "true")
+    out = []
+    monkeypatch.setattr("builtins.print", lambda *a, **k: out.append(" ".join(map(str, a))))
+    tiktok.sync(SimpleNamespace(timezone="Asia/Jerusalem", media_base_url="http://x"), lambda *a: None)
+    assert not any("old" in l for l in out)
