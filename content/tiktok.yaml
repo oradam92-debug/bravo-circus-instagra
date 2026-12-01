@@ -271,7 +271,7 @@ posts:
   status: withdrawn
   source: צילום אמיתי + פתיח AI של 2 שנ׳
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
-  buffer_id: 6b0c512bccd88670280d9622
+  buffer_id: null
   scheduled_for: 2026-12-02 17:00
   cover_group: city-2026-12-03
 - id: real-city-2026-12-05
@@ -286,7 +286,7 @@ posts:
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
   cover_group: city-2026-12-05
   cover_ms: 10000
-  buffer_id: 6b0ee182c4b03d54f5007fb0
+  buffer_id: null
   scheduled_for: 2026-12-04 17:00
 - id: real-city-2026-12-06
   date: '2026-12-05'
