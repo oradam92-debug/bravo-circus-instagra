@@ -890,3 +890,27 @@ posts:
   status: pending
   source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: two-modes
+  date: '2026-12-02'
+  time: '20:30'
+  media: tiktok/real/two-modes.mp4
+  cover_ms: 600
+  cover_group: two-modes
+  caption: 'יש לנו שני מצבים 😌🤪 אתם יותר מצב 1 או מצב 2? כתבו בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי + תמונה מהמופע – טרנד "שני מצבים"
+  review: אושר ע״י המשתמש 1.12 22:35
+- id: backstage-ai
+  date: '2026-12-03'
+  time: '20:30'
+  media: tiktok/real/backstage-ai.mp4
+  cover_ms: 1000
+  cover_group: backstage-ai
+  caption: '5 דקות לפני העלייה לבמה 🎭 מה הכי הייתם רוצים לראות מאחורי הקלעים? 👇 מאחורי הקלעים בהדמיית AI, הבמה בצילום אמיתי. כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
+  ai: true
+  approved: true
+  status: pending
+  source: Kling AI (מאחורי הקלעים, דמויות כלליות) + צילום אמיתי מהבמה
+  review: אושר ע״י המשתמש 1.12 22:35
