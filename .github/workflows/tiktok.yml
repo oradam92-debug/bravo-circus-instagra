@@ -1,7 +1,8 @@
 name: טיקטוק – תזמון פוסטים ב-Buffer
 on:
   schedule:
-    - cron: "12 * * * *"   # כל שעה: מעביר ל-Buffer פוסטים מאושרים של ה-72 שעות הקרובות
+    - cron: "12 * * * *"
+    - cron: "47 */3 * * *"   # כל שעה: מעביר ל-Buffer פוסטים מאושרים של ה-72 שעות הקרובות
   workflow_dispatch:
     inputs:
       check:
