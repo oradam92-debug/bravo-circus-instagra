@@ -697,12 +697,10 @@ posts:
   caption: 'רגע… ראיתם את זה?! 😱 צפו שוב בהילוך איטי – כמה סיבובים ספרתם? 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: false
   approved: true
-  status: withdrawn
+  status: pending
   source: צילום אמיתי – פורמט "שוב!"
   review: אושר ע״י המשתמש 30.11 15:04
   buffer_id: null
-  scheduled_for: 2026-12-03 19:00
-  withdrawn_reason: זמני – עדכון כיתוב (אתר במקום קישור בביו)
 - id: hanukkah-break-yagur
   date: '2026-12-04'
   time: '19:00'
@@ -751,12 +749,10 @@ posts:
   caption: 'מה ראיתי אתמול בקרקס 😮 איזו תמונה הכי שלכם? כתבו מספר מ-1 עד 8 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: false
   approved: true
-  status: withdrawn
+  status: pending
   source: תמונות סטילס מהמופע (Alena Circus Photo)
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
   buffer_id: null
-  scheduled_for: 2026-12-02 13:00
-  withdrawn_reason: זמני – עדכון כיתוב (אתר במקום קישור בביו)
 - id: zoom-reveal
   date: '2026-12-09'
   time: '13:00'
@@ -829,12 +825,10 @@ posts:
   caption: 'נר 1 של חנוכה 🕎 הנס של האור – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
   ai: false
   approved: true
-  status: withdrawn
+  status: pending
   source: פתיח תלת מימד (1.6 ש׳, CGI) + צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י ישראל 1.12 – החלפת candle-1, בלי תווית AI
   buffer_id: null
-  scheduled_for: 2026-12-04 17:30
-  withdrawn_reason: זמני – עדכון כיתוב (אתר במקום קישור בביו)
 - id: candle-2
   date: '2026-12-05'
   time: '19:30'
@@ -928,12 +922,10 @@ posts:
   caption: 'יש לנו שני מצבים 😌🤪 אתם יותר מצב 1 או מצב 2? כתבו בתגובות 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: false
   approved: true
-  status: withdrawn
+  status: pending
   source: צילום אמיתי + תמונה מהמופע – טרנד "שני מצבים"
   review: אושר ע״י המשתמש 1.12 22:35
   buffer_id: null
-  scheduled_for: 2026-12-04 13:00
-  withdrawn_reason: זמני – עדכון כיתוב (אתר במקום קישור בביו)
 - id: backstage-ai
   date: '2026-12-03'
   time: '21:00'
@@ -943,12 +935,10 @@ posts:
   caption: '5 דקות לפני העלייה לבמה 🎭 מה הכי הייתם רוצים לראות מאחורי הקלעים? 👇 מאחורי הקלעים בהדמיית AI, הבמה בצילום אמיתי. כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: true
   approved: true
-  status: withdrawn
+  status: pending
   source: Kling AI (מאחורי הקלעים, דמויות כלליות) + צילום אמיתי מהבמה
   review: אושר ע״י המשתמש 1.12 22:35
   buffer_id: null
-  scheduled_for: 2026-12-03 21:00
-  withdrawn_reason: זמני – עדכון כיתוב (אתר במקום קישור בביו)
 - id: refresh-parent-5-stages
   date: '2026-12-02'
   time: '21:00'
@@ -956,11 +946,9 @@ posts:
   caption: '5 שלבים של הורה בקרקס החלומות 🎪 (צילום אמיתי מהמופע) באיזה שלב אתם? כתבו מספר 1–5 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
-  status: withdrawn
+  status: pending
   cover_group: refresh-parent-5-stages
   buffer_id: null
-  scheduled_for: 2026-12-02 21:00
-  withdrawn_reason: זמני – עדכון כיתוב (אתר במקום קישור בביו)
 - id: refresh-photos-come-alive
   date: '2026-12-06'
   time: '13:00'
