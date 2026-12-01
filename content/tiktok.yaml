@@ -812,9 +812,11 @@ posts:
   caption: 'נר 1 של חנוכה 🕎 הנס של האור – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+  buffer_id: 6b0f3ebb9d4f8bde78823afb
+  scheduled_for: 2026-12-04 17:30
 - id: candle-2
   date: '2026-12-05'
   time: '19:30'
@@ -908,9 +910,11 @@ posts:
   caption: 'יש לנו שני מצבים 😌🤪 אתם יותר מצב 1 או מצב 2? כתבו בתגובות 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי + תמונה מהמופע – טרנד "שני מצבים"
   review: אושר ע״י המשתמש 1.12 22:35
+  buffer_id: 6b0f3eb913198254e48bb365
+  scheduled_for: 2026-12-04 13:00
 - id: backstage-ai
   date: '2026-12-03'
   time: '21:00'
@@ -920,9 +924,11 @@ posts:
   caption: '5 דקות לפני העלייה לבמה 🎭 מה הכי הייתם רוצים לראות מאחורי הקלעים? 👇 מאחורי הקלעים בהדמיית AI, הבמה בצילום אמיתי. כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: true
   approved: true
-  status: pending
+  status: scheduled
   source: Kling AI (מאחורי הקלעים, דמויות כלליות) + צילום אמיתי מהבמה
   review: אושר ע״י המשתמש 1.12 22:35
+  buffer_id: 6b0f3eb8316915c8ed95de28
+  scheduled_for: 2026-12-03 21:00
 - id: refresh-parent-5-stages
   date: '2026-12-02'
   time: '21:00'
@@ -930,8 +936,10 @@ posts:
   caption: '5 שלבים של הורה בקרקס החלומות 🎪 (צילום אמיתי מהמופע) באיזה שלב אתם? כתבו מספר 1–5 👇 כרטיסים בקופת תל אביב – הקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   cover_group: refresh-parent-5-stages
+  buffer_id: 6b0f3eb7e04fe921f77c29be
+  scheduled_for: 2026-12-02 21:00
 - id: refresh-photos-come-alive
   date: '2026-12-06'
   time: '13:00'
@@ -1028,6 +1036,9 @@ posts:
   caption: 'לאיזה גיל קרקס החלומות מתאים? 🎪 המופע מומלץ לגילאי 3-12 ומתאים לכל המשפחה. חשוב לדעת: כל גיל צריך כרטיס, גם תינוקות. כרטיסים בקופת תל אביב – הקישור בביו. יש לכם עוד שאלה לפני שאתם מגיעים? כתבו לנו 👇 #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
+  buffer_id: 6b0f3eba9d4f8bde78823a9c
+  status: scheduled
+  scheduled_for: 2026-12-04 13:30
 - id: r23-reply-length
   date: '2026-12-11'
   time: '12:30'
