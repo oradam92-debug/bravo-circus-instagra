@@ -25,7 +25,7 @@ for c in sys.argv[1:]:
     thumbs.append(Image.open(tmp).convert('RGB'))
 g = Image.new('RGB', (W, H), (12, 12, 14)); d = ImageDraw.Draw(g)
 d.text((W - 60, 150), 'בזמן האחרון בגלריה שלי', font=f(70), fill=(255, 255, 255), anchor='ra', direction='rtl')
-d.text((W - 60, 250), 'הקרקס · נס ציונה', font=f(40), fill=(150, 150, 160), anchor='ra', direction='rtl')
+d.text((W - 60, 250), 'הקרקס · ' + os.environ.get('TREND_CITY', 'נס ציונה'), font=f(40), fill=(150, 150, 160), anchor='ra', direction='rtl')
 cell = (W - 2 * 6) // 3; top = 340
 for i in range(12):
     r, c = divmod(i, 3); x = W - (c + 1) * cell - c * 6; y = top + r * (cell + 6)
@@ -35,5 +35,5 @@ for i in range(12):
         g.paste(t, (x, y)); d.text((x + cell - 14, y + cell - 14), '0:0%d' % (1 + i % 3), font=f(28), fill=(255, 255, 255), anchor='rb')
     else:
         d.rectangle([x, y, x + cell, y + cell], fill=(38, 38, 44))
-g.save(os.path.join(HERE, 'gallery_screen.png'))
+g.save(os.environ.get('GALLERY_OUT') or os.path.join(HERE, 'gallery_screen.png'))
 print('ok', len(thumbs), 'thumbs')
