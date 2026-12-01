@@ -574,9 +574,19 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #ראשהעין'
-  idea: רילס ראש העין מהמופע האמיתי – v3 (אושר רוני+אלון+ישראל)
+  idea: הוסר – פורמט רילס עיר חלש לפי הנתונים (75%+ דילוג). רילס ראש העין מהמופע האמיתי – v3 (אושר רוני+אלון+ישראל)
+  approved: false
+  status: withdrawn
+- date: '2026-12-02'
+  time: '18:30'
+  media:
+  - incoming/2026-12-01_parent-5-stages.mp4
+  caption: '5 שלבים של הורה בקרקס החלומות 🎪 (צילום אמיתי מהמופע) באיזה שלב אתם? כתבו מספר 1–5 👇 כרטיסים בקופת תל אביב – הקישור בביו
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: parent-5-stages'
   approved: true
-  status: scheduled
 - date: '2026-12-02'
   time: '20:00'
   media:
@@ -671,6 +681,17 @@ posts:
     #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים #קרקס'
   idea: 'קרוסלה: מה יש במופע (צילום אמיתי)'
   approved: true
+- date: '2026-12-03'
+  time: '21:00'
+  media:
+  - incoming/2026-12-01_photos-come-alive.mp4
+  caption: '7 תמונות אמיתיות מהמופע (צילום: Alena Circus Photo) – והנפשנו אותן ✨ איזו מהן הכי הפתיעה אתכם? כתבו את מספר התמונה 1–7 👇
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: photos-come-alive'
+  approved: true
+  ai_generated: true
 - date: '2026-12-04'
   time: '10:00'
   media:
@@ -722,9 +743,20 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #גןשמואל'
-  idea: רילס גן שמואל מהמופע האמיתי
+  idea: הוסר – פורמט רילס עיר חלש לפי הנתונים (75%+ דילוג). רילס גן שמואל מהמופע האמיתי
+  approved: false
+  status: withdrawn
+- date: '2026-12-04'
+  time: '17:30'
+  media:
+  - incoming/2026-12-01_candle-1.mp4
+  caption: 'נר 1 מתוך 8 🕎 נוצת הקסם – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo)
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: candle-1'
   approved: true
-  status: scheduled
+  ai_generated: true
 - date: '2026-12-04'
   time: '19:00'
   media:
@@ -794,9 +826,20 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #פתחתקווה'
-  idea: רילס פתח תקווה מהמופע האמיתי
+  idea: הוסר – פורמט רילס עיר חלש לפי הנתונים (75%+ דילוג). רילס פתח תקווה מהמופע האמיתי
+  approved: false
+  status: withdrawn
+- date: '2026-12-05'
+  time: '18:30'
+  media:
+  - incoming/2026-12-01_candle-2.mp4
+  caption: 'נר 2 מתוך 8 🕎 כדור האור – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo)
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: candle-2'
   approved: true
-  status: scheduled
+  ai_generated: true
 - date: '2026-12-05'
   time: '19:00'
   media:
@@ -851,9 +894,20 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #קרייתמוצקין'
-  idea: רילס הכיתובים המקוריים – לקראת קריית מוצקין
+  idea: הוסר – פורמט רילס עיר חלש לפי הנתונים (75%+ דילוג). רילס הכיתובים המקוריים – לקראת קריית מוצקין
+  approved: false
+  status: withdrawn
+- date: '2026-12-06'
+  time: '18:00'
+  media:
+  - incoming/2026-12-01_candle-3.mp4
+  caption: 'נר 3 מתוך 8 🕎 קוביית האור – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo)
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: candle-3'
   approved: true
-  status: scheduled
+  ai_generated: true
 - date: '2026-12-06'
   time: '19:00'
   media:
@@ -889,6 +943,23 @@ posts:
   approved: true
   status: scheduled
   story_only: true
+- date: '2026-12-06'
+  time: '19:05'
+  media:
+  - incoming/2026-12-01_who-are-you-1.jpg
+  - incoming/2026-12-01_who-are-you-2.jpg
+  - incoming/2026-12-01_who-are-you-3.jpg
+  - incoming/2026-12-01_who-are-you-4.jpg
+  - incoming/2026-12-01_who-are-you-5.jpg
+  - incoming/2026-12-01_who-are-you-6.jpg
+  - incoming/2026-12-01_who-are-you-7.jpg
+  - incoming/2026-12-01_who-are-you-8.jpg
+  caption: 'מי אתם בקרקס החלומות? 🎪 מצאו את חודש הלידה שלכם בשקפים. מי יצא לכם? כתבו את שם הנאמבר 👇 (צילום: Alena Circus Photo)
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה'
+  idea: 'סבב רענון 1: קרוסלת מי אתם בקרקס'
+  approved: true
 - date: '2026-12-06'
   time: '20:30'
   media:
@@ -944,9 +1015,20 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #יגור'
-  idea: רילס יגור מהמופע האמיתי
+  idea: הוסר – פורמט רילס עיר חלש לפי הנתונים (75%+ דילוג). רילס יגור מהמופע האמיתי
+  approved: false
+  status: withdrawn
+- date: '2026-12-07'
+  time: '18:00'
+  media:
+  - incoming/2026-12-01_candle-4.mp4
+  caption: 'נר 4 מתוך 8 🕎 בדי המשי – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo)
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: candle-4'
   approved: true
-  status: scheduled
+  ai_generated: true
 - date: '2026-12-07'
   time: '19:00'
   media:
@@ -1044,9 +1126,20 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #בארשבע'
-  idea: רילס באר שבע מהמופע האמיתי
+  idea: הוסר – פורמט רילס עיר חלש לפי הנתונים (75%+ דילוג). רילס באר שבע מהמופע האמיתי
+  approved: false
+  status: withdrawn
+- date: '2026-12-08'
+  time: '18:00'
+  media:
+  - incoming/2026-12-01_candle-5.mp4
+  caption: 'נר 5 מתוך 8 🕎 כדורי הבדולח – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo)
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: candle-5'
   approved: true
-  status: scheduled
+  ai_generated: true
 - date: '2026-12-08'
   time: '19:00'
   media:
@@ -1112,9 +1205,20 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #ראשוןלציון'
-  idea: רילס ראשון לציון v2 – פתיחה באש (S2-A) במקום לד
+  idea: הוסר – פורמט רילס עיר חלש לפי הנתונים (75%+ דילוג). רילס ראשון לציון v2 – פתיחה באש (S2-A) במקום לד
+  approved: false
+  status: withdrawn
+- date: '2026-12-09'
+  time: '18:00'
+  media:
+  - incoming/2026-12-01_candle-6.mp4
+  caption: 'נר 6 מתוך 8 🕎 כדורים שלא נופלים – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo)
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: candle-6'
   approved: true
-  status: scheduled
+  ai_generated: true
 - date: '2026-12-09'
   time: '19:00'
   media:
@@ -1148,6 +1252,16 @@ posts:
   status: scheduled
   ai_generated: true
   image_prompt: 'Colorful festive digital illustration in a magical circus fairytale style: a small illustrated girl in pajamas sits on a floating velvet cushion in a dreamy night sky, holding a glowing dreamcatcher whose feathers are shimmering purple and gold. A few magic feathers drift away on a sparkling breeze, surrounded by twinkling stars, glowing purple crystals and tiny floating balloons. In the background is a faint red-and-gold striped circus tent and a small Ferris wheel on a distant hill. Rich purple and gold palette with warm lights and a whimsical atmosphere. Absolutely no text, letters or logos. No real people and no known characters. Stylized artistic illustration, not a photograph. Square composition, eye-catching focal point in the center.'
+- date: '2026-12-09'
+  time: '20:30'
+  media:
+  - incoming/2026-12-01_guess-what.mp4
+  caption: '3 תקריבים מתוך המופע 🔍 ניחשתם לפני החשיפה? כמה ניחשתם נכון – 0, 1, 2 או 3? כתבו מספר 👇
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: guess-what'
+  approved: true
 - date: '2026-12-10'
   time: 09:00
   media:
@@ -1203,9 +1317,19 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #נתניה'
-  idea: רילס נתניה מהמופע האמיתי – v2
+  idea: הוסר – פורמט רילס עיר חלש לפי הנתונים (75%+ דילוג). רילס נתניה מהמופע האמיתי – v2
+  approved: false
+  status: withdrawn
+- date: '2026-12-10'
+  time: '17:30'
+  media:
+  - incoming/2026-12-01_candle-7.mp4
+  caption: 'נר 7 מתוך 8 🕎 סלטה מעל הידיים – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo)
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: candle-7'
   approved: true
-  status: scheduled
 - date: '2026-12-10'
   time: '19:00'
   media:
@@ -1245,6 +1369,17 @@ posts:
   approved: true
   status: scheduled
   story_only: true
+- date: '2026-12-10'
+  time: '20:30'
+  media:
+  - incoming/2026-12-01_backstage-imagined.mp4
+  caption: 'על הבמה ראיתם אותם. את הרגע שלפני – דמיינו והנפשנו ✨ איך אתם חושבים שזה באמת נראה מאחורי הקלעים? 1 – בדיוק ככה, 2 – הרבה יותר בלגן 👇
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: backstage-imagined'
+  approved: true
+  ai_generated: true
 - date: '2026-12-11'
   time: 08:30
   media:
@@ -1254,6 +1389,17 @@ posts:
   approved: true
   status: scheduled
   story_only: true
+- date: '2026-12-11'
+  time: '15:30'
+  media:
+  - incoming/2026-12-01_candle-8.mp4
+  caption: 'נר 8 מתוך 8 🕎 לוכד החלומות – רגע אחד מהמופע לכל נר של חנוכה. איזה נר הכי אהבתם עד עכשיו? כתבו מספר 👇 (צילום: Alena Circus Photo)
+
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
+  idea: 'סבב רענון 1: candle-8'
+  approved: true
+  ai_generated: true
 - date: '2026-12-11'
   time: '16:00'
   media:
@@ -1275,9 +1421,9 @@ posts:
 
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #תלאביב'
-  idea: רילס תל אביב v2 – פתיחת פיה AI (fairy-3) + צילום אמיתי
-  approved: true
-  status: scheduled
+  idea: הוסר – פורמט רילס עיר חלש לפי הנתונים (75%+ דילוג). רילס תל אביב v2 – פתיחת פיה AI (fairy-3) + צילום אמיתי
+  approved: false
+  status: withdrawn
   ai_generated: true
 - date: '2026-12-11'
   time: '19:00'
