@@ -281,11 +281,13 @@ posts:
   caption: 'מחר אנחנו בגן שמואל! 🎪 היכל התרבות מנשה - גן שמואל · יום שבת 5.12 · 11:00. מי מגיע? תייגו את מי שבא איתכם 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #גןשמואל'
   ai: true
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי + פתיח AI של 2 שנ׳
   review: חדר העריכה סבב 2 – אושר ע״י המשתמש 29.11
   cover_group: city-2026-12-05
   cover_ms: 10000
+  buffer_id: 6b0ee182c4b03d54f5007fb0
+  scheduled_for: 2026-12-04 17:00
 - id: real-city-2026-12-06
   date: '2026-12-05'
   time: '17:00'
@@ -711,6 +713,9 @@ posts:
   caption: 'החלום הופך למציאות ✨🎪 מחלום של לילה לאמנים אמיתיים על הבמה – איזה רגע הכי הייתם רוצים לראות? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: true
   approved: true
+  buffer_id: 6b0ee181f3c1cbe2b7421c39
+  status: scheduled
+  scheduled_for: 2026-12-01 21:00
 - id: dream-real-v3
   date: '2026-12-01'
   time: '20:30'
@@ -720,6 +725,8 @@ posts:
   caption: 'החלום הופך למציאות ✨🎪 איזה רגע הכי הפתיע אתכם? כתבו בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
   ai: true
   approved: true
-  status: pending
+  status: scheduled
   source: סרטון מהמשתמש – פתיח AI (עולם החלומות) + צילום אמיתי
   review: 'המשתמש: "תעלה לטיק טוק" 1.12 16:59'
+  buffer_id: 6b0ee180cfd049ab072faddc
+  scheduled_for: 2026-12-01 20:30
