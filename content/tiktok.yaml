@@ -594,7 +594,7 @@ posts:
   status: withdrawn
   source: צילום אמיתי (Bravo_V03) – קליפ קצר
   review: אושר ע״י המשתמש 30.11 13:17
-  buffer_id: 6b0d5bd90c23e82a0c1c8bd3
+  buffer_id: null
   scheduled_for: 2026-12-02 19:00
   withdrawn_reason: פינוי מקום לקריאייטיב החדש (אושר 1.12 22:13)
 - id: wow-petah-tikva
@@ -707,7 +707,7 @@ posts:
   status: withdrawn
   source: צילום אמיתי – פורמט "חופשת חנוכה ב...?"
   review: אושר ע״י המשתמש 30.11 15:04
-  buffer_id: 6b0f1b9fdfc081cb31397936
+  buffer_id: null
   scheduled_for: 2026-12-04 19:00
   withdrawn_reason: פינוי מקום לקריאייטיב החדש (אושר 1.12 22:13)
 - id: dream-real-new
