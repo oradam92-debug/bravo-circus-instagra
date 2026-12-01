@@ -194,7 +194,8 @@ def cleanup(cfg, notify) -> None:
              "filter": {"channelIds": [ch["id"]], "status": ["scheduled"]}}})["posts"]["edges"]]
     lines = []
     for n in nodes:
-        if n["id"] in ours or (n["id"] not in withdrawn and (n.get("text") or "").strip()):
+        # כל פוסט מתוזמן שלא רשום אצלנו בתור (כולל כפילויות שנוצרו כשהשמירה נכשלה) – נמחק
+        if n["id"] in ours:
             continue
         d = buf.gql("""mutation($i: DeletePostInput!) { deletePost(input: $i) {
                        ... on DeletePostSuccess { __typename } ... on VoidMutationError { message } } }""",
