@@ -590,12 +590,13 @@ posts:
   cover_group: short-cube
   caption: 'מה זה הדבר הזה?! 🤯 כתבו לנו מה אתם רואים 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: false
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   source: צילום אמיתי (Bravo_V03) – קליפ קצר
   review: אושר ע״י המשתמש 30.11 13:17
   buffer_id: 6b0d5bd90c23e82a0c1c8bd3
   scheduled_for: 2026-12-02 19:00
+  withdrawn_reason: פינוי מקום לקריאייטיב החדש (אושר 1.12 22:13)
 - id: wow-petah-tikva
   date: '2026-12-05'
   time: '17:00'
@@ -702,12 +703,13 @@ posts:
   cover_group: hanukkah-break-yagur
   caption: 'יש תוכניות לחופשת חנוכה? 🕎 מה הכי אהבתם? כתבו בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חופשתחנוכה'
   ai: false
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   source: צילום אמיתי – פורמט "חופשת חנוכה ב...?"
   review: אושר ע״י המשתמש 30.11 15:04
   buffer_id: 6b0f1b9fdfc081cb31397936
   scheduled_for: 2026-12-04 19:00
+  withdrawn_reason: פינוי מקום לקריאייטיב החדש (אושר 1.12 22:13)
 - id: dream-real-new
   date: '2026-12-01'
   time: '21:00'
@@ -732,3 +734,159 @@ posts:
   review: 'המשתמש: "תעלה לטיק טוק" 1.12 16:59'
   buffer_id: 6b0ee180cfd049ab072faddc
   scheduled_for: 2026-12-01 20:30
+- id: photo-dump
+  date: '2026-12-02'
+  time: '13:00'
+  media: tiktok/real/photo-dump.mp4
+  cover_ms: 300
+  cover_group: photo-dump
+  caption: 'מה ראיתי אתמול בקרקס 😮 איזו תמונה הכי שלכם? כתבו מספר מ-1 עד 8 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
+  ai: false
+  approved: true
+  status: pending
+  source: תמונות סטילס מהמופע (Alena Circus Photo)
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: zoom-reveal
+  date: '2026-12-03'
+  time: '13:00'
+  media: tiktok/real/zoom-reveal.mp4
+  cover_ms: 500
+  cover_group: zoom-reveal
+  caption: 'חכו לסוף ✨ מה חשבתם שזה בהתחלה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
+  ai: false
+  approved: true
+  status: pending
+  source: תמונות סטילס מהמופע (Alena Circus Photo)
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: parallax
+  date: '2026-12-04'
+  time: '13:00'
+  media: tiktok/real/parallax.mp4
+  cover_ms: 1200
+  cover_group: parallax
+  caption: 'כשהחלום יוצא מהתמונה 🎪 איזה אמן הכי הרשים אתכם? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
+  ai: false
+  approved: true
+  status: pending
+  source: תמונות סטילס מהמופע (Alena Circus Photo) – הפרדת רקע
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: guess-wings
+  date: '2026-12-05'
+  time: '13:00'
+  media: tiktok/real/guess-wings.mp4
+  cover_ms: 2000
+  cover_group: guess-wings
+  caption: 'מה זה? 🤔 כתבו את הניחוש שלכם לפני החשיפה 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – פורמט "מה זה?"
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: guess-socks
+  date: '2026-12-06'
+  time: '13:00'
+  media: tiktok/real/guess-socks.mp4
+  cover_ms: 3600
+  cover_group: guess-socks
+  caption: 'מה זה? 👀 ניחשתם נכון? כתבו בתגובות 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – פורמט "מה זה?"
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: candle-1
+  date: '2026-12-04'
+  time: '17:30'
+  media: tiktok/real/candle-1.mp4
+  cover_ms: 2200
+  cover_group: candle-1
+  caption: 'נר 1 של חנוכה 🕎 הנס של האור – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: candle-2
+  date: '2026-12-05'
+  time: '19:30'
+  media: tiktok/real/candle-2.mp4
+  cover_ms: 2200
+  cover_group: candle-2
+  caption: 'נר 2 של חנוכה 🕎 עפים באוויר – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: candle-3
+  date: '2026-12-06'
+  time: '19:30'
+  media: tiktok/real/candle-3.mp4
+  cover_ms: 2200
+  cover_group: candle-3
+  caption: 'נר 3 של חנוכה 🕎 המעופפים – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: candle-4
+  date: '2026-12-07'
+  time: '19:30'
+  media: tiktok/real/candle-4.mp4
+  cover_ms: 2200
+  cover_group: candle-4
+  caption: 'נר 4 של חנוכה 🕎 הליצנים – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: candle-5
+  date: '2026-12-08'
+  time: '19:30'
+  media: tiktok/real/candle-5.mp4
+  cover_ms: 2200
+  cover_group: candle-5
+  caption: 'נר 5 של חנוכה 🕎 ג׳אגלינג – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: candle-6
+  date: '2026-12-09'
+  time: '19:30'
+  media: tiktok/real/candle-6.mp4
+  cover_ms: 2200
+  cover_group: candle-6
+  caption: 'נר 6 של חנוכה 🕎 כל הצבעים – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: candle-7
+  date: '2026-12-10'
+  time: '19:30'
+  media: tiktok/real/candle-7.mp4
+  cover_ms: 2200
+  cover_group: candle-7
+  caption: 'נר 7 של חנוכה 🕎 שיווי משקל – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+- id: candle-8
+  date: '2026-12-11'
+  time: '19:30'
+  media: tiktok/real/candle-8.mp4
+  cover_ms: 2200
+  cover_group: candle-8
+  caption: 'נר 8 של חנוכה 🕎 תודה שחלמתם איתנו – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
+  ai: false
+  approved: true
+  status: pending
+  source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
+  review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
