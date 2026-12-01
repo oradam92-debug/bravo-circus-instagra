@@ -15,6 +15,8 @@ ap.add_argument("--h", type=int, default=1920)
 ap.add_argument("--samples", type=int, default=128)
 ap.add_argument("--frames", type=int, default=1)
 ap.add_argument("--lit", type=int, default=8, help="כמה נרות דולקים (חוץ מהשמש), מימין לשמאל")
+ap.add_argument("--ignite", type=int, default=0, help="פריים שבו נדלק הנר החדש (נר מספר --lit); 0 = כולם דולקים מההתחלה")
+ap.add_argument("--cam", default="dolly", choices=["dolly", "opener"], help="opener = דחיפה קצרה פנימה לפתיח של פרק נרות")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 random.seed(7)
 
@@ -91,7 +93,7 @@ M_BRASS, M_WAX = brass(), wax()
 M_WICK = mat("wick", (0.02, 0.015, 0.01), rough=0.9)
 M_FLOOR = mat("stage", (0.035, 0.015, 0.045), rough=0.3, coat=0.3)
 _nt = M_FLOOR.node_tree; _n = _nt.nodes.new("ShaderNodeTexNoise"); _n.inputs["Scale"].default_value = 6
-_r = _nt.nodes.new("ShaderNodeMapRange"); _r.inputs["To Min"].default_value = 0.18; _r.inputs["To Max"].default_value = 0.5
+_r = _nt.nodes.new("ShaderNodeMapRange"); _r.inputs["To Min"].default_value = 0.3; _r.inputs["To Max"].default_value = 0.6
 _nt.links.new(_n.outputs["Fac"], _r.inputs["Value"]); _nt.links.new(_r.outputs["Result"], _nt.nodes["Principled BSDF"].inputs["Roughness"])
 
 def obj(o, m):
@@ -142,15 +144,24 @@ for i, (x, z) in enumerate(cups):
         f.scale = (1, 1, 2.9); obj(f, flame_mat(i))
         bpy.ops.object.light_add(type="POINT", location=(x, 0, fz + 0.01)); L = bpy.context.object
         L.data.energy = 1.4; L.data.color = (1.0, 0.62, 0.3); L.data.shadow_soft_size = 0.006
-        flames.append((f, L, random.uniform(0, 100)))
+        flames.append((f, L, random.uniform(0, 100), i == order[a.lit - 1] and a.ignite > 0))
 
 # הבהוב – רעש עדין בגובה, נטייה ועוצמה
-for f, L, ph in flames:
+def ignite_curve(fr):
+    # נר שנדלק: לפני – כלום; 0–6 פריימים – הלהבה גדלה, קפיצה קטנה מעל הגודל ונרגעת (כמו פתיל אמיתי)
+    d = fr - a.ignite
+    if d < 0: return 0.0
+    if d < 6: return (d / 6) ** 1.5 * 1.25
+    return 1 + 0.25 * math.exp(-(d - 6) / 4)
+
+for f, L, ph, new in flames:
     for fr in range(1, a.frames + 1):
         t = fr / 25.0 + ph
         s = 1 + 0.12 * math.sin(t * 11.3) * math.sin(t * 3.7 + 1)
-        f.scale = (1, 1, 2.9 * s); f.rotation_euler = (0.06 * math.sin(t * 5.1), 0.08 * math.sin(t * 4.3), 0)
-        L.data.energy = 1.4 * (0.85 + 0.15 * s)
+        g = ignite_curve(fr) if new else 1.0
+        f.scale = (g * 0.9 + 0.1 * (g > 0), g + 1e-4, 2.9 * s * g + 1e-4)
+        f.rotation_euler = (0.06 * math.sin(t * 5.1), 0.08 * math.sin(t * 4.3), 0)
+        L.data.energy = 1.4 * (0.85 + 0.15 * s) * g
         if a.frames > 1:
             f.keyframe_insert("scale", frame=fr); f.keyframe_insert("rotation_euler", frame=fr); L.data.keyframe_insert("energy", frame=fr)
 
@@ -183,8 +194,11 @@ cam.data.dof.use_dof = True; cam.data.dof.focus_object = tgt; cam.data.dof.apert
 tr = cam.constraints.new("TRACK_TO"); tr.target = tgt
 for fr in range(1, a.frames + 1):
     p = (fr - 1) / max(1, a.frames - 1)
-    ang = math.radians(-14 + 22 * p)
-    d = 2.35 - 0.3 * p
+    if a.cam == "opener":
+        e = 1 - (1 - p) ** 2  # מאטה לקראת הסוף – תנועת מצלמה עם משקל
+        ang = math.radians(4 - 4 * e); d = 2.5 - 0.2 * e
+    else:
+        ang = math.radians(-14 + 22 * p); d = 2.35 - 0.3 * p
     jx, jz = 0.002 * math.sin(fr * 0.9), 0.0015 * math.sin(fr * 1.3 + 2)
     cam.location = (d * math.sin(ang) + jx, -d * math.cos(ang), 0.55 + jz)
     if a.frames > 1:

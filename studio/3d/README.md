@@ -20,6 +20,8 @@
 | קובץ | מה | הרצה לדוגמה | זמן (4 ליבות) |
 |---|---|---|---|
 | `hanukkiah.py` | חנוכייה מפליז על במה סגולה, נרות מהבהבים, דולי איטי | `python3 studio/3d/hanukkiah.py --out OUT --frames 75 --lit 8` | תמונה 1080×1920 ≈ 6–10 דק׳ · 3 ש׳ ב-720×1280 ≈ שעה |
+| `hanukkiah.py --cam opener --ignite 18` | פתיח לפרק נרות: N-1 דולקים, נר N נדלק ב-0.72 ש׳, דחיפה פנימה | `--w 720 --h 1280 --samples 16 --frames 40 --lit N --ignite 18 --cam opener` | ≈ 25–30 דק׳ לפתיח |
+| `candle_opener.py` | יונתן: פתיח (1.6 ש׳) + הפרק המקורי מ-1.6 ש׳, פסקול מקורי שלם, כותרת "נר N מתוך 8" כמו בפרק | `python3 studio/3d/candle_opener.py N OPENER.mp4 EPISODE.mp4 OUT.mp4` | שניות |
 
 `--lit N` = כמה נרות דולקים (פרק N בסדרת הנרות). פלט: `still.jpg` או `anim.mp4` (25fps). לפני העלאה: הגדלה ל-1080×1920 ושמירה ב-`media/incoming/` עם `.txt` שמציין "CGI – תלת מימד, לא צילום".
 
