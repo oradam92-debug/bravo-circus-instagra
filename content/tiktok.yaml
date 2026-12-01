@@ -605,10 +605,11 @@ posts:
   cover_group: wow-petah-tikva
   caption: 'קרקס החלומות מגיע לפתח תקווה! 🎪 מעל מיליון צופים מאז 2014 – מי בא איתנו? כתבו בתגובות 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #פתחתקווה'
   ai: false
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
   source: צילום אמיתי (חומרים מהשיחה השנייה)
   review: אושר ע״י המשתמש 30.11 15:04
+  withdrawn_reason: 'כלל ישראל 1.12: לא מעלים רילסי ערים – לפי הנתונים לא עובדים'
 - id: wow-kiryat-motzkin
   date: '2026-12-06'
   time: '17:00'
@@ -617,10 +618,11 @@ posts:
   cover_group: wow-kiryat-motzkin
   caption: 'קרקס החלומות מגיע לקריית מוצקין! 🎪 מעל מיליון צופים מאז 2014 – מי בא איתנו? כתבו בתגובות 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרייתמוצקין'
   ai: false
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
   source: צילום אמיתי (חומרים מהשיחה השנייה)
   review: אושר ע״י המשתמש 30.11 15:04
+  withdrawn_reason: 'כלל ישראל 1.12: לא מעלים רילסי ערים – לפי הנתונים לא עובדים'
 - id: wow-yagur
   date: '2026-12-07'
   time: '17:00'
@@ -629,10 +631,11 @@ posts:
   cover_group: wow-yagur
   caption: 'קרקס החלומות מגיע ליגור! 🎪 מעל מיליון צופים מאז 2014 – מי בא איתנו? כתבו בתגובות 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #יגור'
   ai: false
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
   source: צילום אמיתי (חומרים מהשיחה השנייה)
   review: אושר ע״י המשתמש 30.11 15:04
+  withdrawn_reason: 'כלל ישראל 1.12: לא מעלים רילסי ערים – לפי הנתונים לא עובדים'
 - id: wow-v2v-beer-sheva
   date: '2026-12-08'
   time: '17:00'
@@ -641,10 +644,11 @@ posts:
   cover_group: wow-v2v-beer-sheva
   caption: 'קרקס החלומות מגיע לבאר שבע! 🎪 מעל מיליון צופים מאז 2014 – מי בא איתנו? כתבו בתגובות 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #בארשבע'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
   source: צילום אמיתי משופר ב-AI (חומרים מהשיחה השנייה)
   review: אושר ע״י המשתמש 30.11 15:04
+  withdrawn_reason: 'כלל ישראל 1.12: לא מעלים רילסי ערים – לפי הנתונים לא עובדים'
 - id: wow-v2v-rishon-lezion
   date: '2026-12-09'
   time: '17:00'
@@ -653,10 +657,11 @@ posts:
   cover_group: wow-v2v-rishon-lezion
   caption: 'קרקס החלומות מגיע לראשון לציון! 🎪 מעל מיליון צופים מאז 2014 – מי בא איתנו? כתבו בתגובות 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #ראשוןלציון'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
   source: צילום אמיתי משופר ב-AI (חומרים מהשיחה השנייה)
   review: אושר ע״י המשתמש 30.11 15:04
+  withdrawn_reason: 'כלל ישראל 1.12: לא מעלים רילסי ערים – לפי הנתונים לא עובדים'
 - id: wow-v2v-netanya
   date: '2026-12-10'
   time: '17:00'
@@ -665,10 +670,11 @@ posts:
   cover_group: wow-v2v-netanya
   caption: 'קרקס החלומות מגיע לנתניה! 🎪 מעל מיליון צופים מאז 2014 – מי בא איתנו? כתבו בתגובות 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #נתניה'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
   source: צילום אמיתי משופר ב-AI (חומרים מהשיחה השנייה)
   review: אושר ע״י המשתמש 30.11 15:04
+  withdrawn_reason: 'כלל ישראל 1.12: לא מעלים רילסי ערים – לפי הנתונים לא עובדים'
 - id: wow-v2v-tel-aviv
   date: '2026-12-11'
   time: '17:00'
@@ -677,10 +683,11 @@ posts:
   cover_group: wow-v2v-tel-aviv
   caption: 'קרקס החלומות מגיע לתל אביב! 🎪 מעל מיליון צופים מאז 2014 – מי בא איתנו? כתבו בתגובות 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #תלאביב'
   ai: true
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
   source: צילום אמיתי משופר ב-AI (חומרים מהשיחה השנייה)
   review: אושר ע״י המשתמש 30.11 15:04
+  withdrawn_reason: 'כלל ישראל 1.12: לא מעלים רילסי ערים – לפי הנתונים לא עובדים'
 - id: again-petah-tikva
   date: '2026-12-03'
   time: '19:00'
@@ -747,7 +754,7 @@ posts:
   source: תמונות סטילס מהמופע (Alena Circus Photo)
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
 - id: zoom-reveal
-  date: '2026-12-03'
+  date: '2026-12-09'
   time: '13:00'
   media: tiktok/real/zoom-reveal.mp4
   cover_ms: 500
@@ -759,7 +766,7 @@ posts:
   source: תמונות סטילס מהמופע (Alena Circus Photo)
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
 - id: parallax
-  date: '2026-12-04'
+  date: '2026-12-08'
   time: '13:00'
   media: tiktok/real/parallax.mp4
   cover_ms: 1200
@@ -783,7 +790,7 @@ posts:
   source: צילום אמיתי – פורמט "מה זה?"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
 - id: guess-socks
-  date: '2026-12-06'
+  date: '2026-12-07'
   time: '13:00'
   media: tiktok/real/guess-socks.mp4
   cover_ms: 3600
@@ -891,8 +898,8 @@ posts:
   source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
 - id: two-modes
-  date: '2026-12-02'
-  time: '20:30'
+  date: '2026-12-04'
+  time: '13:00'
   media: tiktok/real/two-modes.mp4
   cover_ms: 600
   cover_group: two-modes
@@ -904,7 +911,7 @@ posts:
   review: אושר ע״י המשתמש 1.12 22:35
 - id: backstage-ai
   date: '2026-12-03'
-  time: '20:30'
+  time: '21:00'
   media: tiktok/real/backstage-ai.mp4
   cover_ms: 1000
   cover_group: backstage-ai
@@ -921,13 +928,17 @@ posts:
   caption: '5 שלבים של הורה בקרקס החלומות 🎪 (צילום אמיתי מהמופע) באיזה שלב אתם? כתבו מספר 1–5 👇 כרטיסים בקופת תל אביב – הקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
+  status: pending
+  cover_group: refresh-parent-5-stages
 - id: refresh-photos-come-alive
-  date: '2026-12-03'
-  time: '21:30'
+  date: '2026-12-06'
+  time: '13:00'
   media: incoming/2026-12-01_photos-come-alive.mp4
   caption: '7 תמונות אמיתיות מהמופע (צילום: Alena Circus Photo) – והנפשנו אותן ✨ איזו מהן הכי הפתיעה אתכם? כתבו את מספר התמונה 1–7 👇 #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: true
   approved: true
+  status: pending
+  cover_group: refresh-photos-come-alive
 - id: refresh-candle-1
   date: '2026-12-04'
   time: '18:00'
