@@ -763,12 +763,13 @@ posts:
   cover_group: zoom-reveal
   caption: 'חכו לסוף ✨ מה חשבתם שזה בהתחלה? 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #קרקסבראבו'
   ai: false
-  approved: true
-  status: pending
+  approved: false
+  status: withdrawn
   source: תמונות סטילס מהמופע (Alena Circus Photo)
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+  withdrawn_reason: 'החלטת תמר (סבב 3): התמונות של אלנה כבר ב-8 פורמטים – לא עוד אחד'
 - id: parallax
-  date: '2026-12-08'
+  date: '2026-12-09'
   time: '13:00'
   media: tiktok/real/parallax.mp4
   cover_ms: 1200
@@ -1037,15 +1038,18 @@ posts:
   ai: false
   approved: true
   buffer_id: 6b0f3eba9d4f8bde78823a9c
-  status: scheduled
+  status: withdrawn
   scheduled_for: 2026-12-04 13:30
+  withdrawn_reason: זמני – מעבירים ל-8.12 13:00 (4.12 מלא)
 - id: r23-reply-length
-  date: '2026-12-11'
-  time: '12:30'
+  date: '2026-12-12'
+  time: '17:00'
   media: incoming/2026-12-01_reply-length.mp4
   caption: 'כמה זמן המופע? שעה ורבע, בלי הפסקה 🎪 אקרובטיקה, הומור, מוזיקה, תפאורה ואפקטים – בהנחיית אחינומי, באולמות מקורים עם מקומות מסומנים. כרטיסים בקופת תל אביב – הקישור בביו. מה עוד תרצו לדעת לפני שאתם מגיעים? 👇 #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
+  status: pending
+  cover_group: r23-reply-length
 - id: r23-phone-gallery
   date: '2026-12-10'
   time: '13:00'
@@ -1053,6 +1057,8 @@ posts:
   caption: 'בזמן האחרון בגלריה שלי 📱 12 רגעים מקרקס החלומות (צילום אמיתי מהמופע). כרטיסים בקופת תל אביב – הקישור בביו. עצרו את הסרטון: איזה רגע הייתם שומרים לעצמכם? #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
+  status: pending
+  cover_group: r23-phone-gallery
 - id: r23-spot-the-difference-1
   date: '2026-12-11'
   time: '13:00'
@@ -1060,6 +1066,8 @@ posts:
   caption: 'מצאו 3 הבדלים 🔍 התמונה אמיתית מהמופע – ובאחת משתיהן שינינו 3 פרטים בעריכה. משחק קטן לכל המשפחה לפני חנוכה. כרטיסים בקופת תל אביב – הקישור בביו. מי בבית מצא ראשון – ההורים או הילדים? #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
+  status: pending
+  cover_group: r23-spot-the-difference-1
 - id: r23-one-frame-3-details
   date: '2026-12-12'
   time: 08:00
@@ -1067,3 +1075,5 @@ posts:
   caption: 'פריים אחד מהמופע – ו-3 פרטים שקל לפספס 👀 (צילום אמיתי מהמופע). שמרו את הסרטון ובדקו בעצמכם כשאתם מגיעים. כרטיסים בקופת תל אביב – הקישור בביו. איזה מהשלושה ראיתם בפעם הראשונה? #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
+  status: pending
+  cover_group: r23-one-frame-3-details
