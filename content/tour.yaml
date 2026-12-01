@@ -2,6 +2,8 @@
 
 # מתעדכן אוטומטית כל בוקר מאתר קופת תל אביב (python -m agent.main sync).
 
+# מתעדכן אוטומטית כל בוקר מאתר קופת תל אביב (python -m agent.main sync).
+
 post_time: '10:00'
 default_link: https://tickets.kupat.co.il/booking/features/3013?display=list
 default_posters:
@@ -9,24 +11,6 @@ default_posters:
 - poster-aerial-hanukkah.jpg
 - poster-juggler.jpg
 shows:
-- date: '2026-11-30'
-  time: '16:45'
-  city: מודיעין
-  venue: היכל התרבות מודיעין מכבים רעות
-  link: https://tickets.kupat.co.il/booking/features/3013?display=list
-  poster: city/2026-11-30-eeee6a.jpg
-- date: '2026-11-30'
-  time: '18:30'
-  city: מודיעין
-  venue: היכל התרבות מודיעין מכבים רעות
-  link: https://tickets.kupat.co.il/booking/features/3013?display=list
-  poster: city/2026-11-30-eeee6a.jpg
-- date: '2026-12-01'
-  time: '16:30'
-  city: חיפה
-  venue: אודיטוריום חיפה
-  link: https://tickets.kupat.co.il/booking/features/3013?display=list
-  poster: city/2026-12-01-c9e5e3.jpg
 - date: '2026-12-02'
   time: '16:45'
   city: נס ציונה
@@ -48,7 +32,7 @@ shows:
 - date: '2026-12-05'
   time: '11:00'
   city: גן שמואל
-  venue: היכל התרבות מנשה - גן שמואל
+  venue: היכל התרבות מנשה
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
   poster: city/2026-12-05-d7ed6c.jpg
 - date: '2026-12-06'
@@ -84,25 +68,25 @@ shows:
 - date: '2026-12-08'
   time: '12:30'
   city: יגור
-  venue: תיאטרון יד למגינים יגור
+  venue: תיאטרון יד למגינים
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
   poster: city/2026-12-08-751512.jpg
 - date: '2026-12-08'
   time: '16:00'
   city: יגור
-  venue: תיאטרון יד למגינים יגור
+  venue: תיאטרון יד למגינים
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
   poster: city/2026-12-08-751512.jpg
 - date: '2026-12-09'
   time: '12:30'
   city: באר שבע
-  venue: סינמה סיטי באר שבע
+  venue: סינמה סיטי
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
   poster: city/2026-12-09-8b7c3b.jpg
 - date: '2026-12-09'
   time: '16:00'
   city: באר שבע
-  venue: סינמה סיטי באר שבע
+  venue: סינמה סיטי
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
   poster: city/2026-12-09-8b7c3b.jpg
 - date: '2026-12-10'
@@ -126,13 +110,13 @@ shows:
 - date: '2026-12-12'
   time: '10:00'
   city: תל אביב
-  venue: אולם סמולרש תל אביב
+  venue: אולם סמולרש
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
   poster: city/2026-12-12-020db4.jpg
 - date: '2026-12-12'
   time: '12:30'
   city: תל אביב
-  venue: אולם סמולרש תל אביב
+  venue: אולם סמולרש
   link: https://tickets.kupat.co.il/booking/features/3013?display=list
   poster: city/2026-12-12-020db4.jpg
 ticket_price: 119 ₪
