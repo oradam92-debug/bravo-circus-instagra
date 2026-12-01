@@ -813,10 +813,10 @@ posts:
   caption: 'נר 1 של חנוכה 🕎 הנס של האור – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
   ai: false
   approved: true
-  status: withdrawn
+  status: scheduled
   source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5) · הוחלף ב-candle-1-3d באישור ישראל 1.12
-  buffer_id: null
+  buffer_id: 6b0f4635667b9591ece6f1b2
   scheduled_for: 2026-12-04 17:30
 - id: candle-1-3d
   date: '2026-12-04'
@@ -827,9 +827,11 @@ posts:
   caption: 'נר 1 של חנוכה 🕎 הנס של האור – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים לכל הערים – בקישור בביו #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: פתיח תלת מימד (1.6 ש׳, CGI) + צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י ישראל 1.12 – החלפת candle-1, בלי תווית AI
+  buffer_id: 6b0f4635f77e1a4f4a8810b5
+  scheduled_for: 2026-12-04 17:30
 - id: candle-2
   date: '2026-12-05'
   time: '19:30'
