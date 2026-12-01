@@ -18,13 +18,17 @@ from PIL import Image, ImageDraw, ImageFont
 ap = argparse.ArgumentParser()
 ap.add_argument("n", type=int); ap.add_argument("opener"); ap.add_argument("episode"); ap.add_argument("out")
 ap.add_argument("--tiktok", metavar="IG_EPISODE", help="מצב טיקטוק: מקור הסאונד לפתיח")
+ap.add_argument("--title-y", type=float, help="מרכז הכותרת בפתיח (ברירת מחדל: כמו בפרק). אינסטגרם: פרקים 7–8 ‏299;"
+                " פרק 4 – הכותרת בפרק באמצע המסך (y≈878) ובפתיח היא נשארת למעלה כדי לא לכסות את החנוכייה")
 a = ap.parse_args()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONT = os.path.join(ROOT, "brand/fonts/SecularOne-Regular.ttf")
 CUT = 1.6
 # (רוחב טקסט, מרכז x, מרכז y, עובי קו, צבע קו) – נמדדו מפריימים של הפרקים; בטיקטוק y=440 ולא 590 כדי לא לעלות על השמש בתלת מימד
-STYLE = {"ig": (492, 540, 308.5, 7, (60, 10, 80)), "tt": (338, 537, 440, 5, (25, 20, 22))}[("tt" if a.tiktok else "ig")]
+STYLE = list({"ig": (492, 540, 308.5, 7, (60, 10, 80)), "tt": (338, 537, 440, 5, (25, 20, 22))}[("tt" if a.tiktok else "ig")])
+if a.title_y:
+    STYLE[2] = a.title_y
 
 tmp = tempfile.mkdtemp()
 title = os.path.join(tmp, "title.png")
@@ -47,7 +51,7 @@ if not a.tiktok:
 else:
     fc = (OP + "[1:v]fps=25,format=yuv420p,setsar=1[ep];[op][ep]concat=n=2:v=1:a=0[v];"
           f"[3:a]atrim=0:{CUT},asetpts=PTS-STARTPTS,afade=t=out:st={CUT - 0.15}:d=0.15,aresample=48000[a0];"
-          "[1:a]aresample=48000,asetpts=PTS-STARTPTS[a1];[a0][a1]concat=n=2:v=0:a=1[a]")
+          "[1:a]aresample=48000,asetpts=PTS-STARTPTS[a1];[a0][a1]concat=n=2:v=0:a=1,alimiter=limit=0.79:level=false[a]")  # ‎-2 dBFS – גם אם המקור חם
     inputs = ["-i", a.opener, "-i", a.episode, "-loop", "1", "-t", str(CUT), "-i", title, "-i", a.tiktok]
     amap = ["-map", "[a]", "-c:a", "aac", "-b:a", "192k"]
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", fc, "-map", "[v]", *amap,
