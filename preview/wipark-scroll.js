@@ -817,7 +817,12 @@ const HCSS = LOGO_CSS + `
 /* 1. the dive */
 .h-act{position:relative}
 .h-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#hWow{position:absolute;inset:0}
+.hh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.hh-shade{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 80% 70% at 50% 48%,rgba(7,11,34,.35),rgba(7,11,34,.82)),linear-gradient(rgba(7,11,34,.35),rgba(7,11,34,0) 30%,rgba(7,11,34,.5))}
+.hh-c{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,26px);padding:70px 20px 40px;will-change:transform,opacity}
+.hh-logo{width:min(820px,82vw,calc(62vh * 2.6))}
+.hh-logo img{filter:drop-shadow(0 18px 40px rgba(3,6,24,.6))}
+.hh-c .h-cap{position:static;top:auto}.hh-c .h-cap::before{display:none}
 .h-cap{position:absolute;z-index:5;left:0;right:0;top:62%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px;text-align:center;will-change:opacity,transform}
 .h-cap::before{content:"";position:absolute;z-index:-1;inset:-30px 8% -36px;background:radial-gradient(closest-side,rgba(7,11,34,.72),rgba(7,11,34,0));pointer-events:none}
 .h-kick{font:800 clamp(17px,1.5vw,22px)/1.2 var(--ft);color:#fff;text-shadow:0 2px 14px rgba(3,6,24,.9)}
@@ -926,12 +931,17 @@ function homeHtml(A, U, TIX) {
 <main>
 <section class="h-act" id="hHero" aria-labelledby="hH1">
  <div class="h-stage" id="hStage">
-  <div id="hWow"></div>
+  <img class="hh-bg" id="hhPoster" src="${H}hero-16x9.jpg" alt="" aria-hidden="true">
+  <video class="hh-bg" id="hhVid" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="hh-shade" id="hhShade"></div>
+  <div class="hh-c" id="hhC">
+  <span class="wp-logo hh-logo"><img id="hhLogo" src="${logo}" alt="WIPARK" width="900" height="345" fetchpriority="high"></span>
   <div class="h-cap" id="hCap">
    <span class="sr">WIPARK – פארק האקסטרים המתנפח הגדול בישראל</span>
    <p class="h-kick">מאז <span class="ltr">2016</span> · מעל מיליון מבקרים</p>
    <p class="h-soon"><i aria-hidden="true"></i>מכירת הכרטיסים נפתחת בקרוב</p>
    <a class="h-watch" href="#hVideo" data-to="hVideo"><b aria-hidden="true">▶</b>צפו בסרטון</a>
+  </div>
   </div>
   <div class="h-title" id="hT"><h1 class="d" id="hH1"><span>פארק האקסטרים</span><em>הגדול בישראל.</em></h1></div>
  </div>
@@ -984,16 +994,23 @@ function setupHome(host) {
   const offs = [];
   const on = (t, ev, f, o) => { t.addEventListener(ev, f, o); offs.push(() => t.removeEventListener(ev, f, o)); };
 
-  /* 1. the dive */
-  const place = () => { const a = wow.anchor(); cap.style.top = Math.round(a.bottom + Math.max(10, a.w * .03)) + 'px'; };
-  const wow = mountWow($('#hWow'), { logoUrl: A + 'assets/web/wipark-logo.webp', wowBase: HB, onLayout: () => place() });
-  animateLogo(wow.logoImg, { delay: 150 });
+  /* 1. the opening: the park on video, the real logo over it */
+  const hhC = $('#hhC'), hhVid = $('#hhVid'), hhPoster = $('#hhPoster'), hhShade = $('#hhShade');
+  let hmode = '';
+  const pickHero = () => {
+    const m = innerWidth / innerHeight < .9 ? '9x16' : '16x9'; if (m === hmode) return; hmode = m;
+    hhPoster.src = HB + 'hero-' + m + '.jpg';
+    if (!RM) { hhVid.src = HB + 'hero-' + m + '.mp4'; hhVid.play().then(() => { hhPoster.style.opacity = 0; }).catch(() => {}); }
+  };
+  pickHero();
+  const place = () => {};
+  animateLogo($('#hhLogo'), { delay: 150 });
   let lastW = 0, lastH = 0;
   const size = () => {
     /* touch: ignore height-only changes from the address bar */
     if (touch && innerWidth === lastW && Math.abs(innerHeight - lastH) < 150) return;
     lastW = innerWidth; lastH = innerHeight;
-    hero.style.height = (RM ? 1 : 3.2) * innerHeight + 'px';
+    hero.style.height = (RM ? 1 : 2.2) * innerHeight + 'px';
   };
   const prog = el => { const r = el.getBoundingClientRect(), H = el.offsetHeight - innerHeight; return H > 0 ? clamp(-r.top / H, 0, 1) : 0; };
 
@@ -1044,14 +1061,16 @@ function setupHome(host) {
   const render = () => {
     const a = RM ? 0 : prog(hero);
     if (!RM) {
-      wow.update(a);
-      const c = seg(a, .02, .13);
-      cap.style.opacity = 1 - c; cap.style.transform = 'translateY(' + (-36 * c) + 'px)'; cap.style.visibility = c >= 1 ? 'hidden' : '';
-      const tI = ease(seg(a, .74, .9));
+      const e = ease(seg(a, 0, .5));
+      hhC.style.transform = 'translateY(' + (-14 * e).toFixed(2) + 'vh) scale(' + (1 - .3 * e).toFixed(3) + ')';
+      const c = seg(a, .3, .5); hhC.style.opacity = 1 - c; hhC.style.visibility = c >= 1 ? 'hidden' : '';
+      hhVid.style.transform = hhPoster.style.transform = 'scale(' + (1 + .1 * a).toFixed(3) + ')';
+      hhShade.style.opacity = .85 + .15 * seg(a, .3, .7);
+      const tI = ease(seg(a, .45, .75));
       ttl.style.opacity = tI; ttl.style.transform = 'translateY(calc(-50% + ' + (34 * (1 - tI)).toFixed(1) + 'px))';
     }
     const past = -hero.getBoundingClientRect().top;
-    bar.classList.toggle('solid', RM ? past > innerHeight * .5 : a > .34 || past > hero.offsetHeight - innerHeight);
+    bar.classList.toggle('solid', RM ? past > innerHeight * .5 : a > .4 || past > hero.offsetHeight - innerHeight);
     mb.classList.toggle('show', past > innerHeight * .08 && !finOn);
     /* 3. the window: a small inflate on entry, then the picture drifts slowly inside it */
     const r = win.getBoundingClientRect();
@@ -1065,10 +1084,10 @@ function setupHome(host) {
     }
   };
   let raf = 0; const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
-  let rt = 0; const onR = () => { size(); place(); render(); clearTimeout(rt); rt = setTimeout(() => { if (near) pickLoop(); }, 200); };
-  size(); place(); render();
+  let rt = 0; const onR = () => { size(); render(); clearTimeout(rt); rt = setTimeout(() => { pickHero(); if (near) pickLoop(); }, 200); };
+  size(); render();
   on(window, 'scroll', onS, { passive: true }); on(window, 'resize', onR);
-  host._off = () => { offs.forEach(f => f()); ioNear.disconnect(); ioView.disconnect(); ioActs.disconnect(); wow.destroy(); };
+  host._off = () => { offs.forEach(f => f()); ioNear.disconnect(); ioView.disconnect(); ioActs.disconnect(); };
 }
 
 function kayHtml(A, HOME_URL) {
