@@ -551,8 +551,10 @@ posts:
   caption: ''
   idea: סטורי בוקר נס ציונה – היום, טקסט צרוב
   approved: true
-  status: scheduled
+  status: published
   story_only: true
+  story_id: '18151207072603559'
+  published_at: 2026-12-02T08:34+02:00
 - date: '2026-12-02'
   time: '10:00'
   media:
