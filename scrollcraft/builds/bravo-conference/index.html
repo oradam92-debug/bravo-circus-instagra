@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קרקס בראבו למנהלי תרבות</title>
+<meta name="description" content="קרקס בראבו מגיע להיכלי תרבות, מתנ״סים ורשויות בכל הארץ. אמנים, תפאורה, הגברה, תאורה וצוות טכני מגיעים איתנו. לשריון תאריך: 054-6303388.">
+<meta name="theme-color" content="#120C1C">
+<meta property="og:title" content="קרקס בראבו | אתם מביאים במה, אנחנו מביאים את הקרקס">
+<meta property="og:description" content="מופע קרקס תיאטרלי לכל המשפחה, להיכלי תרבות ומתנ״סים. כל שנה עולם חדש, מאז 2014.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="img/gen/hall.webp">
+<link rel="preload" as="image" href="img/ph/aerial-net-orb.webp">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+@font-face{font-family:"Secular One";src:url(fonts/SecularOne-Regular.ttf) format("truetype");font-display:swap}
+:root{
+  --sc-canvas:#120C1C; --sc-surface:#1C1329;
+  --sc-ink:#F6EEDD; --sc-ink-soft:#CDBFD9;
+  --sc-accent:#E2B85C; --sc-accent-ink:#1A1206;
+  --sc-font-display:"Secular One","Assistant",system-ui,sans-serif;
+  --sc-font-text:"Assistant","Arial Hebrew",system-ui,sans-serif;
+
+  /* the two grounds of the split. They hold; nothing drifts between them. */
+  --hall-bg:#15171C; --hall-ink:#ECEEF2; --hall-soft:#A9AFBA; --hall-line:rgba(236,238,242,.14);
+  --circ-bg:#1B1030; --circ-ink:#F6EEDD; --circ-soft:#CDBFD9; --circ-line:rgba(226,184,92,.24);
+  --gold:#E2B85C; --gold-hi:#F3D892; --gold-ink:#1A1206;
+  --pad:clamp(1.25rem,4.2vw,4.5rem);
+  --bar:0px;
+  --collapse:0; --page:0;
+}
+html{background:var(--sc-canvas)}
+body{margin:0;background:var(--sc-canvas);color:var(--sc-ink);font-family:var(--sc-font-text);font-size:var(--sc-t-base);line-height:1.62;letter-spacing:.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:lining-nums tabular-nums}
+.skip{position:fixed;top:-80px;right:12px;z-index:100;background:var(--gold);color:var(--gold-ink);padding:10px 16px;font-weight:700;border-radius:4px}
+.skip:focus{top:12px}
+
+/* ---------- shared type ---------- */
+.d{font-family:var(--sc-font-display);font-weight:400;letter-spacing:-.01em;line-height:1.04;text-wrap:balance;margin:0}
+.d--xl{font-size:clamp(2.4rem,1.2rem + 3.6vw,5.4rem)}
+.d--lg{font-size:clamp(2rem,1.1rem + 2.6vw,4rem)}
+.d--md{font-size:clamp(1.6rem,1.1rem + 1.4vw,2.6rem)}
+.lede{font-size:var(--sc-t-lg);line-height:1.5;max-width:30ch;text-wrap:pretty;margin:0}
+.chip{display:inline-flex;align-items:center;gap:.5em;font-size:var(--sc-t-sm);font-weight:700;letter-spacing:.02em}
+.chip::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:currentColor}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 1.6rem;border:0;border-radius:3px;background:var(--gold);color:var(--gold-ink);font:700 1.0625rem/1 var(--sc-font-text);text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px -12px rgba(0,0,0,.7);transition:background .16s var(--sc-ease-out),transform .12s var(--sc-ease-out)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--gold-hi)}}
+.btn:active{transform:translateY(1px)}
+.btn--ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+@media (hover:hover) and (pointer:fine){.btn--ghost:hover{background:rgba(226,184,92,.12)}}
+.tlink{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.3em;text-decoration-thickness:1px}
+
+/* =====================================================================
+   THE SEAM: the divider is the chrome. Labels, position, the one action.
+   Desktop: vertical, on the 50% line. Phone: a bar across the top.
+   ===================================================================== */
+.seam{position:fixed;top:0;bottom:0;left:50%;width:0;z-index:40;pointer-events:none;
+  transform:translateX(calc(var(--collapse) * 50vw))}
+.seam::before{content:"";position:absolute;top:0;bottom:0;left:-.5px;width:1px;
+  background:linear-gradient(to bottom,rgba(226,184,92,0),rgba(226,184,92,.75) 14%,rgba(226,184,92,.75) 86%,rgba(226,184,92,0))}
+.seam__head{position:absolute;top:16px;left:0;transform:translateX(-50%);display:flex;align-items:center;gap:14px;pointer-events:auto;
+  padding:8px 16px;background:rgba(18,12,28,.86);border:1px solid rgba(226,184,92,.35);border-radius:3px;white-space:nowrap;
+  opacity:calc(1 - var(--collapse))}
+.seam__head .lbl{font-size:.875rem;font-weight:700}
+.seam__head .lbl--hall{color:var(--hall-ink)}
+.seam__head .lbl--circus{color:var(--gold)}
+.seam__head a{display:block;flex:none;line-height:0}
+.seam__head img{height:26px;width:auto;max-width:none}
+.seam__rail{position:absolute;top:22vh;bottom:22vh;left:0;transform:translateX(-50%);display:flex;flex-direction:column;justify-content:space-between;pointer-events:auto;
+  opacity:calc(1 - var(--collapse))}
+.seam__rail a{display:grid;place-items:center;width:28px;height:28px;text-decoration:none}
+.seam__rail a i{width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--gold);background:var(--sc-canvas);transition:background .18s,transform .18s}
+.seam__rail a[aria-current="true"] i{background:var(--gold);transform:rotate(45deg) scale(1.35)}
+.seam__rail a span{position:absolute;left:calc(100% + 6px);white-space:nowrap;font-size:.8125rem;font-weight:700;color:var(--gold);background:rgba(18,12,28,.92);padding:3px 8px;border-radius:3px;opacity:0;transform:translateX(-4px);transition:opacity .16s,transform .16s;pointer-events:none}
+.seam__rail a:is(:hover,:focus-visible) span{opacity:1;transform:none}
+.seam__tick{position:absolute;left:0;width:11px;height:11px;margin:-5px 0 0 -5.5px;top:calc(22vh + (56vh * var(--page)));border-radius:50%;background:var(--gold-hi);box-shadow:0 0 0 4px rgba(226,184,92,.18);opacity:calc(1 - var(--collapse))}
+.seam__cta{position:absolute;bottom:18px;left:0;transform:translateX(-50%);pointer-events:auto;transition:opacity .2s}
+.seam__cta[data-off="true"]{opacity:0;pointer-events:none}
+
+@media (max-width:859px){
+  :root{--bar:52px}
+  .seam{inset:0 0 auto 0;left:0;width:auto;height:var(--bar);transform:none;
+    background:rgba(18,12,28,.94);border-bottom:1px solid rgba(226,184,92,.3);pointer-events:auto}
+  .seam::before{inset:auto 0 -1px 0;width:auto;height:2px;left:0;background:var(--gold);transform-origin:right;transform:scaleX(var(--page))}
+  .seam__head{position:static;transform:none;justify-content:space-between;width:100%;height:100%;box-sizing:border-box;padding:0 var(--pad);background:none;border:0;opacity:1}
+  .seam__head img{height:22px}
+  .seam__rail,.seam__tick{display:none}
+  .seam__cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));transform:none}
+  .seam__cta .btn{width:100%}
+}
+
+/* =====================================================================
+   SPLIT LAYOUT: right column = האולם שלכם, left column = הקרקס שלנו
+   ===================================================================== */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.side{padding:var(--sc-9) var(--pad);min-width:0}
+.side--hall{background:var(--hall-bg);color:var(--hall-ink);--soft:var(--hall-soft);--line:var(--hall-line)}
+.side--circus{background:var(--circ-bg);color:var(--circ-ink);--soft:var(--circ-soft);--line:var(--circ-line)}
+.side .soft{color:var(--soft)}
+.side .chip{margin-bottom:var(--sc-4)}
+.side--hall .chip{color:var(--hall-soft)}
+.side--circus .chip{color:var(--gold)}
+.side__in{max-width:34rem}
+@media (max-width:859px){
+  .split{grid-template-columns:1fr}
+  .side{padding:var(--sc-8) var(--pad)}
+}
+
+/* ---------- panes inside pinned stages ---------- */
+.pane{position:absolute;top:0;bottom:0;overflow:hidden}
+.pane--hall{right:0;width:50%;background:var(--hall-bg)}
+.pane--circus{left:0;width:50%;background:var(--circ-bg)}
+@media (max-width:859px){
+  .pane--hall{inset:var(--bar) 0 auto 0;width:auto;height:calc((100% - var(--bar)) * .42)}
+  .pane--circus{inset:auto 0 0 0;width:auto;height:calc((100% - var(--bar)) * .58)}
+}
+.cover{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+
+/* the velvet: two tiles per side, so the fabric is never stretched */
+.drape{position:absolute;top:-2%;height:104%;display:flex;direction:ltr;width:56%;overflow:hidden;pointer-events:none;will-change:transform}
+.drape img{height:100%;width:auto;max-width:none;flex:none}
+.drape img + img{margin-left:calc(var(--tile-overlap,-0.13) * 100vh)}
+.drape--l{left:0;justify-content:flex-end;transform-origin:left center}
+.drape--r{right:0;transform-origin:right center}
+.drape--r img{transform:scaleX(-1)}
+.drape--l{transform:translateX(calc(var(--open) * -92%)) scaleX(calc(1 - .18 * var(--open)))}
+.drape--r{transform:translateX(calc(var(--open) * 92%)) scaleX(calc(1 - .18 * var(--open)))}
+.drape::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,4,14,.55),transparent 22%)}
+
+.beams{position:absolute;inset:-10% -20% 0;pointer-events:none;mix-blend-mode:screen;
+  background:
+   conic-gradient(from 168deg at 32% -4%,transparent 0 6deg,rgba(243,216,146,.20) 8deg 13deg,transparent 15deg),
+   conic-gradient(from 178deg at 70% -4%,transparent 0 5deg,rgba(205,170,255,.16) 7deg 12deg,transparent 14deg);
+  opacity:calc(.35 + .65 * var(--open,0))}
+.feather{position:absolute;width:clamp(70px,9vw,150px);pointer-events:none;will-change:transform;filter:drop-shadow(0 18px 22px rgba(8,4,14,.55))}
+
+/* =====================================================================
+   1 · HERO
+   ===================================================================== */
+.hero{--open:calc(.3 + .7 * min(1, var(--sc-p) * 1.7))}
+.hero__stage{background:var(--sc-canvas)}
+.hero .pane--hall .cover{object-position:50% 30%;transform:scale(calc(1.04 + .05 * var(--sc-p)));transform-origin:50% 35%}
+.hall-dim{position:absolute;inset:0;background:#07080B;opacity:calc(.05 + .4 * var(--sc-p))}
+.hero .plate{object-position:50% 28%;transform:scale(calc(1.14 - .12 * var(--sc-p))) translateY(calc(var(--sc-p) * -2%));transform-origin:50% 30%}
+.band{position:absolute;inset:auto 0 0 0;height:58%;pointer-events:none}
+.pane--hall .band{background:linear-gradient(to top,rgba(14,15,19,.94) 0,rgba(14,15,19,.78) 38%,rgba(14,15,19,0))}
+.pane--circus .band{background:linear-gradient(to top,rgba(20,10,34,.94) 0,rgba(20,10,34,.74) 40%,rgba(20,10,34,0))}
+.hero__copy{position:absolute;bottom:clamp(2.5rem,9vh,6rem);z-index:4;width:calc(50% - 2 * var(--pad))}
+.hero__copy--hall{right:var(--pad);color:var(--hall-ink)}
+.hero__copy--circus{left:var(--pad);color:var(--circ-ink)}
+.hero__copy .chip{margin-bottom:var(--sc-4)}
+.hero__copy--hall .chip{color:var(--hall-soft)}
+.hero__copy--circus .chip{color:var(--gold)}
+.hero h1{margin:0}
+.hero h1 span{display:block}
+.hero__copy p{margin:var(--sc-4) 0 0;color:var(--hall-soft);max-width:28ch}
+.hero__copy .btn{margin-top:var(--sc-5)}
+.hero .f1{top:18%;left:58%;transform:translateY(calc(var(--sc-p) * -70vh)) rotate(calc(-18deg + 40deg * var(--sc-p)))}
+.hero .f2{top:52%;left:8%;width:clamp(50px,5.5vw,90px);transform:translateY(calc(var(--sc-p) * -95vh)) rotate(calc(24deg - 50deg * var(--sc-p)))}
+.hero .f3{top:66%;left:5%;width:clamp(40px,4vw,70px);opacity:.85;transform:translateY(calc(var(--sc-p) * -120vh)) rotate(calc(-50deg + 70deg * var(--sc-p)))}
+@media (max-width:859px){
+  .hero__copy{width:auto;inset-inline:var(--pad)}
+  .hero__copy--hall{bottom:calc(58% * (1 - var(--bar) / 100vh) + 1.1rem);bottom:auto;top:calc(var(--bar) + 1rem)}
+  .hero__copy--hall .sub{display:none}
+  .hero__copy--hall .d{font-size:var(--sc-t-2xl)}
+  .hero__copy--circus .d{font-size:var(--sc-t-2xl)}
+  .hero__copy--circus{bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+  .hero__copy--circus .btn{display:none}
+  .hero .pane--hall .band{inset:0 0 auto 0;height:70%;background:linear-gradient(to bottom,rgba(14,15,19,.9),rgba(14,15,19,.55) 55%,rgba(14,15,19,0))}
+  .hero .pane--hall .cover{object-position:50% 18%}
+  .hero .plate{object-position:50% 22%}
+  .drape{width:62%}
+  .hero .f1{left:64%;top:44%}
+  .hero .f2{display:none}
+}
+
+/* =====================================================================
+   2 · THE DEAL
+   ===================================================================== */
+.ledger{list-style:none;margin:var(--sc-6) 0 0;padding:0;border-top:1px solid var(--line)}
+.ledger li{display:flex;gap:1rem;align-items:baseline;padding:var(--sc-4) 0;border-bottom:1px solid var(--line);font-size:var(--sc-t-lg);font-weight:600;line-height:1.35}
+.ledger li::before{content:"";flex:none;width:7px;height:7px;transform:translateY(-.15em) rotate(45deg);border:1px solid currentColor;opacity:.7}
+.side--circus .ledger li::before{border-color:var(--gold);background:var(--gold)}
+.deal .after{margin-top:var(--sc-6);font-size:var(--sc-t-lg);font-family:var(--sc-font-display)}
+.deal .side--hall .after{color:var(--hall-ink)}
+
+/* =====================================================================
+   3 · DOES IT FIT  (signature: the ceiling re-casts the show)
+   ===================================================================== */
+.fit__stage{background:var(--sc-canvas)}
+.fit__hall{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--sc-9) + 10px) var(--pad) var(--sc-7);color:var(--hall-ink);gap:var(--sc-4)}
+.fit__hall h2{max-width:14ch}
+.fit__hall .soft{color:var(--hall-soft);margin:0}
+.xsec{width:100%;max-width:440px;height:auto;margin-top:var(--sc-2);overflow:visible}
+.xsec text{font-family:var(--sc-font-text);font-size:15px;fill:var(--hall-soft)}
+.xsec .ceil{transition:none}
+.xsec .gold{stroke:var(--gold)}
+.xsec .aer{opacity:0;transition:opacity .35s var(--sc-ease-out)}
+.is-aerial .xsec .aer{opacity:1}
+.ctrl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.4rem 1rem;max-width:440px}
+.ctrl label{grid-column:1/-1;font-weight:700;font-size:var(--sc-t-sm)}
+.ctrl output{font-family:var(--sc-font-display);font-size:var(--sc-t-xl);color:var(--gold);min-width:4.5ch;text-align:left}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;direction:rtl}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to left,var(--gold) var(--fill,50%),rgba(236,238,242,.25) var(--fill,50%))}
+input[type=range]::-moz-range-track{height:2px;background:rgba(236,238,242,.25)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--gold);border:3px solid var(--hall-bg);box-shadow:0 0 0 1px var(--gold)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--hall-bg)}
+.fit__circus{color:var(--circ-ink)}
+.ver{position:absolute;inset:0;margin:0}
+.ver img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.ver--ground img{object-position:50% 40%}
+.ver--aerial img{object-position:50% 22%}
+.ver--aerial{clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--sc-ease-out)}
+.is-aerial .ver--aerial{clip-path:inset(0 0 0 0)}
+.fit__say{position:absolute;inset:auto var(--pad) clamp(2rem,8vh,4.5rem);z-index:3;max-width:30rem}
+.fit__say .chip{color:var(--gold);margin-bottom:var(--sc-3)}
+.fit__say p{margin:0;font-family:var(--sc-font-display);font-size:var(--sc-t-xl);line-height:1.2}
+.fit__say small{display:block;margin-top:var(--sc-3);font-size:var(--sc-t-base);color:var(--circ-soft);font-family:var(--sc-font-text);line-height:1.5}
+@media (max-width:859px){
+  .fit .pane--hall{height:calc((100% - var(--bar)) * .52)}
+  .fit .pane--circus{height:calc((100% - var(--bar)) * .48)}
+  .fit__hall{padding:var(--sc-4) var(--pad);gap:var(--sc-2);justify-content:flex-start}
+  .fit__hall h2{font-size:var(--sc-t-xl)}
+  .fit__hall .soft{font-size:var(--sc-t-sm)}
+  .xsec{max-width:300px;max-height:22vh;width:auto;align-self:flex-start}
+  .ctrl output{font-size:var(--sc-t-lg)}
+  .fit__say{bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+  .fit__say p{font-size:var(--sc-t-lg)}
+  .fit__say small{font-size:var(--sc-t-sm)}
+}
+
+@media (max-width:859px) and (max-height:700px){.fit__hall .soft{display:none}.xsec{max-height:15vh}.fit__hall h2{font-size:var(--sc-t-lg)}}
+
+/* =====================================================================
+   4 · PROOF
+   ===================================================================== */
+.halls{list-style:none;margin:var(--sc-6) 0 0;padding:0;columns:2;column-gap:2rem}
+.halls li{break-inside:avoid;padding:.55rem 0;border-bottom:1px solid var(--line);font-weight:600;line-height:1.35}
+.stats{display:grid;gap:var(--sc-6);margin-top:var(--sc-6)}
+.stat{margin:0;display:grid;gap:.15rem}
+.stat b{font-family:var(--sc-font-display);font-weight:400;font-size:clamp(2.6rem,1.4rem + 3.4vw,5rem);line-height:1;color:var(--gold)}
+.stat b small{font-size:.42em;color:var(--circ-ink);margin-inline-end:.3em}
+.stat > span{color:var(--circ-soft);font-size:var(--sc-t-lg)}
+.posters{display:flex;gap:10px;margin-top:var(--sc-7);overflow:hidden}
+.posters img{width:calc((100% - 50px) / 6);aspect-ratio:600/849;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(226,184,92,.25),0 14px 26px -14px #000}
+.posters + .cap{margin-top:var(--sc-3);font-size:var(--sc-t-sm);color:var(--circ-soft)}
+.quote{margin:var(--sc-8) 0 0;padding-top:var(--sc-5);border-top:1px solid var(--line)}
+.quote q{display:block;quotes:"״" "״";font-family:var(--sc-font-display);font-size:var(--sc-t-xl);line-height:1.25}
+.quote figcaption{margin-top:var(--sc-3);font-size:var(--sc-t-sm);color:var(--soft)}
+@media (max-width:520px){.halls{columns:1}.posters img{width:calc((100% - 20px) / 3)}.posters img:nth-child(n+4){display:none}}
+
+/* =====================================================================
+   5 · WAYS TO WORK: "you do this | we do that", across the seam
+   ===================================================================== */
+.ways .side{padding-block:var(--sc-6)}
+.ways .head .side{padding-top:var(--sc-9)}
+.way .side--hall h3{margin:0 0 var(--sc-3);font-family:var(--sc-font-display);font-weight:400;font-size:var(--sc-t-xl);line-height:1.15;display:flex;gap:.6rem;align-items:baseline}
+.way .n{font-family:var(--sc-font-display);color:var(--hall-soft);font-size:.9em}
+.way p{margin:0;font-size:var(--sc-t-lg);line-height:1.5;max-width:32ch}
+.way p b{display:block;font-size:var(--sc-t-sm);letter-spacing:.04em;margin-bottom:.2rem}
+.way .side--hall p b{color:var(--hall-soft)}
+.way .side--circus p b{color:var(--gold)}
+.way .side--circus{display:flex;align-items:flex-end}
+.way + .way .side{border-top:1px solid var(--line)}
+.ways .tail .side{padding-bottom:var(--sc-9)}
+@media (max-width:859px){
+  .way .side--circus{padding-top:0;border-top:0!important}
+  .way .side--hall{padding-bottom:var(--sc-4)}
+}
+
+/* =====================================================================
+   6 · QUESTIONS: the quiet act before the peak
+   ===================================================================== */
+.faq .head .side{padding-top:var(--sc-9);padding-bottom:var(--sc-5)}
+.faq dl{margin:0}
+.qa .side{padding-block:var(--sc-5)}
+.qa dt{font-weight:700;font-size:var(--sc-t-lg);line-height:1.35}
+.qa dd{margin:0;line-height:1.6;max-width:44ch}
+.qa + .qa .side{border-top:1px solid var(--line)}
+.faq .tail .side{padding-bottom:var(--sc-10)}
+@media (max-width:859px){.qa dd{padding-top:0}.qa dt{padding-bottom:var(--sc-2)}.qa + .qa dd{border-top:0!important}}
+
+/* =====================================================================
+   7 · CLOSE: the seam slides away, the velvet sweeps the hall, the show opens
+   ===================================================================== */
+.close{--c:var(--collapse);--open:0}
+.close__stage{background:var(--hall-bg)}
+.close__hall{position:absolute;inset:0}
+.close__hall .cover{object-position:50% 30%}
+.close__circus{position:absolute;inset:0;overflow:hidden;background:var(--circ-bg);
+  clip-path:inset(0 calc((1 - var(--c)) * 50%) 0 0)}
+.close__fill{filter:blur(36px) saturate(1.1) brightness(.32);transform:scale(1.2)}
+.close__show{position:absolute;top:0;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%) scale(calc(1.06 - .06 * var(--open)));box-shadow:0 0 0 1px rgba(226,184,92,.35),0 40px 90px -20px #000}
+.close .drape{width:52%}
+.close .drape--l{transform:translateX(calc(var(--open) * -70%)) scaleX(calc(1 - .2 * var(--open)))}
+.close .drape--r{transform:translateX(calc(var(--open) * 70%)) scaleX(calc(1 - .2 * var(--open)))}
+.close__band{position:absolute;inset:0 0 0 auto;width:min(46rem,56%);background:linear-gradient(to left,rgba(18,10,30,.95) 0,rgba(18,10,30,.85) 55%,rgba(18,10,30,0));opacity:var(--open);pointer-events:none}
+.close__copy{position:absolute;right:var(--pad);top:50%;translate:0 -50%;z-index:5;width:min(30rem,40%);color:var(--circ-ink)}
+.close__copy .chip{color:var(--gold);margin-bottom:var(--sc-4)}
+.close__copy #closeVerdict{margin:var(--sc-4) 0 0;font-size:var(--sc-t-lg);color:var(--circ-soft);line-height:1.45}
+.close__copy .acts{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin-top:var(--sc-6)}
+.close__copy .phone{font-weight:700}
+.close__copy .phone a{text-decoration:none;font-family:var(--sc-font-display);font-size:var(--sc-t-lg);color:var(--gold)}
+.foot{position:absolute;inset:auto var(--pad) 14px;z-index:5;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;justify-content:space-between;font-size:.8125rem;color:rgba(246,238,221,.72);opacity:var(--open)}
+.foot img{height:22px;width:auto}
+@media (max-width:859px){
+  .close__circus{clip-path:inset(calc(var(--bar) + (1 - var(--c)) * 45%) 0 0 0)}
+  .close__show{height:auto;width:100%;top:var(--bar);bottom:auto;object-fit:cover;aspect-ratio:3/4;object-position:50% 25%}
+  .close__band{inset:auto 0 0 0;width:auto;height:62%;background:linear-gradient(to top,rgba(18,10,30,.97) 0,rgba(18,10,30,.9) 55%,rgba(18,10,30,0))}
+  .close__copy{inset:auto var(--pad) calc(4.6rem + env(safe-area-inset-bottom));top:auto;translate:none;width:auto}
+  .close__copy .d--xl{font-size:var(--sc-t-2xl)}
+  .close__copy .acts{margin-top:var(--sc-4)}
+  .foot{bottom:10px;font-size:.6875rem;line-height:1.35;gap:.15rem 1rem}
+  .foot span:first-of-type{display:none}
+  .foot img{display:none}
+}
+
+/* ---------- booking dialog ---------- */
+dialog.book{width:min(40rem,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid rgba(226,184,92,.4);border-radius:4px;background:var(--circ-bg);color:var(--circ-ink);box-shadow:0 30px 80px -20px #000}
+dialog.book::backdrop{background:rgba(8,5,12,.78)}
+.book form{display:grid;gap:1rem;padding:clamp(1.25rem,4vw,2.25rem)}
+.book__top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.book__x{width:44px;height:44px;flex:none;border:1px solid rgba(246,238,221,.3);border-radius:3px;background:none;color:inherit;font-size:1.4rem;cursor:pointer}
+.fld{display:grid;gap:.35rem;border:0;margin:0;padding:0;min-width:0}
+.fld label,.fld legend{font-weight:700;font-size:.9375rem}
+.fld input,.fld select{height:48px;border-radius:3px;border:1px solid rgba(246,238,221,.24);background:#140B24;color:inherit;font:inherit;padding:0 .8rem}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,184,92,.2)}
+.fld input[aria-invalid=true]{border-color:#FF9AAE}
+.err{color:#FFB3C1;font-size:.875rem;margin:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.seasons{display:flex;flex-wrap:wrap;gap:.5rem}
+.seasons label{position:relative}
+.seasons input{position:absolute;opacity:0;inset:0}
+.seasons span{display:inline-flex;align-items:center;min-height:42px;padding:0 1rem;border:1px solid rgba(246,238,221,.3);border-radius:3px;font-weight:600;cursor:pointer}
+.seasons input:checked + span{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.seasons input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
+.book .note{font-size:.875rem;color:var(--circ-soft);margin:0}
+.book .done{margin:0;padding:.8rem 1rem;border:1px solid rgba(226,184,92,.45);border-radius:3px;background:rgba(226,184,92,.08)}
+
+/* ---------- no JS: the form cannot send, so it is not offered ---------- */
+html:not(.js) [data-book]{display:none}
+
+/* =====================================================================
+   REDUCED MOTION: every pin released, every scene shown in its resolved state
+   ===================================================================== */
+@media (prefers-reduced-motion:reduce){
+  [data-sc-act]{height:auto!important}
+  .sc-stage{position:relative!important;height:100svh}
+  .hero{--open:.85}
+  .hero .plate,.hero .pane--hall .cover{transform:none}
+  .hall-dim{opacity:.2}
+  .feather{display:none}
+  .close{--c:1;--open:1}
+  [data-sc-cue]{opacity:1!important;transform:none!important}
+  .ver--aerial{transition:none}
+  .seam__tick{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#deal">דילוג לתוכן</a>
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<!-- THE SEAM: the page's chrome. Its two labels name the two columns. -->
+<nav class="seam" aria-label="ניווט">
+  <div class="seam__head">
+    <span class="lbl lbl--hall">האולם שלכם</span>
+    <a href="#top"><img src="img/fx/logo-cream.svg" alt="קרקס בראבו, לראש העמוד" width="900" height="216"></a>
+    <span class="lbl lbl--circus">הקרקס שלנו</span>
+  </div>
+  <div class="seam__rail">
+    <a href="#top" aria-current="true"><i></i><span>במה וקרקס</span></a>
+    <a href="#deal"><i></i><span>מי מביא מה</span></a>
+    <a href="#fit"><i></i><span>יתאים לאולם שלכם?</span></a>
+    <a href="#proof"><i></i><span>מאז 2014</span></a>
+    <a href="#ways"><i></i><span>שלוש דרכים לעבוד</span></a>
+    <a href="#faq"><i></i><span>שאלות</span></a>
+    <a href="#book"><i></i><span>לשריון תאריך</span></a>
+  </div>
+  <span class="seam__tick" aria-hidden="true"></span>
+  <div class="seam__cta" data-off="true"><button class="btn" type="button" data-book>לשריון תאריך</button></div>
+</nav>
+
+<main>
+
+<!-- 1 · RECOGNITION: the empty stage beside a curtain already parting -->
+<section id="top" class="hero" data-sc-act="pin" data-sc-span="2">
+  <div data-sc-stage class="hero__stage">
+    <div class="pane pane--hall">
+      <img class="cover" src="img/gen/hall.webp" width="1024" height="1536" alt="אולם מופעים ריק, במה חשופה ומנורת עבודה אחת דולקת (הדמיה)">
+      <div class="hall-dim"></div>
+      <div class="band"></div>
+    </div>
+    <div class="pane pane--circus">
+      <img class="cover plate" src="img/ph/aerial-net-orb.webp" width="1400" height="2496" alt="אמנית אוויר מעל שער החלומות בקרקס החלומות, עם כדור אור ביד">
+      <div class="beams"></div>
+      <div class="drape drape--l"><img src="img/gen/curtain.webp" alt=""><img src="img/gen/curtain.webp" alt=""></div>
+      <div class="drape drape--r"><img src="img/gen/curtain.webp" alt=""><img src="img/gen/curtain.webp" alt=""></div>
+      <div class="band"></div>
+    </div>
+
+    <h1 class="vh">אתם מביאים במה, אנחנו מביאים את הקרקס.</h1>
+    <div class="hero__copy hero__copy--hall">
+      <span class="chip">האולם שלכם</span>
+      <p class="d d--xl" aria-hidden="true">אתם מביאים במה.</p>
+      <p class="sub">היכל תרבות, מתנ״ס או אולם רשות. מכל גודל, בכל הארץ.</p>
+    </div>
+    <div class="hero__copy hero__copy--circus">
+      <span class="chip">הקרקס שלנו</span>
+      <p class="d d--xl" aria-hidden="true">אנחנו מביאים את הקרקס.</p>
+      <button class="btn" type="button" data-book>לשריון תאריך</button>
+    </div>
+
+    <img class="feather f1" src="img/gen/feather.webp" alt="">
+    <img class="feather f2" src="img/gen/feather.webp" alt="">
+    <img class="feather f3" src="img/gen/feather.webp" alt="">
+  </div>
+</section>
+
+<!-- 2 · RELIEF: four short lines against six -->
+<section id="deal" class="split deal">
+  <div class="side side--hall">
+    <div class="side__in" data-sc-in data-sc-stagger="60">
+      <h2 class="d d--lg">מה צריך מכם</h2>
+      <ol class="ledger">
+        <li>במה</li>
+        <li>חשמל</li>
+        <li>חדרי הלבשה</li>
+        <li>סדרנות, לפי הנהלים שלכם</li>
+      </ol>
+      <p class="after">זהו. השאר עלינו.</p>
+    </div>
+  </div>
+  <div class="side side--circus">
+    <div class="side__in" data-sc-in data-sc-stagger="60">
+      <h2 class="d d--lg">מה מגיע איתנו</h2>
+      <ol class="ledger">
+        <li>אמני קרקס בינלאומיים</li>
+        <li>מנחה ועלילה שמחברת את כל המופע</li>
+        <li>תפאורה ואפקטים</li>
+        <li>הגברה ותאורה</li>
+        <li>צוות טכני שמקים, מפעיל ומפרק</li>
+        <li>אישור ביטוחים וטפסי בטיחות לפי דרישות האולם</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · AGENCY (signature): raise the ceiling, the show re-casts itself -->
+<section id="fit" class="fit" data-sc-act="pin" data-sc-span="2.4">
+  <div data-sc-stage class="fit__stage">
+    <div class="pane pane--hall fit__hall">
+      <h2 class="d d--lg">המופע יתאים לאולם שלכם?</h2>
+      <p class="soft">המופע מתאים את עצמו לכל אולם ובמה. כוונו את גובה התקרה וראו איזו גרסה עולה אצלכם.</p>
+      <svg class="xsec" viewBox="0 0 420 340" role="img" aria-labelledby="xsecT">
+        <title id="xsecT">חתך של אולם: במה, תקרה וקו 10 המטרים</title>
+        <g stroke="rgba(236,238,242,.35)" fill="none" stroke-width="1">
+          <line x1="20" y1="318" x2="400" y2="318"/>
+          <rect x="70" y="296" width="290" height="22" fill="rgba(236,238,242,.06)"/>
+        </g>
+        <!-- ruler: 22px per metre, floor at y=318 -->
+        <g stroke="rgba(236,238,242,.35)" stroke-width="1">
+          <line x1="392" y1="318" x2="392" y2="10"/>
+          <line x1="386" y1="318" x2="392" y2="318"/><line x1="386" y1="274" x2="392" y2="274"/><line x1="386" y1="230" x2="392" y2="230"/><line x1="386" y1="186" x2="392" y2="186"/><line x1="386" y1="142" x2="392" y2="142"/><line x1="386" y1="98" x2="392" y2="98"/><line x1="386" y1="54" x2="392" y2="54"/><line x1="386" y1="10" x2="392" y2="10"/>
+        </g>
+        <g text-anchor="end"><text x="382" y="278">2</text><text x="382" y="234">4</text><text x="382" y="190">6</text><text x="382" y="146">8</text><text x="382" y="102">10</text><text x="382" y="58">12</text><text x="382" y="14">14</text></g>
+        <!-- the 10 m line -->
+        <line class="gold" x1="20" y1="98" x2="372" y2="98" stroke-dasharray="5 5" stroke-width="1.2"/>
+        <text x="24" y="90" text-anchor="start" style="fill:#E2B85C" direction="rtl" font-weight="700">10 מ׳: אקרובטיקה אווירית</text>
+        <!-- the ceiling, moved by script -->
+        <g class="ceil" id="ceil">
+          <rect x="20" y="-8" width="352" height="8" fill="rgba(236,238,242,.12)"/>
+          <line x1="20" y1="0" x2="372" y2="0" stroke="#ECEEF2" stroke-width="2"/>
+          <g class="aer">
+            <circle cx="140" cy="4" r="4" fill="none" stroke="#E2B85C" stroke-width="1.5"/>
+            <circle cx="290" cy="4" r="4" fill="none" stroke="#E2B85C" stroke-width="1.5"/>
+            <line x1="215" y1="0" x2="215" y2="150" stroke="#CDBFD9" stroke-width="1.2"/>
+          </g>
+        </g>
+        <!-- performer on the stage, always there -->
+        <g fill="#ECEEF2"><circle cx="160" cy="262" r="6"/><path d="M160 270 l0 18 M152 280 l16 0 M160 288 l-6 8 M160 288 l6 8" stroke="#ECEEF2" stroke-width="2.4" stroke-linecap="round"/></g>
+      </svg>
+      <div class="ctrl">
+        <label for="ceilIn">גובה התקרה באולם שלכם</label>
+        <input id="ceilIn" type="range" min="5" max="14" step="0.5" value="12" aria-describedby="fitVerdict">
+        <output id="ceilOut" for="ceilIn" class="num">12 מ׳</output>
+      </div>
+    </div>
+    <div class="pane pane--circus fit__circus">
+      <figure class="ver ver--ground"><img src="img/ph/acro-flip.webp" width="1400" height="2484" alt="סלטה מעל עמידת ידיים, על במת קרקס החלומות"></figure>
+      <figure class="ver ver--aerial"><img src="img/ph/silks-dreamcatcher.webp" width="1400" height="2489" alt="אמנית על בד אווירי מול לוכד החלומות"></figure>
+      <div class="band"></div>
+      <div class="fit__say">
+        <span class="chip">הגרסה שעולה אצלכם</span>
+        <p id="fitVerdict" aria-live="polite">תקרה של <span class="num">12</span> מ׳ ונקודות תלייה: המופע המלא, כולל אקרובטיקה אווירית.<small>אקרובטיקה, הומור, מוזיקה, תפאורה ואפקטים. 75 דקות ללא הפסקה.</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CONFIDENCE: halls they know, figures that are real -->
+<section id="proof" class="split proof">
+  <div class="side side--hall">
+    <div class="side__in" data-sc-in data-sc-stagger="40">
+      <h2 class="d d--lg">אולמות שכבר אירחו אותנו</h2>
+      <ul class="halls">
+        <li>אודיטוריום סמולרש, אוניברסיטת תל אביב</li>
+        <li>היכל התרבות ראשון לציון</li>
+        <li>היכל התרבות פתח תקווה</li>
+        <li>היכל התרבות נתניה</li>
+        <li>אודיטוריום חיפה</li>
+        <li>היכל התרבות כרמיאל</li>
+        <li>המשכן לאמנויות הבמה אשדוד</li>
+        <li>תיאטרון ירושלים, אולם שרובר</li>
+        <li>היכל התרבות מודיעין</li>
+      </ul>
+      <p class="soft">ועוד היכלי תרבות ואולמות ברחבי הארץ, מהצפון ועד באר שבע.</p>
+      <figure class="quote">
+        <q>מופע וירטואוזי וססגוני ברמה בינלאומית.</q>
+        <figcaption>צדוק בן משה, סגן ראש העיר פתח תקווה, כפי שצוטט ב־BE106, נובמבר 2025</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="side side--circus">
+    <div class="side__in" data-sc-in data-sc-stagger="60">
+      <h2 class="d d--lg">כל שנה עולם חדש</h2>
+      <div class="stats">
+        <p class="stat"><b><small>מעל</small><span class="num" data-sc-count="0 1,000,000">1,000,000</span></b><span>צופים ב־12 שנה</span></p>
+        <p class="stat"><b><small>מעל</small><span class="num" data-sc-count="0 1,000">1,000</span></b><span>הופעות</span></p>
+        <p class="stat"><b><span class="num">2014</span></b><span>מאז, מופע חדש בכל שנה</span></p>
+      </div>
+      <div class="posters">
+        <img src="img/p/2026_hanukkah_circus-of-dreams.webp" alt="קרקס החלומות, חנוכה 2026" loading="lazy">
+        <img src="img/p/2025_hanukkah_lost-forest-adventures.webp" alt="הרפתקאות היער האבוד, חנוכה 2025" loading="lazy">
+        <img src="img/p/2024_pesach_crazy-night-museum.webp" alt="לילה מטורף במוזיאון, פסח 2024" loading="lazy">
+        <img src="img/p/2023_hanukkah_around-the-world.webp" alt="מסביב לעולם, חנוכה 2023" loading="lazy">
+        <img src="img/p/2023_pesach_jungle-games.webp" alt="משחקי הג׳ונגל, פסח 2023" loading="lazy">
+        <img src="img/p/2022_hanukkah_mysterious-forest.webp" alt="תעלומת היער המסתורי, חנוכה 2022" loading="lazy">
+      </div>
+      <p class="cap">שש מתוך 18 ההפקות מבית בראבו, מהחדשה לישנה.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CLARITY: each way to work, written across the seam -->
+<section id="ways" class="ways" data-sc-act="flow">
+  <div class="split head">
+    <div class="side side--hall"><div class="side__in" data-sc-in><h2 class="d d--lg">שלוש דרכים לעבוד איתנו</h2></div></div>
+    <div class="side side--circus" style="display:flex;align-items:flex-end"><div class="side__in" data-sc-in><p class="lede">עונות: חנוכה, פסח וקיץ <span class="num">2027</span>.</p></div></div>
+  </div>
+  <div class="split way">
+    <div class="side side--hall"><div data-sc-reveal="left" data-sc-reveal-at="0.16 0.34">
+      <h3><span class="n num">1</span>אנחנו מפיקים, אתם מארחים</h3>
+      <p><b>אתם</b>מקבלים מופע חג בהיכל שלכם, בלי סיכון במכירת הכרטיסים.</p>
+    </div></div>
+    <div class="side side--circus"><div data-sc-reveal="right" data-sc-reveal-at="0.2 0.38">
+      <p><b>אנחנו</b>שוכרים את האולם, מפרסמים ומוכרים כרטיסים.</p>
+    </div></div>
+  </div>
+  <div class="split way">
+    <div class="side side--hall"><div data-sc-reveal="left" data-sc-reveal-at="0.3 0.48">
+      <h3><span class="n num">2</span>שותפות על הקהל</h3>
+      <p><b>אתם</b>מעמידים את האולם ומפרסמים לתושבים בערוצים שלכם.</p>
+    </div></div>
+    <div class="side side--circus"><div data-sc-reveal="right" data-sc-reveal-at="0.34 0.52">
+      <p><b>אנחנו</b>מביאים את המופע. ההכנסות מתחלקות לפי מפתח שנקבע מראש.</p>
+    </div></div>
+  </div>
+  <div class="split way tail">
+    <div class="side side--hall"><div data-sc-reveal="left" data-sc-reveal-at="0.44 0.62">
+      <h3><span class="n num">3</span>מופע סגור בשבילכם</h3>
+      <p><b>אתם</b>קונים את המופע ומחליטים למי הוא מיועד: לתושבים, לעובדים או לאירוע החג של היישוב.</p>
+    </div></div>
+    <div class="side side--circus"><div data-sc-reveal="right" data-sc-reveal-at="0.48 0.66">
+      <p><b>אנחנו</b>מגיעים עם כל המופע. עד <span class="num">3</span> הופעות ביום באותו אולם.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- 6 · CALM: the questions managers ask. Authored silence before the peak. -->
+<section id="faq" class="faq">
+  <div class="split head">
+    <div class="side side--hall"><div class="side__in" data-sc-in><h2 class="d d--md">שאלות שמנהלי תרבות שואלים אותנו</h2></div></div>
+    <div class="side side--circus" style="display:flex;align-items:flex-end"><div class="side__in" data-sc-in><p class="soft" style="margin:0">ואם השאלה שלכם לא כאן: <a class="tlink num" href="tel:+972546303388">054-6303388</a></p></div></div>
+  </div>
+  <dl>
+    <div class="split qa"><dt class="side side--hall">כמה זמן נמשך המופע, וכמה הופעות אפשר ביום?</dt><dd class="side side--circus"><span class="num">75</span> דקות ללא הפסקה. אפשר לקיים עד <span class="num">3</span> הופעות ביום באותו אולם, למשל בבוקר, בצהריים ואחר הצהריים.</dd></div>
+    <div class="split qa"><dt class="side side--hall">לאילו גילאים המופע מתאים?</dt><dd class="side side--circus">גילאי <span class="num">3–12</span> וכל המשפחה. בהופעות הפתוחות לקהל נדרש כרטיס לכל צופה, בכל גיל.</dd></div>
+    <div class="split qa"><dt class="side side--hall">מה עם ביטוח ובטיחות?</dt><dd class="side side--circus">אנחנו מגישים לאולם אישור קיום ביטוחים, ממלאים את טפסי הבטיחות שלו ומביאים אישור מהנדס בטיחות כשנדרש. הכול לפי דרישות האולם.</dd></div>
+    <div class="split qa"><dt class="side side--hall">יש מפרט טכני?</dt><dd class="side side--circus">כן. מפרט טכני מלא נשלח לפי בקשה: <a class="tlink" href="https://wa.me/972546303388?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%A4%D7%A8%D7%98%20%D7%94%D7%98%D7%9B%D7%A0%D7%99%20%D7%A9%D7%9C%20%D7%A7%D7%A8%D7%A7%D7%A1%20%D7%91%D7%A8%D7%90%D7%91%D7%95" target="_blank" rel="noopener">לבקשת המפרט בוואטסאפ</a>.</dd></div>
+    <div class="split qa tail"><dt class="side side--hall">מתי אפשר להזמין, וכמה זה עולה?</dt><dd class="side side--circus">אנחנו מתאמים הופעות לחנוכה, לפסח ולקיץ <span class="num">2027</span>. העלות תלויה במסלול ובמספר ההופעות, ונשמח לפרט בשיחה.</dd></div>
+  </dl>
+</section>
+
+<!-- 7 · PEAK + CLOSE: the seam slides away, velvet sweeps the hall, the show opens -->
+<section id="book" class="close" data-sc-act="pin" data-sc-span="2.8">
+  <div data-sc-stage class="close__stage">
+    <div class="close__hall">
+      <img class="cover" src="img/gen/hall.webp" width="1024" height="1536" alt="" loading="lazy">
+    </div>
+    <div class="close__circus">
+      <img class="cover close__fill" src="img/ph/ledcube.webp" width="1400" height="2489" alt="" loading="lazy">
+      <img class="close__show" src="img/ph/ledcube.webp" width="1400" height="2489" alt="שער קרקס החלומות מואר, עם אמן על הבמה" loading="lazy">
+      <div class="beams"></div>
+      <div class="drape drape--l"><img src="img/gen/curtain.webp" alt=""><img src="img/gen/curtain.webp" alt=""><img src="img/gen/curtain.webp" alt=""></div>
+      <div class="drape drape--r"><img src="img/gen/curtain.webp" alt=""><img src="img/gen/curtain.webp" alt=""><img src="img/gen/curtain.webp" alt=""></div>
+      <div class="close__band"></div>
+    </div>
+    <div class="close__copy" data-sc-cue="0.7">
+      <span class="chip">האולם שלכם, הקרקס שלנו</span>
+      <h2 class="d d--xl">הקרקס עולה אצלכם.</h2>
+      <p id="closeVerdict">באולם עם תקרה של <span class="num">12</span> מ׳: המופע המלא, כולל אקרובטיקה אווירית.</p>
+      <div class="acts">
+        <button class="btn" type="button" data-book>לשריון תאריך</button>
+        <span class="phone">או בטלפון <a class="num" href="tel:+972546303388">054-6303388</a></span>
+      </div>
+    </div>
+    <footer class="foot">
+      <img src="img/fx/logo-cream.svg" alt="קרקס בראבו" width="900" height="216">
+      <span>ישראל אדם, מנכ״ל · <a href="https://www.circusbravo.co.il">circusbravo.co.il</a></span>
+      <span>צילומי המופע: Alena Circus Photo · האולם הריק, הווילון והנוצה: הדמיה שנוצרה ב־AI</span>
+      <span>© א.א בראבו גרופ בע״מ</span>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<!-- booking: prepares a WhatsApp message; nothing is sent until the visitor sends it there -->
+<dialog class="book" id="bookDlg" aria-labelledby="bookT">
+  <form id="bookForm" novalidate>
+    <div class="book__top">
+      <div>
+        <h2 id="bookT" class="d d--md">בואו נשריין תאריך</h2>
+        <p class="note">ספרו לנו על הרשות, האולם והמועד, ונחזור אליכם עם הצעה.</p>
+      </div>
+      <button class="book__x" type="button" value="close" aria-label="סגירה" data-close>×</button>
+    </div>
+    <div class="row2">
+      <div class="fld"><label for="fName">שם מלא *</label><input id="fName" name="name" autocomplete="name" required><p class="err" id="eName" hidden>חסר לנו שם כדי לחזור אליכם.</p></div>
+      <div class="fld"><label for="fPhone">טלפון *</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required dir="ltr"><p class="err" id="ePhone" hidden>צריך מספר טלפון תקין כדי שנוכל לחזור אליכם.</p></div>
+    </div>
+    <div class="fld"><label for="fOrg">רשות, יישוב או מתנ״ס *</label><input id="fOrg" name="org" autocomplete="organization" required><p class="err" id="eOrg" hidden>חסרים לנו רשות או יישוב כדי לחזור אליכם.</p></div>
+    <div class="row2">
+      <div class="fld"><label for="fHall">שם האולם</label><input id="fHall" name="hall"></div>
+      <div class="fld"><label for="fCeil">גובה תקרה</label><select id="fCeil" name="ceil"></select></div>
+    </div>
+    <fieldset class="fld"><legend>עונה מבוקשת</legend>
+      <div class="seasons">
+        <label><input type="radio" name="season" value="קיץ 2027" checked><span>קיץ 2027</span></label>
+        <label><input type="radio" name="season" value="חנוכה"><span>חנוכה</span></label>
+        <label><input type="radio" name="season" value="פסח"><span>פסח</span></label>
+        <label><input type="radio" name="season" value="מועד אחר"><span>מועד אחר</span></label>
+      </div>
+    </fieldset>
+    <button class="btn" type="submit">שליחה בוואטסאפ</button>
+    <p class="note">הכפתור פותח הודעת וואטסאפ עם הפרטים שמילאתם, ישירות לנייד של ישראל אדם. נשאר רק לשלוח.</p>
+    <p class="done" id="bookDone" hidden>ההודעה מוכנה בוואטסאפ. אם הוואטסאפ לא נפתח, התקשרו ל־<a class="num" href="tel:+972546303388">054-6303388</a>.</p>
+  </form>
+</dialog>
+
+<script src="scrollcraft.js"></script>
+<script>
+document.documentElement.classList.add('js');
+ScrollCraft.mount(document.body);
+
+(function () {
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero = document.getElementById('top');
+  var fit = document.getElementById('fit');
+  var close = document.getElementById('book');
+  var seamCta = document.querySelector('.seam__cta');
+  var input = document.getElementById('ceilIn');
+  var out = document.getElementById('ceilOut');
+  var verdict = document.getElementById('fitVerdict');
+  var closeVerdict = document.getElementById('closeVerdict');
+  var xsCeil = document.getElementById('ceil');
+  var userCeil = null, shownCeil = -1;
+
+  var P = function (el) { return parseFloat(el.style.getPropertyValue('--sc-p')) || 0; };
+  var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var fmt = function (h) { return (h % 1 ? h.toFixed(1) : String(h)); };
+
+  // ---- the signature: one number re-casts the show, and travels to the end and the form
+  function setCeil(h) {
+    if (h === shownCeil) return;
+    shownCeil = h;
+    var aerial = h >= 10;
+    fit.classList.toggle('is-aerial', aerial);
+    out.textContent = fmt(h) + ' מ׳';
+    if (document.activeElement !== input) input.value = h;
+    input.style.setProperty('--fill', ((h - 5) / 9 * 100).toFixed(1) + '%');
+    xsCeil.setAttribute('transform', 'translate(0 ' + (318 - h * 22) + ')');
+    var n = '<span class="num">' + fmt(h) + '</span>';
+    verdict.innerHTML = aerial
+      ? 'תקרה של ' + n + ' מ׳ ונקודות תלייה: המופע המלא, כולל אקרובטיקה אווירית.<small>אקרובטיקה, הומור, מוזיקה, תפאורה ואפקטים. 75 דקות ללא הפסקה.</small>'
+      : 'תקרה של ' + n + ' מ׳: עולה גרסה ללא אקרובטיקה אווירית.<small>אקרובטיקה על הבמה, להטוטנות, הומור, מוזיקה ואפקטים. מהאולם הקטן ועד היכל של יותר מ־1,100 מקומות.</small>';
+    closeVerdict.innerHTML = aerial
+      ? 'באולם עם תקרה של ' + n + ' מ׳: המופע המלא, כולל אקרובטיקה אווירית.'
+      : 'באולם עם תקרה של ' + n + ' מ׳: הגרסה ללא אקרובטיקה אווירית, עם כל הקסם על הבמה.';
+    var sel = document.getElementById('fCeil');
+    if (sel) sel.value = String(h);
+  }
+  input.addEventListener('input', function () { userCeil = parseFloat(input.value); setCeil(userCeil); });
+
+  // ---- seam rail: which section is current
+  var links = Array.prototype.slice.call(document.querySelectorAll('.seam__rail a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+
+  function frame() {
+    var max = Math.max(1, root.scrollHeight - innerHeight);
+    root.style.setProperty('--page', clamp(scrollY / max).toFixed(4));
+
+    var pc = P(close);
+    var c = reduce ? (close.getBoundingClientRect().top < innerHeight * 0.5 ? 1 : 0) : clamp((pc - 0.04) / 0.3);
+    var o = reduce ? 1 : clamp((pc - 0.36) / 0.32);
+    root.style.setProperty('--collapse', c.toFixed(4));
+    close.style.setProperty('--open', o.toFixed(4));
+
+    if (userCeil === null) {
+      var h = reduce ? 12 : Math.round((6 + 6 * clamp((P(fit) - 0.08) / 0.6)) * 2) / 2;
+      setCeil(h);
+    }
+
+    var hp = P(hero);
+    seamCta.setAttribute('data-off', ((innerWidth >= 860 && scrollY < innerHeight * 0.9) || c > 0.02 || document.querySelector('dialog[open]')) ? 'true' : 'false');
+
+    var mid = innerHeight * 0.45, cur = 0;
+    for (var i = 0; i < secs.length; i++) if (secs[i] && secs[i].getBoundingClientRect().top <= mid) cur = i;
+    for (var j = 0; j < links.length; j++) links[j].setAttribute('aria-current', j === cur ? 'true' : 'false');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ---- booking dialog, carrying the ceiling the visitor chose
+  var dlg = document.getElementById('bookDlg');
+  var form = document.getElementById('bookForm');
+  var sel = document.getElementById('fCeil');
+  for (var m = 5; m <= 14; m += 0.5) {
+    var op = document.createElement('option'); op.value = String(m); op.textContent = fmt(m) + ' מ׳'; sel.appendChild(op);
+  }
+  var unk = document.createElement('option'); unk.value = 'לא ידוע'; unk.textContent = 'לא ידוע לי'; sel.appendChild(unk);
+  sel.value = String(shownCeil > 0 ? shownCeil : 12);
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-book]');
+    if (b) { e.preventDefault(); sel.value = String(shownCeil); document.getElementById('bookDone').hidden = true; dlg.showModal(); document.getElementById('fName').focus(); }
+    if (e.target.closest('[data-close]')) dlg.close();
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  function check(id, eid, ok) {
+    var el = document.getElementById(id), er = document.getElementById(eid);
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (ok) { el.removeAttribute('aria-describedby'); } else { el.setAttribute('aria-describedby', eid); }
+    er.hidden = ok; return ok;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var phoneOk = /^[0-9+\-\s()]{9,}$/.test(f.phone.value.trim());
+    var a = check('fName', 'eName', f.name.value.trim().length > 1);
+    var b = check('fPhone', 'ePhone', phoneOk);
+    var c = check('fOrg', 'eOrg', f.org.value.trim().length > 1);
+    if (!(a && b && c)) { form.querySelector('[aria-invalid=true]').focus(); return; }
+    var lines = [
+      'שלום ישראל, אשמח לשריין את קרקס בראבו.',
+      'שם: ' + f.name.value.trim(),
+      'רשות / יישוב / מתנ״ס: ' + f.org.value.trim(),
+      'טלפון: ' + f.phone.value.trim(),
+      f.hall.value.trim() ? 'אולם: ' + f.hall.value.trim() : '',
+      'גובה תקרה: ' + (sel.value === 'לא ידוע' ? 'לא ידוע' : sel.value + ' מ׳'),
+      'עונה: ' + form.querySelector('input[name=season]:checked').value
+    ].filter(Boolean);
+    window.open('https://wa.me/972546303388?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    document.getElementById('bookDone').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
