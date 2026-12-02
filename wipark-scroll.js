@@ -63,6 +63,26 @@ h1,h2,h3,p,ul,ol,figure{margin:0}
 .bar .logo{height:58px;width:auto;filter:drop-shadow(0 6px 14px rgba(3,6,24,.45));transition:height .3s ease-out}
 .bar.solid .logo{height:46px}
 .bar .btn{min-height:46px;padding:0 22px;font-size:16px}
+.nav{display:flex;align-items:center;gap:18px}
+.navlink{color:#fff;font:800 16px/1 var(--ft);text-decoration:none;padding:12px 6px;border-bottom:2px solid transparent;text-shadow:0 2px 10px rgba(3,6,24,.6)}
+.navlink:hover,.navlink[aria-current]{border-bottom-color:var(--yel)}
+/* camps page */
+.kay{min-height:100vh;background:var(--deep)}
+.kay-hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;overflow:hidden}
+.kay-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.kay-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,34,.55),rgba(7,11,34,.15) 35%,rgba(7,11,34,.92))}
+.kay-hero .wrap{position:relative;width:100%;padding-bottom:70px;padding-top:120px}
+.kay-hero .kick{font:800 15px/1 var(--ft);color:var(--yel);margin-bottom:14px}
+.kay-hero h1{font-size:clamp(64px,8.4vw,136px);color:#fff}
+.kay-hero p{font-size:clamp(18px,1.6vw,22px);line-height:1.55;color:#EEF1FA;max-width:34em;margin-top:18px}
+.kay-body{padding:60px 0 clamp(90px,13vh,130px);background:var(--red)}
+.kay-body .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:start}
+.kay-body h2{font-size:clamp(52px,5.6vw,92px)}
+.kay-body .lede{font-size:19px;line-height:1.6;color:#fff;margin:18px 0 26px;max-width:26em}
+.kay-body ul{list-style:none;padding:0;margin:0 0 28px}
+.kay-body li{padding:12px 0;border-top:1px solid rgba(255,255,255,.35);font-weight:700;font-size:18px}
+label textarea{min-height:120px;border:2px solid #D5DBEA;border-radius:12px;padding:12px 14px;font:500 17px var(--ft);color:var(--navy);background:#fff;width:100%;resize:vertical}
+label textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 
 /* 1. HERO: the camera descends into the Ohayon park */
 .hero .stage{background:#6FA9DE}
@@ -251,6 +271,9 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 }
 @media (max-width:820px){
   .bar{padding:10px 14px}.bar .logo{height:42px}.bar.solid .logo{height:38px}.bar .btn{display:none}
+  .navlink{font-size:14.5px;padding:10px 4px}
+  .kay-hero{min-height:56vh}.kay-hero h1{font-size:clamp(50px,14vw,76px)}.kay-hero p{font-size:16px}
+  .kay-body{padding-top:44px}.kay-body .grid{grid-template-columns:minmax(0,1fr);gap:28px}.kay-body ul{display:none}
   .ht{top:78px;inset-inline:18px}
   .ht h1{font-size:clamp(46px,13.4vw,66px)}
   .ht .kick{font-size:13px}
@@ -325,12 +348,12 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 }
 `;
 
-function html(A) {
+function html(A, KAY_URL) {
   const img = (f) => A + 'assets/web/' + f;
   return `
 <header class="bar" id="bar">
  <a href="#top" aria-label="WIPARK, לראש העמוד"><img class="logo" src="${img('wipark-logo.webp')}" alt="WIPARK – פארק האקסטרים הגדול בישראל" width="900" height="345"></a>
- <a class="btn btn-red" href="#contact" data-jump>קבלו הצעה</a>
+ <nav class="nav"><a class="navlink" href="${KAY_URL}">הרשמה לקייטנות</a><a class="btn btn-red" href="#contact" data-jump>קבלו הצעה</a></nav>
 </header>
 <main id="top">
 <section class="act hero" id="hero" data-span="2.6" aria-labelledby="h1">
@@ -540,6 +563,89 @@ function html(A) {
 <nav class="mbar" aria-label="פעולות מהירות"><a class="btn btn-red" href="#contact" data-jump>קבלו הצעה</a><a class="btn btn-wa wa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener">וואטסאפ</a></nav>`;
 }
 
+function kayHtml(A, HOME_URL) {
+  const img = (f) => A + 'assets/web/' + f;
+  return `
+<header class="bar solid" id="bar">
+ <a href="${HOME_URL}" aria-label="WIPARK, לעמוד הבית"><img class="logo" src="${img('wipark-logo.webp')}" alt="WIPARK – פארק האקסטרים הגדול בישראל" width="900" height="345"></a>
+ <nav class="nav"><a class="navlink" href="${HOME_URL}">לעמוד הבית</a><a class="btn btn-red" href="#kform" data-jump>להרשמה</a></nav>
+</header>
+<main class="kay" id="top">
+ <section class="kay-hero" aria-labelledby="kH">
+  <img src="${img('petah-tikva-yellow-course-drone.jpg')}" alt="המסלולים הצהובים של WIPARK מלמעלה">
+  <div class="shade"></div>
+  <div class="wrap">
+   <p class="kick">WIPARK · קייטנות וקבוצות</p>
+   <h1 class="d" id="kH">הרשמה למנהלי קייטנות</h1>
+   <p>קבוצות גדולות (מעל <span class="ltr">15</span> משתתפים), קייטנות, חברות וארגונים שרוצים לתאם ביקור ב־WIPARK: השאירו פרטים, ונחזור אליכם בהקדם.</p>
+  </div>
+ </section>
+ <section class="kay-body sheet" id="kform" aria-labelledby="kF">
+  <div class="wrap grid">
+   <div>
+    <h2 class="d" id="kF">תאמו ביקור לקייטנה שלכם</h2>
+    <p class="lede">מלאו את הפרטים ונחזור אליכם עם כל מה שצריך לביקור הקבוצה.</p>
+    <ul><li>המתקנים הגדולים בישראל</li><li>צוות מפעילים וסדרן צמוד לכל מתקן</li><li>ביטוח ואישורים</li></ul>
+    <div class="alt">
+     <a class="btn btn-wa" id="kwa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener">או דברו איתנו בוואטסאפ</a>
+     <a class="tel" href="tel:+${PHONE_INTL}">או התקשרו: <b class="ltr">050-266-8089</b></a>
+    </div>
+   </div>
+   <form id="form" novalidate action="#" method="post">
+    <label>שם פרטי<input name="first" type="text" autocomplete="given-name" required></label>
+    <label>שם משפחה<input name="last" type="text" autocomplete="family-name" required></label>
+    <label>מספר טלפון לחזרה<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    <label><span>כתובת אימייל <em>(לא חובה)</em></span><input name="email" type="email" autocomplete="email"></label>
+    <label>שם הקייטנה<input name="camp" type="text" autocomplete="organization" required></label>
+    <label>כמות משתתפים מוערכת<input name="count" type="number" inputmode="numeric" min="1" required></label>
+    <label class="full"><span>פרטי הפנייה <em>(לא חובה)</em></span><textarea name="details" rows="4"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn btn-navy" type="submit" id="send">שליחה</button>
+    <p class="note" id="note"></p>
+    <p class="ok" id="ok" role="status" hidden>תודה על הפנייה! אחד מהנציגים שלנו יחזור אליכם בהקדם.</p>
+   </form>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></span></div>
+</footer>`;
+}
+
+function setupKaytana(host) {
+  const R = host.root, $ = s => R.querySelector(s);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  R.querySelectorAll('a[data-jump]').forEach(a => a.addEventListener('click', e => {
+    const t = R.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+    e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: RM ? 'auto' : 'smooth' });
+  }));
+  $('#kwa').href = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent('היי, אני מנהל/ת קייטנה ורוצה לתאם ביקור ב־WIPARK.');
+  const form = $('#form');
+  $('#note').textContent = LEAD_EMAIL ? 'הפרטים נשלחים אלינו במייל.' : '';
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const f = form, err = $('#err');
+    const need = ['first', 'last', 'tel', 'camp', 'count'].filter(n => !String(f[n].value).trim());
+    if (need.length) { err.textContent = 'כדי שנחזור אליכם, מלאו שם פרטי ושם משפחה, טלפון, שם הקייטנה וכמות משתתפים.'; f[need[0]].focus(); return; }
+    err.textContent = '';
+    const d = { first: f.first.value.trim(), last: f.last.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), camp: f.camp.value.trim(), count: f.count.value.trim(), details: f.details.value.trim() };
+    const btn = $('#send'); btn.disabled = true;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(LEAD_EMAIL), {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: 'הרשמת קייטנה מאתר WIPARK: ' + d.camp, _template: 'table', _captcha: 'false',
+          'שם פרטי': d.first, 'שם משפחה': d.last, 'טלפון': d.tel, 'אימייל': d.email || '-', 'שם הקייטנה': d.camp, 'כמות משתתפים מוערכת': d.count, 'פרטי הפנייה': d.details || '-', _replyto: d.email || undefined })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      $('#ok').hidden = false; f.reset();
+    } catch (x) {
+      err.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב, לכתוב לנו בוואטסאפ או להתקשר: 050-266-8089.';
+    }
+    btn.disabled = false;
+  });
+}
+
 /* ride footprints from the WIPARK catalogue: shapes only, no names, no sizes shown */
 const RIDES = [[24,12,'#E0182F'],[26,4,'#F7C600'],[10.5,5.5,'#8C93A8'],[15.6,7.2,'#E0182F'],[18,4,'#F7C600'],
   [15,5,'#E0182F'],[15,3,'#F7C600'],[10,10,'#B3122A'],[15,2,'#E0182F'],[6.4,6,'#E0182F'],[6,5.9,'#F1F3F8'],
@@ -565,9 +671,15 @@ class WiparkScroll extends HTMLElement {
     const A = (this.getAttribute('base') || SCRIPT_BASE || '').replace(/\/?$/, '/');
     injectFonts(A);
     const root = this.attachShadow({ mode: 'open' });
-    root.innerHTML = '<style>' + CSS + '</style>' + html(A);
+    const page = this.getAttribute('page') || 'home';
     this.A = A; this.root = root;
-    this.setup();
+    if (page === 'kaytana') {
+      root.innerHTML = '<style>' + CSS + '</style>' + kayHtml(A, this.getAttribute('home-url') || '../');
+      setupKaytana(this);
+    } else {
+      root.innerHTML = '<style>' + CSS + '</style>' + html(A, this.getAttribute('kaytana-url') || 'kaytana/');
+      this.setup();
+    }
     requestAnimationFrame(() => this.classList.add('ready'));
   }
   disconnectedCallback() { if (this._off) this._off(); }
