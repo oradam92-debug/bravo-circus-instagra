@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קרקס בראבו | קרקס שמספר סיפור. כל שנה עולם חדש, מאז 2014</title>
+<meta name="description" content="קרקס בראבו: קרקס תיאטרלי לכל המשפחה. כל שנה עולם חדש, מאז 2014. מעל 1,000,000 צופים ב־12 שנה. להיכלי תרבות, מתנ״סים ורשויות בכל הארץ.">
+<meta name="theme-color" content="#120E2E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קרקס בראבו">
+<meta property="og:title" content="קרקס בראבו | קרקס שמספר סיפור">
+<meta property="og:description" content="כל שנה עולם חדש. מאז 2014. להיכלי תרבות, מתנ״סים ורשויות בכל הארץ.">
+<meta property="og:url" content="https://rakazim.circusbravo.co.il/">
+<meta property="og:image" content="https://rakazim.circusbravo.co.il/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/ph/aerial-net-orb-900.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/rubik-hebrew-wght-normal.woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+/* fonts: self-hosted (OFL), so the page has no external dependency */
+@font-face{font-family:'Rubik';font-weight:300 900;font-display:swap;src:url(assets/fonts/rubik-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
+@font-face{font-family:'Rubik';font-weight:300 900;font-display:swap;src:url(assets/fonts/rubik-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212;}
+@font-face{font-family:'Assistant';font-weight:200 800;font-display:swap;src:url(assets/fonts/assistant-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
+@font-face{font-family:'Assistant';font-weight:200 800;font-display:swap;src:url(assets/fonts/assistant-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212;}
+
+/* ---------- tokens: six colours, two faces ---------- */
+:root{
+ --sc-canvas:#120E2E; --sc-surface:#1F1848;
+ --sc-ink:#FFF6E9; --sc-ink-soft:#D4C9EE;
+ --sc-accent:#FFC83D; --sc-accent-ink:#1A1030;
+ --sc-font-display:"Rubik",system-ui,sans-serif;
+ --sc-font-text:"Assistant",system-ui,sans-serif;
+ --sc-font-mono:"Assistant",system-ui,sans-serif;
+ --sc-shadow-color:250 60% 4%;
+ --sc-r-sm:4px; --sc-r-md:8px; --sc-r-lg:14px;
+ /* scene grounds: hard cuts, one per scene */
+ --g-night:#120E2E; --g-red:#B3122E; --g-plum:#24102F; --g-gate:#0D0A22; --g-teal:#0C3640; --g-magenta:#5B0E47; --g-lilac:#F2ECFF; --g-close:#9E0F2C;
+ --accent-dk:#7A4300; /* the same sunflower hue, dark stop, for the light ground */
+ --bar-h:64px;
+}
+html{scroll-padding-top:calc(var(--bar-h) + 12px);scroll-behavior:auto}
+body{font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);line-height:1.65;letter-spacing:.005em;font-weight:500}
+.sc-display{font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.sc-body{color:var(--sc-ink-soft)}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+a{color:inherit}
+.skip{position:fixed;top:8px;right:8px;z-index:200;background:var(--sc-accent);color:var(--sc-accent-ink);padding:10px 16px;border-radius:var(--sc-r-md);font-weight:700;transform:translateY(-200%)}
+.skip:focus{transform:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- buttons, one label per intent: "לשריון תאריך" ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 1.4em;border-radius:var(--sc-r-md);
+ background:var(--sc-accent);color:var(--sc-accent-ink);font-family:var(--sc-font-display);font-weight:700;font-size:1.05rem;text-decoration:none;white-space:nowrap;
+ box-shadow:0 2px 0 #B8860F,var(--sc-e2);border:0;cursor:pointer;transition:transform 140ms var(--sc-ease-out),background-color 160ms var(--sc-ease-out)}
+.btn:active{transform:translateY(1px) scale(.98)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#FFD566}}
+.btn--ghost{background:transparent;color:var(--sc-ink);box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--sc-ink) 70%,transparent)}
+@media (hover:hover) and (pointer:fine){.btn--ghost:hover{background:color-mix(in oklab,var(--sc-ink) 12%,transparent)}}
+.btn svg{width:20px;height:20px;flex:none}
+.tlink{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+.credit{font-size:.8rem;color:color-mix(in oklab,var(--sc-ink) 78%,transparent)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar-h);z-index:var(--sc-z-chrome);display:flex;align-items:center;gap:12px;padding-inline:clamp(14px,3vw,40px);
+ transition:background-color 220ms var(--sc-ease-out),box-shadow 220ms var(--sc-ease-out)}
+.bar.solid{background:color-mix(in oklab,#120E2E 94%,transparent);box-shadow:0 1px 0 rgba(255,255,255,.08),0 8px 20px -10px rgba(0,0,0,.5)}
+.bar__logo{display:block;margin-inline-end:auto}
+.bar__logo img{height:34px;width:auto}
+.bar .btn{min-height:44px;padding:0 1.05em;font-size:.98rem}
+.menu-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:2px solid color-mix(in oklab,var(--sc-ink) 55%,transparent);color:var(--sc-ink);border-radius:var(--sc-r-md);font-weight:700;padding:0 .8em;cursor:pointer}
+.menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:18px;height:2px;background:currentColor;position:relative;border-radius:2px}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;inset-inline:0}
+.menu-btn i::before{top:-6px}.menu-btn i::after{top:6px}
+@media (max-width:520px){.menu-btn span{display:none}.bar__logo img{height:28px}}
+
+/* programme sheet */
+.prog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:#120E2E;color:var(--sc-ink)}
+.prog::backdrop{background:rgba(8,6,20,.6)}
+.prog__in{min-height:100%;display:flex;flex-direction:column;padding:20px clamp(20px,6vw,64px) 32px}
+.prog__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.prog__top img{height:32px;width:auto}
+.prog__x{min-width:48px;min-height:48px;background:transparent;border:2px solid rgba(255,255,255,.4);border-radius:var(--sc-r-md);color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
+.prog h2{font-family:var(--sc-font-display);font-weight:700;font-size:.95rem;color:var(--sc-accent);margin:0 0 8px;letter-spacing:.02em}
+.prog ol{list-style:none;margin:0;padding:0}
+.prog li a{display:block;padding:10px 0;font-family:var(--sc-font-display);font-weight:800;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.15;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1)}
+.prog li a small{display:block;font-family:var(--sc-font-text);font-weight:600;font-size:.95rem;color:var(--sc-ink-soft)}
+.prog__end{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prog__season{color:var(--sc-accent);font-weight:700}
+
+/* ---------- pages (hash routing) ---------- */
+[data-page][hidden]{display:none!important}
+
+/* ============ 1 · HERO: the arch ============ */
+.hero [data-sc-stage]{background:
+  radial-gradient(circle at 20% 30%,rgba(255,200,61,.16) 0 1.5px,transparent 2.5px) 0 0/46px 46px,
+  radial-gradient(circle at 70% 60%,rgba(255,246,233,.12) 0 1px,transparent 2px) 0 0/31px 31px,
+  linear-gradient(180deg,#1B1450 0%,#120E2E 70%)}
+.portal{position:absolute;aspect-ratio:1000/1682;will-change:transform;transform-origin:50% 100%}
+.portal__win{position:absolute;left:12.1%;right:12.1%;top:15.6%;bottom:5.2%;overflow:hidden;border-radius:50% 50% 0 0/28.6% 28.6% 0 0;background:#0D0A22}
+.portal__win img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%;transform-origin:42% 30%;will-change:transform}
+.portal__arch{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(6,4,20,.55))}
+.dc{position:absolute;z-index:6;pointer-events:none;will-change:transform;filter:drop-shadow(0 22px 26px rgba(6,4,20,.5))}
+.dc img{display:block;width:100%;height:auto}
+.hero__scrim{position:absolute;inset:auto 0 0 0;height:62%;z-index:4;pointer-events:none;background:linear-gradient(to top,rgba(18,14,46,.97) 0%,rgba(18,14,46,.9) 38%,rgba(18,14,46,.55) 66%,transparent 100%)}
+.hero__copy{position:absolute;z-index:5}
+.hero h1{font-size:clamp(3rem,13.5vw,7.2rem);line-height:.98;letter-spacing:-.02em;margin:0}
+.hero h1 .dot{color:var(--sc-accent)}
+.hero__lede{font-size:clamp(1.2rem,1rem + 1vw,1.6rem);font-weight:700;margin:14px 0 0;color:var(--sc-ink)}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero__season{margin:14px 0 0;font-weight:700;color:var(--sc-accent);font-size:1rem}
+.hero__two{position:absolute;z-index:5}
+.hero__two p{font-family:var(--sc-font-display);font-weight:800;font-size:clamp(1.9rem,7.4vw,3.6rem);line-height:1.05;margin:0}
+.hero__two p span{display:block;color:var(--sc-accent)}
+.hero .credit{position:absolute;z-index:5}
+/* phone composition: arch high, copy in the bottom band */
+.portal{width:min(118vw,58svh);left:50%;margin-left:calc(min(118vw,58svh) / -2);top:calc(var(--bar-h) - 4svh)}
+.dc{width:min(30vw,150px);top:calc(var(--bar-h) + 6svh);right:4vw}
+.hero__copy,.hero__two{inset-inline:var(--sc-gutter);bottom:max(26px,4svh)}
+.hero .credit{left:var(--sc-gutter);top:calc(var(--bar-h) + 6px)}
+@media (min-width:900px){
+ .portal{width:auto;height:94svh;margin-left:0;left:6vw;top:5svh}
+ .dc{width:clamp(150px,13vw,230px);right:auto;left:calc(6vw + 94svh * .594 - 8vw);top:16svh}
+ .hero__scrim{inset:0 0 0 auto;width:62%;height:auto;background:linear-gradient(to left,rgba(18,14,46,.96) 0%,rgba(18,14,46,.85) 55%,transparent 100%)}
+ .hero__copy,.hero__two{inset-inline:auto;right:var(--sc-gutter);left:auto;bottom:auto;top:50%;translate:0 -50%;max-width:min(44rem,48vw)}
+ .hero h1{font-size:clamp(4rem,7.4vw,7.6rem)}
+ .hero .credit{left:6vw;top:auto;bottom:2svh}
+}
+
+@media (max-width:899px) and (max-height:720px){
+ .hero__scrim{height:80%;background:linear-gradient(to top,rgba(18,14,46,.97) 0%,rgba(18,14,46,.93) 50%,rgba(18,14,46,.6) 78%,transparent 100%)}
+ .hero h1{font-size:2.6rem}
+ .hero__ctas{margin-top:14px}.hero__ctas .btn{min-height:46px}
+ .hero__season{margin-top:10px}
+}
+/* ============ 2 · NUMBERS ============ */
+.numbers{background:var(--g-red);padding-block:clamp(56px,10vw,120px);overflow:clip;position:relative}
+.numbers::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 120%,rgba(255,255,255,.06) 0 6deg,transparent 6deg 12deg);pointer-events:none}
+.numbers .sc-wrap{position:relative}
+.numbers__over{font-family:var(--sc-font-display);font-weight:800;font-size:clamp(1.6rem,6vw,3rem);margin:0}
+.numbers__big{padding-block:.08em .12em}
+.numbers__big .n{display:block;font-family:var(--sc-font-display);font-weight:900;font-size:clamp(3.2rem,14.6vw,11.5rem);line-height:1;color:var(--sc-accent);letter-spacing:-.03em;text-shadow:0 6px 0 #6E0718}
+.numbers__cap{font-family:var(--sc-font-display);font-weight:800;font-size:clamp(1.9rem,7vw,4.2rem);line-height:1.05;margin:4px 0 0}
+.numbers__row{display:flex;flex-wrap:wrap;gap:10px 14px;margin:clamp(28px,5vw,48px) 0 0;padding:0;list-style:none}
+.numbers__row li{font-weight:800;font-size:clamp(1.05rem,1rem + .6vw,1.4rem);padding:10px 16px;border:2px solid rgba(255,246,233,.55);border-radius:999px}
+
+/* ============ 3 · STORY ============ */
+.story{background:var(--g-plum);padding-block:clamp(64px,10vw,128px)}
+.story__grid{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
+@media (min-width:900px){.story__grid{grid-template-columns:1.1fr .9fr}}
+.story h2{font-size:clamp(2.3rem,1.6rem + 3.4vw,4.4rem)}
+.story h2 .acc{color:var(--sc-accent);display:block}
+.eyebrow{font-weight:800;color:var(--sc-accent);font-size:1rem;margin:0}
+.story p{max-width:56ch}
+.story .lead{font-size:clamp(1.2rem,1.05rem + .6vw,1.45rem);color:var(--sc-ink);font-weight:600}
+.station{margin-top:28px;padding:20px 22px;border-radius:var(--sc-r-lg);background:#331845;box-shadow:var(--sc-edge),var(--sc-e1)}
+.station h3{font-family:var(--sc-font-display);font-weight:800;font-size:1.35rem;margin:0 0 6px;color:var(--sc-accent)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-weight:800}
+.facts span+span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sc-accent);margin-inline-end:12px;vertical-align:middle}
+.story__ph{position:relative;margin:0;border-radius:var(--sc-r-lg);overflow:hidden;aspect-ratio:3/4;box-shadow:var(--sc-e3)}
+.story__ph img{position:absolute;inset:-60px 0;width:100%;height:calc(100% + 120px);max-width:none;object-fit:cover;object-position:55% 35%}
+.story__ph figcaption{position:absolute;bottom:10px;left:12px;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+
+/* ============ 4 · THE GATE (peak) ============ */
+.gate [data-sc-stage]{background:radial-gradient(ellipse at 50% 100%,#2A1650 0%,var(--g-gate) 65%);perspective:900px;perspective-origin:50% 45%}
+.gate__box{position:absolute;top:0;height:var(--gh,100svh);width:var(--gw,56svh);left:var(--gx,0);transform-origin:var(--seam,57.5%) 55%;will-change:transform}
+.gate__show{position:absolute;inset:0;overflow:hidden;background:#0D0A22}
+.gate__show video,.gate__show img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.gate__show video{opacity:0;transition:opacity 300ms var(--sc-ease-out)}
+.gate__show.playing video{opacity:1}
+.leaf{position:absolute;top:0;height:100%;overflow:hidden;will-change:transform;backface-visibility:hidden;transform-style:preserve-3d}
+.leaf img{position:absolute;top:0;height:100%;width:100%;max-width:none;object-fit:cover}
+.leaf--l{left:0;width:var(--seam,57.5%);transform-origin:0 50%}
+.leaf--r{right:0;width:calc(100% - var(--seam,57.5%));transform-origin:100% 50%}
+.leaf::after{content:"";position:absolute;inset:0;background:#05030F;opacity:var(--shade,0);pointer-events:none}
+.leaf--l .edge,.leaf--r .edge{position:absolute;top:0;bottom:0;width:10px;background:linear-gradient(90deg,#6B4A12,#E9C46A,#6B4A12);opacity:var(--edge,0)}
+.leaf--l .edge{right:0}.leaf--r .edge{left:0}
+.gate__scrim{position:absolute;inset:auto 0 0 0;height:58%;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(to top,rgba(13,10,34,.97) 0%,rgba(13,10,34,.88) 40%,rgba(13,10,34,.5) 70%,transparent 100%)}
+.gate__copy{position:absolute;z-index:5;inset-inline:var(--sc-gutter)}
+.gate__pre{top:calc(var(--bar-h) + 14px);inset-inline:auto;right:var(--sc-gutter);max-width:calc(100% - 2 * var(--sc-gutter));margin:0;font-family:var(--sc-font-display);font-weight:800;font-size:clamp(1.25rem,1rem + 1.2vw,1.9rem);line-height:1.2;background:#0D0A22;padding:.35em .6em;border-radius:var(--sc-r-md);box-shadow:var(--sc-e2)}
+.gate__post{bottom:max(16px,2.5svh);background:#0D0A22;padding:18px 18px 16px;border-radius:var(--sc-r-lg);box-shadow:var(--sc-e3);inset-inline:14px}
+.gate__post h2{font-size:clamp(2.6rem,12vw,6.6rem);line-height:.98;margin:0;letter-spacing:-.02em}
+.gate__post h2 .acc{color:var(--sc-accent)}
+.gate__meta{margin:12px 0 0;font-weight:700;font-size:clamp(1.05rem,1rem + .5vw,1.35rem)}
+.gate__meta .slogan{display:block;font-family:var(--sc-font-display);font-weight:800;color:var(--sc-accent);font-size:1.15em}
+.gate__links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;align-items:center}
+.gate .credit{position:absolute;z-index:4;left:calc(max(var(--gx,0px),0px) + 10px);bottom:8px;text-shadow:0 1px 3px #000}
+.gate__ctl{position:absolute;z-index:6;top:calc(var(--bar-h) + 12px);left:12px;min-width:44px;min-height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(13,10,34,.7);color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 200ms var(--sc-ease-out)}
+.gate__ctl.on{opacity:1;pointer-events:auto}
+@media (min-width:900px){
+ .gate__scrim{display:none}
+ .gate__pre{inset-inline:auto;right:var(--sc-gutter);top:50%;translate:0 -50%;max-width:min(30rem,calc(50vw - var(--gw,56svh) * .425 - 3rem))}
+ .gate__pre{font-size:clamp(1.6rem,1rem + 1.6vw,2.6rem);padding:.5em .7em}
+ .gate__post{inset-inline:auto;right:var(--sc-gutter);bottom:auto;top:50%;translate:0 -50%;max-width:calc(50vw - var(--gw,56svh) * .425 - 3rem);padding:24px 26px}
+ .gate__post h2{font-size:clamp(3rem,5.6vw,6.4rem)}
+ .gate__ctl{left:calc(var(--gx,0px) + 14px)}
+}
+
+/* ============ 5 · WORLD OF BRAVO (pan) ============ */
+.wob [data-sc-stage]{background:var(--g-teal);display:flex;align-items:center}
+.wob [data-sc-stage]::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 64px);pointer-events:none}
+/* RTL pan: the engine travels the rail toward negative X. Mirroring the wrapper
+   turns that into right-to-left travel; each item is mirrored back. */
+.wob__mirror{direction:ltr;transform:scaleX(-1);width:100%;padding-block:calc(var(--bar-h) + 8px) 24px}
+.rail{direction:ltr;gap:clamp(16px,2.4vw,32px);padding-inline:var(--sc-gutter);align-items:stretch;width:max-content}
+.rail>*{transform:scaleX(-1);direction:rtl;flex:none}
+.rail__lead{width:min(78vw,26rem);align-self:center}
+.rail__lead h2{font-size:clamp(2.8rem,10vw,5.4rem);line-height:.98}
+.rail__lead .sc-body{color:#CDEFF2;font-size:1.15rem;margin-top:12px}
+.pcard{width:min(64vw,19rem);display:flex;flex-direction:column;background:#0A2B33;border-radius:var(--sc-r-lg);overflow:hidden;box-shadow:var(--sc-edge),var(--sc-e2);border:0;padding:0;color:inherit;text-align:right;cursor:zoom-in;font:inherit}
+.pcard__art{display:block;aspect-ratio:600/849;background:var(--prod,#14112a)}
+.pcard__art img{width:100%;height:100%;object-fit:cover}
+.pcard__meta{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px}
+.house{font-size:.85rem;font-weight:800;color:var(--sc-accent)}
+.pcard__nm{font-family:var(--sc-font-display);font-weight:800;font-size:1.2rem;line-height:1.15}
+.pcard__se{font-weight:700;color:#CDEFF2}
+@media (hover:hover) and (pointer:fine){.pcard{transition:transform 160ms var(--sc-ease-out)}.pcard:hover{transform:scaleX(-1) translateY(-4px)}}
+.rail__end{width:min(70vw,22rem);align-self:center;display:flex;flex-direction:column;gap:14px}
+.rail__end p{margin:0;font-weight:700;color:#CDEFF2}
+@media (prefers-reduced-motion:reduce){
+ .wob__mirror{transform:none}
+ .rail{direction:rtl}
+ .rail>*{transform:none}
+}
+
+/* ============ 6 · PRESS ============ */
+.press [data-sc-stage]{background:var(--g-magenta)}
+.press__ph{position:absolute;margin:0;inset:0 0 auto 0;height:56%;overflow:hidden}
+.press__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.press__ph::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,var(--g-magenta),transparent)}
+.press__ph .credit{position:absolute;left:10px;top:calc(var(--bar-h) + 8px);z-index:2;text-shadow:0 1px 3px #000}
+.press__label{position:absolute;z-index:3;right:var(--sc-gutter);top:calc(var(--bar-h) + 12px);margin:0;font-family:var(--sc-font-display);font-weight:800;font-size:1.05rem;background:var(--sc-accent);color:var(--sc-accent-ink);padding:.3em .7em;border-radius:var(--sc-r-sm)}
+.quote{position:absolute;z-index:3;inset-inline:var(--sc-gutter);bottom:max(26px,5svh);margin:0}
+.quote q{display:block;font-family:var(--sc-font-display);font-weight:800;font-size:clamp(1.8rem,7vw,3.8rem);line-height:1.08;quotes:none}
+.quote q::before{content:"\201D";color:var(--sc-accent);margin-inline-end:.06em}
+.quote cite{display:block;font-style:normal;margin-top:14px;font-size:1rem;color:#F6D9EE;max-width:46ch}
+.quote cite b{display:block;color:var(--sc-ink);font-size:1.08rem}
+.quote cite a{font-weight:700}
+@media (min-width:900px){
+ .press__ph{inset:0 auto 0 0;width:44%;height:auto}
+ .press__ph::after{inset:0 0 0 auto;width:40%;height:auto;background:linear-gradient(to left,var(--g-magenta),transparent)}
+ .quote{inset-inline:auto;right:var(--sc-gutter);left:auto;width:min(46rem,50vw);bottom:auto;top:50%;translate:0 -50%}
+}
+
+/* ============ 7 · FOR COORDINATORS (light ground) ============ */
+.desk{--sc-ink:#1A1030;--sc-ink-soft:#4A3F66;color:var(--sc-ink);background:var(--g-lilac);padding-block:clamp(56px,8vw,112px) clamp(64px,9vw,120px)}
+.desk ::selection{background:#1A1030;color:#fff}
+.desk :focus-visible{outline-color:#1A1030}
+.desk h2{font-size:clamp(2.1rem,1.5rem + 3vw,4rem)}
+.desk h2 .acc{display:block;color:var(--accent-dk);font-size:.62em;line-height:1.15;margin-top:.25em}
+.desk h3{font-family:var(--sc-font-display);font-weight:800;margin:0}
+.desk .lead{font-size:clamp(1.15rem,1.05rem + .5vw,1.4rem);font-weight:600;max-width:60ch}
+.desk .eyebrow{color:var(--accent-dk)}
+.blk+.blk{margin-top:clamp(64px,9vw,120px)}
+.vids{display:grid;gap:14px;margin:24px 0 0;padding:0;list-style:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+.vcard{display:flex;flex-direction:column;text-decoration:none;background:#fff;border-radius:var(--sc-r-lg);overflow:hidden;box-shadow:0 1px 2px rgba(40,20,90,.12),0 10px 24px -12px rgba(40,20,90,.35);height:100%}
+.vcard__art{position:relative;aspect-ratio:600/849;background:var(--prod)}
+.vcard__art img{width:100%;height:100%;object-fit:cover}
+.vplay{position:absolute;inset:auto auto 10px 10px;width:48px;height:48px;border-radius:50%;background:var(--sc-accent);display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.vplay svg{width:20px;height:20px;fill:#1A1030;margin-left:3px}
+.vcard__meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.vcard__nm{font-family:var(--sc-font-display);font-weight:800;line-height:1.15}
+.vcard__go{font-weight:700;color:var(--accent-dk);font-size:.92rem}
+@media (max-width:640px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:58%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:calc(var(--sc-gutter) * -1);padding-inline:var(--sc-gutter)}.vids li{scroll-snap-align:start}}
+.vhead{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.cols{display:grid;gap:28px;margin-top:32px}
+@media (min-width:900px){.cols{grid-template-columns:1.15fr .85fr;gap:48px}}
+.lbl{font-size:1.25rem;color:var(--accent-dk);margin-bottom:14px!important}
+.spec{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.spec li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:#fff;border-radius:var(--sc-r-lg);padding:16px;box-shadow:0 1px 2px rgba(40,20,90,.1)}
+.spec .k{width:44px;height:44px;border-radius:50%;background:#1A1030;color:var(--sc-accent);display:grid;place-items:center;font-family:var(--sc-font-display);font-weight:800}
+.spec b{display:block;font-family:var(--sc-font-display);font-size:1.12rem;line-height:1.25}
+.spec p{margin:4px 0 0;color:var(--sc-ink-soft)}
+.spec-note{margin:14px 0 0;color:var(--sc-ink-soft)}
+.spec-note a,.inl{color:var(--accent-dk);font-weight:700}
+.present{background:#1A1030;color:#FFF6E9;border-radius:var(--sc-r-lg);padding:22px 22px 24px;box-shadow:var(--sc-e2);--sc-ink:#FFF6E9}
+.present h3{color:var(--sc-accent);font-size:1.5rem;margin-bottom:10px}
+.present ul{margin:0;padding:0 1.1em 0 0;display:grid;gap:10px}
+.present .inl{color:var(--sc-accent)}
+.routes{display:grid;gap:14px;margin-top:4px}
+@media (min-width:900px){.routes{grid-template-columns:1.2fr 1fr 1fr}}
+.route{background:#fff;border-radius:var(--sc-r-lg);padding:20px;box-shadow:0 1px 2px rgba(40,20,90,.1);position:relative}
+.route:first-child{background:#1A1030;color:#FFF6E9}
+.route:first-child p{color:#D4C9EE}
+.route .n{font-family:var(--sc-font-display);font-weight:900;font-size:2.6rem;line-height:1;color:var(--accent-dk)}
+.route:first-child .n{color:var(--sc-accent)}
+.route h3{font-size:1.3rem;margin:8px 0 6px}
+.route p{margin:0;color:var(--sc-ink-soft)}
+.halls ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.halls li{background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 1px 2px rgba(40,20,90,.1)}
+.halls .after{margin:14px 0 0;color:var(--sc-ink-soft)}
+.desk__ctas{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
+.btn--dark{background:#1A1030;color:#FFF6E9;box-shadow:var(--sc-e2)}
+@media (hover:hover) and (pointer:fine){.btn--dark:hover{background:#2C1F52}}
+.faq{display:grid;gap:10px;margin-top:24px;max-width:58rem}
+.faq details{background:#fff;border-radius:var(--sc-r-lg);box-shadow:0 1px 2px rgba(40,20,90,.1)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-family:var(--sc-font-display);font-weight:700;font-size:1.12rem;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--accent-dk);flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq .body{padding:0 20px 18px;color:var(--sc-ink-soft)}
+.faq .body ul{margin:0;padding:0 1.1em 0 0;display:grid;gap:8px}
+.faq .body p{margin:0}
+.phone-line a{font-weight:800;color:var(--accent-dk)}
+
+/* ============ 8 · CLOSE: the booking ticket ============ */
+.close{background:var(--g-close);padding-block:clamp(64px,9vw,120px) 0;position:relative;overflow:clip}
+.close::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% -20%,rgba(255,255,255,.05) 0 5deg,transparent 5deg 10deg);pointer-events:none}
+.close .sc-wrap{position:relative}
+.close__grid{display:grid;gap:32px;align-items:start}
+@media (min-width:980px){.close__grid{grid-template-columns:.9fr 1.1fr;gap:56px}}
+.close h2{font-size:clamp(2.6rem,1.8rem + 4vw,5.2rem)}
+.close .lead{font-size:clamp(1.15rem,1.05rem + .5vw,1.4rem);font-weight:600;color:#FFE9EC;max-width:40ch}
+.idcard{margin-top:22px;display:grid;gap:2px;padding:18px 20px;border-radius:var(--sc-r-lg);background:rgba(18,14,46,.35);box-shadow:inset 0 0 0 2px rgba(255,246,233,.35)}
+.idcard .who{font-family:var(--sc-font-display);font-weight:800;font-size:1.4rem}
+.idcard .role{color:#FFE0E5;font-weight:600}
+.idcard a{font-weight:800;font-size:1.15rem;text-decoration:none}
+.idcard a.tel{font-size:1.6rem;color:var(--sc-accent)}
+.close__ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.ticket{position:relative;background:#FFF6E9;color:#1A1030;border-radius:18px;padding:26px clamp(18px,3vw,32px) 28px;box-shadow:0 30px 60px -20px rgba(40,0,10,.6),0 8px 16px rgba(40,0,10,.25);--sc-ink:#1A1030}
+.ticket::before,.ticket::after{content:"";position:absolute;top:96px;width:28px;height:28px;border-radius:50%;background:var(--g-close)}
+.ticket::before{right:-14px}.ticket::after{left:-14px}
+.ticket__head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;margin-bottom:20px;border-bottom:2px dashed rgba(26,16,48,.25)}
+.ticket__head img{height:30px;width:auto;filter:invert(9%) sepia(36%) saturate(2800%) hue-rotate(240deg) brightness(60%)}
+.ticket__head span{font-family:var(--sc-font-display);font-weight:800;color:var(--g-close)}
+.ticket :focus-visible{outline-color:#1A1030}
+.book .row2{display:grid;gap:14px}
+@media (min-width:600px){.book .row2{grid-template-columns:1fr 1fr}}
+.book .row2+.row2,.book fieldset{margin-top:14px}
+.fld{display:flex;flex-direction:column;gap:6px;border:0;padding:0;margin:0;min-width:0}
+.fld label,.fld legend{font-weight:700;font-size:.98rem}
+.fld input{min-height:50px;border-radius:var(--sc-r-md);border:2px solid #B9AED6;background:#fff;padding:0 14px;color:#1A1030;font-size:1.05rem}
+.fld input:focus{border-color:#1A1030;outline:none;box-shadow:0 0 0 3px rgba(26,16,48,.25)}
+.fld input[aria-invalid=true]{border-color:#B3122E}
+.err{color:#A30F2A;font-weight:700;font-size:.92rem}
+.req{color:#A30F2A}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #B9AED6;font-weight:700;cursor:pointer;background:#fff}
+.chip input:checked+span{background:#1A1030;color:#FFC83D;border-color:#1A1030}
+.chip input:focus-visible+span{outline:2px solid #1A1030;outline-offset:3px}
+.book .btn{width:100%;margin-top:22px;min-height:56px;font-size:1.15rem}
+.fnote{font-size:.92rem;color:#4A3F66;margin:10px 0 0}
+.fnote:first-child{margin:0 0 12px}
+.fdone{margin:14px 0 0;padding:12px 14px;border-radius:var(--sc-r-md);background:#E4F6E6;color:#123D1A;font-weight:700}
+.foot{position:relative;margin-top:clamp(64px,9vw,110px);padding:40px 0 calc(40px + env(safe-area-inset-bottom));background:#7E0B22;text-align:center}
+.foot .sign{font-family:var(--sc-font-display);font-weight:800;font-size:clamp(1.5rem,1.2rem + 1.6vw,2.4rem);margin:0}
+.foot .sign b{color:var(--sc-accent)}
+.foot .flogo{height:54px;width:auto;margin:22px auto 10px}
+.foot .tag{margin:0;color:#FFE0E5;font-weight:600}
+.soc{display:flex;justify-content:center;gap:12px;margin:18px 0}
+.soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,246,233,.12)}
+.soc svg{width:22px;height:22px;fill:currentColor}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:10px 0}
+.fnav a{font-weight:700;text-decoration:none;padding:6px 0}
+.contact-line{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:12px 0 0;font-weight:700}
+.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:18px;font-size:.85rem;color:#FFD3DA}
+
+/* ============ WORLD page ============ */
+.wpage{background:var(--g-teal);padding:calc(var(--bar-h) + 48px) 0 0}
+.wpage h1{font-size:clamp(3rem,12vw,7rem);line-height:.98}
+.wpage .lead{font-size:1.2rem;color:#CDEFF2;max-width:54ch;font-weight:600}
+.wgrid{display:grid;gap:16px;margin-top:36px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:760px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.wgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wgrid .pcard{width:auto}
+.wgrid .pcard:hover{transform:translateY(-4px)}
+.wgrid .feat{grid-column:span 2;flex-direction:row}
+.wgrid .feat .pcard__art{width:50%;flex:none}
+.wgrid .feat .pcard__meta{justify-content:center;padding:18px}
+.wgrid .feat .pcard__nm{font-size:clamp(1.4rem,3vw,2.2rem)}
+.pline{font-size:.95rem;color:#CDEFF2;margin-top:4px}
+.extra{font-family:var(--sc-font-display);font-weight:800;color:var(--sc-accent);margin-top:8px}
+.extra small{display:block;font-family:var(--sc-font-text);font-weight:600;color:#CDEFF2;font-size:.9rem}
+.pfoot{padding:clamp(56px,8vw,96px) 0;text-align:center}
+.pfoot h2{font-size:clamp(2rem,1.5rem + 3vw,3.6rem)}
+.pfoot .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.pfoot .yt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:22px;font-weight:700}
+.wfoot{background:#08262D;padding:28px 0 calc(28px + env(safe-area-inset-bottom));text-align:center}
+
+/* lightbox */
+.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:#fff}
+.lb::backdrop{background:rgba(8,6,20,.94)}
+.lb__in{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:12px}
+.lb__top{display:flex;justify-content:space-between;align-items:center}
+.lbb{min-width:48px;min-height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(18,14,46,.8);color:#fff;font-size:1.4rem;cursor:pointer}
+.lb__stage{position:relative;display:grid;place-items:center;min-height:0}
+.lb__img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;transition:opacity 160ms var(--sc-ease-out)}
+.lb__prev,.lb__next{position:absolute;top:50%;translate:0 -50%}
+.lb__prev{right:4px}.lb__next{left:4px}
+.lb__cap{text-align:center;font-weight:800;font-family:var(--sc-font-display);margin:10px 0 4px}
+.lb__cap small{display:block;font-family:var(--sc-font-text);font-weight:600;color:#D4C9EE}
+
+@media (prefers-reduced-motion:reduce){
+ .portal,.portal__win img,.dc,.gate__box,.leaf{transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#home-main">דילוג לתוכן</a>
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<header class="bar" id="bar">
+ <a class="bar__logo" href="#top" aria-label="קרקס בראבו, לראש הדף"><img src="assets/fx/logo-cream.svg" alt="קרקס בראבו" width="900" height="198"></a>
+ <a class="btn" href="#contact">לשריון תאריך</a>
+ <button class="menu-btn" type="button" id="menu-open" aria-haspopup="dialog" aria-controls="prog"><i aria-hidden="true"></i><span>התוכנייה</span><b class="vh">פתיחת התפריט</b></button>
+</header>
+
+<dialog class="prog" id="prog" aria-label="התוכנייה: תפריט">
+ <div class="prog__in">
+  <div class="prog__top"><img src="assets/fx/logo-cream.svg" alt="קרקס בראבו" width="900" height="198"><button class="prog__x" type="button" id="menu-close" aria-label="סגירת התפריט">×</button></div>
+  <h2>התוכנייה</h2>
+  <ol>
+   <li><a href="#gate">קרקס החלומות<small>ההפקה הנוכחית, חנוכה <span class="num">2026</span></small></a></li>
+   <li><a href="#world">עולם בראבו<small>כל <span class="num">18</span> ההפקות, מ־<span class="num">2014</span> ועד היום</small></a></li>
+   <li><a href="#videos">סרטונים</a></li>
+   <li><a href="#offer">לרכזי ורכזות תרבות</a></li>
+   <li><a href="#press">אמרו עלינו</a></li>
+   <li><a href="#faq">שאלות נפוצות</a></li>
+   <li><a href="#contact">צרו קשר</a></li>
+  </ol>
+  <div class="prog__end">
+   <a class="btn" href="#contact">לשריון תאריך</a>
+   <a class="btn btn--ghost" href="tel:+972546303388"><span class="num">054-6303388</span></a>
+   <p class="prog__season">קיץ <span class="num">2027</span> פתוח להזמנות</p>
+  </div>
+ </div>
+</dialog>
+
+<!-- ===================== HOME ===================== -->
+<main id="home" data-page="home" data-title="קרקס בראבו | קרקס שמספר סיפור. כל שנה עולם חדש, מאז 2014">
+<div id="home-main" tabindex="-1"></div>
+
+ <!-- 1 · ENTRANCE: the arch. pin + independent planes (photo, brass arch, 3D dreamcatcher, type) -->
+ <section class="hero" id="top" data-sc-act="pin" data-sc-span="2" aria-labelledby="h-home">
+  <div data-sc-stage>
+   <div class="portal" id="portal" aria-hidden="true">
+    <div class="portal__win"><img id="hero-photo" src="assets/ph/aerial-net-orb-900.webp" srcset="assets/ph/aerial-net-orb-900.webp 900w, assets/ph/aerial-net-orb.webp 1400w" sizes="(min-width:900px) 45svh, 90vw" alt="" width="900" height="1605" fetchpriority="high"></div>
+    <img class="portal__arch" src="assets/fx/arch.webp" alt="" width="1000" height="1682">
+   </div>
+   <div class="dc" id="dc" aria-hidden="true"><img src="assets/dc/dc00.webp" alt="" width="380" height="558"></div>
+   <div class="hero__scrim" aria-hidden="true"></div>
+   <div class="hero__copy" data-sc-cue="0 0.55 0 0.12">
+    <h1 id="h-home">קרקס שמספר סיפור<span class="dot">.</span></h1>
+    <p class="hero__lede">כל שנה עולם חדש. מאז&nbsp;<span class="num">2014</span>.</p>
+    <div class="hero__ctas"><a class="btn" href="#contact">לשריון תאריך</a><a class="btn btn--ghost" href="#world">כל ההפקות מאז&nbsp;<span class="num">2014</span></a></div>
+    <p class="hero__season">קיץ <span class="num">2027</span> פתוח להזמנות</p>
+   </div>
+   <div class="hero__two" data-sc-cue="0.56 1 0.1 0.08">
+    <p>בראבו מגיע אליכם.<span>אתם מביאים במה, אנחנו מביאים את הקרקס.</span></p>
+   </div>
+   <span class="credit">צילום: <bdi dir="ltr">Alena Circus Photo</bdi></span>
+  </div>
+ </section>
+
+ <!-- 2 · SCALE: reveal -->
+ <section class="numbers" data-sc-act="flow" aria-label="קרקס בראבו במספרים">
+  <div class="sc-wrap">
+   <p class="numbers__over">מעל</p>
+   <div class="numbers__big" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42"><span class="n num">1,000,000</span></div>
+   <p class="numbers__cap">צופים ב־<span class="num">12</span> שנה</p>
+   <ul class="numbers__row" data-sc-in data-sc-stagger="70">
+    <li>מעל&nbsp;<span class="num">1,000</span>&nbsp;הופעות</li>
+    <li>מופע חדש כל שנה</li>
+    <li>מאז&nbsp;<span class="num">2014</span></li>
+   </ul>
+  </div>
+ </section>
+
+ <!-- 3 · THE STORY: flow + in, one slow photo. The quiet before the gate. -->
+ <section class="story" id="story" data-sc-act="flow" aria-labelledby="h-story">
+  <div class="sc-wrap story__grid">
+   <div class="sc-stack" data-sc-in data-sc-stagger="60">
+    <p class="eyebrow">ההפקה הנוכחית · חנוכה&nbsp;<span class="num">2026</span></p>
+    <h2 class="sc-display" id="h-story">העולם של<span class="acc">קרקס החלומות</span></h2>
+    <p class="lead">יש מקום קסום, נסתר מעיני העולם, שבו כל חלום שנולד בליבו של ילד הופך למציאות.</p>
+    <p>לילה אחד מכשף מרושע גונב את נוצות הקסם של לוכד החלומות. בלי הנוצות ילדה קטנה לא מצליחה להירדם, וגם לא לחלום.</p>
+    <p>פיית הקסמים נחלצת לעזרתה, ויחד הן יוצאות למסע כדי להשיב את הנוצות. בדרך הן מגלות עולמות חדשים, פוגשות דמויות קסומות ואמני קרקס בינלאומיים, ומתמודדות עם המכשף שמנסה לעצור אותן.</p>
+    <div class="station">
+     <h3>כל נאמבר הוא תחנה במסע</h3>
+     <p>אקרובטיקה, הומור, מוזיקה, תפאורה ואפקטים. כל מה שעולה על הבמה מקדם את המסע של הילדה והפיה.</p>
+    </div>
+    <p class="facts"><span>בהנחיית אחינועם פורת</span><span><span class="num">75</span> דקות ללא הפסקה</span><span>גילאי <span class="num">3–12</span> וכל המשפחה</span></p>
+   </div>
+   <figure class="story__ph">
+    <img data-sc-parallax="-1" src="assets/ph/ahinoam-orbs-900.webp" srcset="assets/ph/ahinoam-orbs-900.webp 900w, assets/ph/ahinoam-orbs.webp 1400w" sizes="(min-width:900px) 40vw, 90vw" alt="אחינועם פורת עם כדור אור על במת קרקס החלומות" width="900" height="1600" loading="lazy">
+    <figcaption class="credit">צילום: <bdi dir="ltr">Alena Circus Photo</bdi></figcaption>
+   </figure>
+  </div>
+ </section>
+
+ <!-- 4 · PEAK: the gate of dreams opens. Bespoke pin, the longest span on the page. -->
+ <section class="gate" id="gate" data-sc-act="pin" data-sc-span="3.6" aria-labelledby="h-gate">
+  <div data-sc-stage id="gate-stage" data-sc-verify-state="0">
+   <div class="gate__box" id="gate-box">
+    <div class="gate__show" id="gate-show">
+     <img src="assets/v/show-loop.webp" alt="" width="720" height="1280">
+     <video id="gate-video" muted playsinline loop preload="none" poster="assets/v/show-loop.webp" aria-label="קטע מתוך קרקס החלומות, ללא קול" data-src="assets/v/show-loop.mp4"></video>
+    </div>
+    <div class="leaf leaf--l" id="leaf-l"><img src="assets/gate/leaf-l.webp" alt="" width="805" height="2489" style="object-position:100% 50%"><span class="edge"></span></div>
+    <div class="leaf leaf--r" id="leaf-r"><img src="assets/gate/leaf-r.webp" alt="" width="595" height="2489" style="object-position:0 50%"><span class="edge"></span></div>
+   </div>
+   <span class="vh">צילום: הילדה ופיית הקסמים מול לוכד החלומות ושער קרקס החלומות.</span>
+   <div class="gate__scrim" id="gate-scrim" aria-hidden="true"></div>
+   <p class="gate__copy gate__pre" data-sc-cue="0 0.24 0 0.14">הילדה ופיית הקסמים מול שער החלומות.</p>
+   <div class="gate__copy gate__post" data-sc-cue="0.6 1 0.12 0.03" data-open="0.82">
+    <h2 class="sc-display" id="h-gate">שער החלומות <span class="acc">נפתח.</span></h2>
+    <p class="gate__meta"><span class="slogan">קרקס החלומות: שחלום עולה על כל דמיון</span>מבית בראבו · חנוכה&nbsp;<span class="num">2026</span> ברחבי הארץ</p>
+    <div class="gate__links"><a class="btn" href="#contact">לשריון תאריך</a><a class="tlink" href="https://www.youtube.com/watch?v=itvheW3tKSc" target="_blank" rel="noopener">לסרטון ביוטיוב</a><a class="tlink" href="https://www.kupat.co.il/show/bravo-circus" target="_blank" rel="noopener">למשפחות: כרטיסים בקופת תל אביב</a></div>
+   </div>
+   <button class="gate__ctl" id="gate-ctl" type="button" aria-label="עצירת הסרטון">❚❚</button>
+   <span class="credit">צילום: <bdi dir="ltr">Alena Circus Photo</bdi></span>
+  </div>
+ </section>
+
+ <!-- 5 · WORLD OF BRAVO: pan -->
+ <section class="wob" id="wob" data-sc-act="pan" data-sc-span="2.6" aria-labelledby="h-wob">
+  <div data-sc-stage>
+   <div class="wob__mirror">
+    <div class="rail" data-sc-pan="0.04" id="rail">
+     <div class="rail__lead">
+      <p class="eyebrow"><span class="num">2026</span> – <span class="num">2014</span></p>
+      <h2 class="sc-display" id="h-wob">עולם בראבו</h2>
+      <p class="sc-body">כל שנה עולם חדש. מבחר הפקות מבית בראבו, מהחדש לישן.</p>
+     </div>
+     <!-- cards injected from the production list -->
+     <div class="rail__end">
+      <a class="btn" href="#world">לכל עולם בראבו ←</a>
+      <p>כל <span class="num">18</span> ההפקות, מ־<span class="num">2014</span> ועד היום</p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 6 · PROOF: pin + kinetic, real quotes only -->
+ <section class="press" id="press" data-sc-act="pin" data-sc-span="2.4" aria-labelledby="h-press">
+  <div data-sc-stage>
+   <figure class="press__ph"><img src="assets/ph/ledcube-900.webp" srcset="assets/ph/ledcube-900.webp 900w, assets/ph/ledcube.webp 1400w" sizes="(min-width:900px) 44vw, 100vw" alt="נאמבר אור מול שער קרקס החלומות" width="900" height="1600" loading="lazy"><figcaption class="credit">צילום: <bdi dir="ltr">Alena Circus Photo</bdi></figcaption></figure>
+   <h2 class="press__label" id="h-press">אמרו עלינו</h2>
+   <blockquote class="quote" data-sc-cue="0 0.27 0 0.1" data-open="0.1">
+    <q data-sc-kinetic="lines">מופע וירטואוזי וססגוני ברמה בינלאומית.</q>
+    <cite><b>צדוק בן משה, סגן ראש העיר פתח תקווה</b>כפי שצוטט ב־<bdi dir="ltr">BE106</bdi> חדשות פתח תקווה, נובמבר <span class="num">2025</span>, על "הרפתקאות היער האבוד" · <a href="https://www.be106.net/207/120454" target="_blank" rel="noopener">לכתבה</a></cite>
+   </blockquote>
+   <blockquote class="quote" data-sc-cue="0.26 0.52 0.1 0.1" data-open="0.39">
+    <q>מופע קרקס וירטואוזי מבית היוצר של קרקס בראבו.</q>
+    <cite><b>מעריב, נובמבר <span class="num">2021</span></b>על "לילה מטורף במוזיאון" · <a href="https://www.maariv.co.il/culture/theater-art/Article-874549" target="_blank" rel="noopener">לכתבה</a></cite>
+   </blockquote>
+   <blockquote class="quote" data-sc-cue="0.51 0.77 0.1 0.1" data-open="0.64">
+    <q>המופע משלב אמני קרקס מכל העולם, תפאורה ואפקטים.</q>
+    <cite><b>מעריב, נובמבר <span class="num">2022</span></b>על "תעלומת היער המסתורי" · <a href="https://www.maariv.co.il/culture/theater-art/Article-959902" target="_blank" rel="noopener">לכתבה</a></cite>
+   </blockquote>
+   <blockquote class="quote" data-sc-cue="0.76 1 0.1 0.03" data-open="0.9">
+    <q>מופע קרקס חדש בהנחיית אחינומי.</q>
+    <cite><b>מעריב, נובמבר <span class="num">2026</span></b>מדריך מופעי חנוכה <span class="num">2026</span>. אחינומי היא אחינועם פורת, מנחת קרקס החלומות · <a href="https://www.maariv.co.il/culture/theater-art/article-1386706" target="_blank" rel="noopener">לכתבה</a></cite>
+   </blockquote>
+  </div>
+ </section>
+
+ <!-- 7 · THE DESK: everything a coordinator needs. flow + in, compressed -->
+ <section class="desk" data-sc-act="flow" aria-label="לרכזי ורכזות תרבות">
+  <div class="sc-wrap">
+
+   <div class="blk" id="videos">
+    <div class="vhead" data-sc-in>
+     <div>
+      <h2 class="sc-display">סרטונים נבחרים</h2>
+      <p class="lead">רגעים מתוך ההפקות שלנו. הסרטונים נפתחים ביוטיוב, בלשונית חדשה.</p>
+     </div>
+     <a class="tlink" href="https://www.youtube.com/channel/UCKDVlRiAzlk0ID_VENA0Clg" target="_blank" rel="noopener">לערוץ היוטיוב של קרקס בראבו</a>
+    </div>
+    <ul class="vids" role="list" data-sc-in data-sc-stagger="60">
+     <li><a class="vcard" href="https://www.youtube.com/watch?v=itvheW3tKSc" target="_blank" rel="noopener" style="--prod:#2A1546" aria-label="צפייה ביוטיוב: קרקס החלומות, חנוכה 2026 (נפתח בלשונית חדשה)"><span class="vcard__art"><img src="assets/p/thumb/2026_hanukkah_circus-of-dreams.webp" alt="" width="600" height="849" loading="lazy"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></span><span class="vcard__meta"><span class="vcard__nm">קרקס החלומות</span><span>חנוכה&nbsp;<span class="num">2026</span></span><span class="vcard__go">לצפייה ביוטיוב ↗</span></span></a></li>
+     <li><a class="vcard" href="https://www.youtube.com/watch?v=Msn5Cos-yp8" target="_blank" rel="noopener" style="--prod:#16260F" aria-label="צפייה ביוטיוב: הרפתקאות היער האבוד, חנוכה 2025 (נפתח בלשונית חדשה)"><span class="vcard__art"><img src="assets/p/thumb/2025_hanukkah_lost-forest-adventures.webp" alt="" width="600" height="849" loading="lazy"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></span><span class="vcard__meta"><span class="vcard__nm">הרפתקאות היער האבוד</span><span>חנוכה&nbsp;<span class="num">2025</span></span><span class="vcard__go">לצפייה ביוטיוב ↗</span></span></a></li>
+     <li><a class="vcard" href="https://www.youtube.com/watch?v=xisdbs4K3rM" target="_blank" rel="noopener" style="--prod:#33200F" aria-label="צפייה ביוטיוב: לילה מטורף במוזיאון, פסח 2024 (נפתח בלשונית חדשה)"><span class="vcard__art"><img src="assets/p/thumb/2024_pesach_crazy-night-museum.webp" alt="" width="600" height="849" loading="lazy"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></span><span class="vcard__meta"><span class="vcard__nm">לילה מטורף במוזיאון</span><span>פסח&nbsp;<span class="num">2024</span></span><span class="vcard__go">לצפייה ביוטיוב ↗</span></span></a></li>
+    </ul>
+   </div>
+
+   <div class="blk" id="offer">
+    <div data-sc-in>
+     <p class="eyebrow">לרכזי ורכזות תרבות</p>
+     <h2 class="sc-display">בראבו מגיע אליכם.<span class="acc">אתם מביאים במה, אנחנו מביאים את הקרקס.</span></h2>
+     <p class="lead" style="margin-top:16px">אמנים, תפאורה, הגברה, תאורה וצוות טכני מגיעים איתנו. עונות: חנוכה, פסח וקיץ&nbsp;<span class="num">2027</span>.</p>
+    </div>
+    <div class="cols">
+     <div data-sc-in>
+      <h3 class="lbl">האולם שלכם</h3>
+      <ul class="spec">
+       <li><span class="k">א׳</span><div><b>המופע מתאים את עצמו לכל גודל אולם ובמה</b><p>מאולמות קטנים ומתנ״סים ועד אולמות של יותר מ־<span class="num">1,100</span> מקומות.</p></div></li>
+       <li><span class="k">ב׳</span><div><b>תקרה של <span class="num">10</span> מ׳ ונקודות תלייה</b><p>מאפשרות את המופע המלא, כולל אקרובטיקה אווירית. באולם נמוך יותר עולה גרסה ללא אקרובטיקה אווירית.</p></div></li>
+       <li><span class="k">ג׳</span><div><b>ביטוח ובטיחות</b><p>אישורי ביטוח וטפסי בטיחות לפי דרישות כל אולם.</p></div></li>
+      </ul>
+      <p class="spec-note">מפרט טכני מלא נשלח לפי בקשה. <a href="https://wa.me/972546303388?text=%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9B%D7%A0%D7%A1%20%D7%A8%D7%9B%D7%96%D7%99%20%D7%94%D7%AA%D7%A8%D7%91%D7%95%D7%AA.%20%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%A4%D7%A8%D7%98%20%D7%94%D7%98%D7%9B%D7%A0%D7%99%20%D7%A9%D7%9C%20%D7%A7%D7%A8%D7%A7%D7%A1%20%D7%91%D7%A8%D7%90%D7%91%D7%95." target="_blank" rel="noopener">לבקשת המפרט בוואטסאפ</a></p>
+     </div>
+     <div class="present" id="present" data-sc-in>
+      <h3>מה אני מציגה לרשות?</h3>
+      <ul>
+       <li>מעל <span class="num">1,000,000</span> צופים ב־<span class="num">12</span> שנה, מעל <span class="num">1,000</span> הופעות, על הבמות מאז <span class="num">2014</span>.</li>
+       <li>מה אומרים עלינו: סגן ראש העיר פתח תקווה, צדוק בן משה, כפי שצוטט ב־<bdi dir="ltr">BE106</bdi>: "מופע וירטואוזי וססגוני ברמה בינלאומית", ועוד ציטוטים ממעריב. <a href="#press" class="inl">לכל הציטוטים</a></li>
+       <li>ביטוח ובטיחות לפי דרישות כל אולם.</li>
+       <li>היכלי תרבות ואולמות שכבר אירחו אותנו. <a href="#offer-halls" class="inl">לרשימת האולמות</a></li>
+      </ul>
+     </div>
+    </div>
+    <div style="margin-top:40px" data-sc-in>
+     <h3 class="lbl">שלוש דרכים לעבוד איתנו</h3>
+     <div class="routes">
+      <article class="route"><span class="n num">1</span><h3>אנחנו מפיקים, אתם מארחים</h3><p>אנחנו שוכרים את האולם, מפרסמים ומוכרים כרטיסים. אתם מקבלים מופע חג בהיכל שלכם, בלי סיכון במכירת הכרטיסים.</p></article>
+      <article class="route"><span class="n num">2</span><h3>שותפות על הקהל</h3><p>אתם מעמידים את האולם ומפרסמים לתושבים בערוצים שלכם, ואנחנו מביאים את המופע. ההכנסות מתחלקות לפי מפתח שנקבע מראש.</p></article>
+      <article class="route"><span class="n num">3</span><h3>מופע סגור בשבילכם</h3><p>אתם קונים את המופע ומחליטים למי הוא מיועד: לתושבים, לעובדים או לאירוע החג של היישוב.</p></article>
+     </div>
+    </div>
+    <div class="halls" id="offer-halls" style="margin-top:40px" data-sc-in>
+     <h3 class="lbl">חלק מהאולמות שאירחו אותנו</h3>
+     <ul>
+      <li>אודיטוריום סמולרש, אוניברסיטת תל אביב</li><li>היכל התרבות ראשון לציון</li><li>היכל התרבות פתח תקווה</li><li>היכל התרבות נתניה</li><li>אודיטוריום חיפה</li><li>היכל התרבות כרמיאל</li><li>המשכן לאמנויות הבמה אשדוד</li><li>תיאטרון ירושלים, אולם שרובר</li><li>היכל התרבות מודיעין</li>
+     </ul>
+     <p class="after">הופענו גם בהיכלי תרבות ובאולמות נוספים ברחבי הארץ, מהצפון ועד באר שבע.</p>
+    </div>
+    <div class="desk__ctas"><a class="btn btn--dark" href="#contact">לשריון תאריך</a><a class="tlink" href="tel:+972546303388">או בטלפון: <span class="num">054-6303388</span></a></div>
+   </div>
+
+   <div class="blk" id="faq">
+    <div data-sc-in>
+     <h2 class="sc-display">שאלות שרכזים ורכזות שואלים אותנו</h2>
+     <p class="phone-line" style="margin-top:12px">ואם השאלה שלכם לא כאן, נשמח לענות בטלפון: <a href="tel:+972546303388"><span class="num">054-6303388</span></a></p>
+    </div>
+    <div class="faq">
+     <details><summary>מה אני מציגה לרשות?</summary><div class="body"><ul>
+      <li>מעל <span class="num">1,000,000</span> צופים ב־<span class="num">12</span> שנה, מעל <span class="num">1,000</span> הופעות, על הבמות מאז <span class="num">2014</span>.</li>
+      <li>מה אומרים עלינו: סגן ראש העיר פתח תקווה, צדוק בן משה, כפי שצוטט ב־<bdi dir="ltr">BE106</bdi>: "מופע וירטואוזי וססגוני ברמה בינלאומית", ועוד ציטוטים ממעריב. <a href="#press" class="inl">לכל הציטוטים</a></li>
+      <li>ביטוח ובטיחות לפי דרישות כל אולם.</li>
+      <li>היכלי תרבות ואולמות שכבר אירחו אותנו. <a href="#offer-halls" class="inl">לרשימת האולמות</a></li>
+     </ul></div></details>
+     <details><summary>המופע יתאים לאולם שלנו?</summary><div class="body"><p>כן. המופע מתאים את עצמו לכל גודל אולם ובמה, מאולמות קטנים ומתנ״סים ועד אולמות של יותר מ־<span class="num">1,100</span> מקומות. באולם עם תקרה גבוהה ונקודות תלייה עולה המופע המלא עם אקרובטיקה אווירית, ובאולם נמוך יותר עולה גרסה ללא אקרובטיקה אווירית.</p></div></details>
+     <details><summary>מה צריך מהאולם?</summary><div class="body"><p>המופע מתאים את עצמו לכל גודל אולם ובמה. מהאולם צריך במה, חשמל, חדרי הלבשה וסדרנות לפי הנהלים שלכם. מופע הכולל אקרובטיקה אווירית דורש נקודות תלייה בתקרת האולם וגובה תקרה של <span class="num">10</span> מ׳ לפחות. באולם נמוך יותר מעלים גרסה של המופע ללא אקרובטיקה אווירית. כך המופע מתאים גם לאולמות קטנים ולמתנ״סים. ביטוח ובטיחות לפי דרישות כל אולם. מפרט טכני מלא נשלח לפי בקשה: <a class="inl" href="https://wa.me/972546303388?text=%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9B%D7%A0%D7%A1%20%D7%A8%D7%9B%D7%96%D7%99%20%D7%94%D7%AA%D7%A8%D7%91%D7%95%D7%AA.%20%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%A4%D7%A8%D7%98%20%D7%94%D7%98%D7%9B%D7%A0%D7%99%20%D7%A9%D7%9C%20%D7%A7%D7%A8%D7%A7%D7%A1%20%D7%91%D7%A8%D7%90%D7%91%D7%95." target="_blank" rel="noopener">לבקשת המפרט בוואטסאפ</a>.</p></div></details>
+     <details><summary>מה אתם מביאים?</summary><div class="body"><p>אנחנו מביאים את אמני הקרקס, המנחה, התפאורה, ההגברה, התאורה והצוות הטכני שמקים, מפעיל ומפרק.</p></div></details>
+     <details><summary>כמה זמן נמשך המופע, וכמה הופעות אפשר לקיים ביום?</summary><div class="body"><p><span class="num">75</span> דקות ללא הפסקה. אפשר לקיים עד <span class="num">3</span> הופעות ביום באותו אולם, למשל בבוקר, בצהריים ואחר הצהריים.</p></div></details>
+     <details><summary>לאילו גילאים המופע מתאים?</summary><div class="body"><p>גילאי <span class="num">3–12</span> וכל המשפחה. בהופעות הפתוחות לקהל נדרש כרטיס לכל צופה, בכל גיל.</p></div></details>
+     <details><summary>מה עם ביטוח ובטיחות?</summary><div class="body"><p>אנחנו מגישים לאולם אישור קיום ביטוחים, ממלאים את טפסי הבטיחות שלו ומביאים אישור מהנדס בטיחות כשנדרש. הכול לפי דרישות האולם.</p></div></details>
+     <details><summary>מתי אפשר להזמין, וכמה זה עולה?</summary><div class="body"><p>אנחנו מתאמים הופעות לחנוכה, לפסח ולקיץ <span class="num">2027</span>. העלות תלויה במסלול ובמספר ההופעות, ונשמח לפרט בשיחה.</p></div></details>
+    </div>
+   </div>
+
+  </div>
+ </section>
+
+ <!-- 8 · CLOSE: the booking ticket. reveal + the form, holds -->
+ <section class="close" id="contact" data-sc-act="flow" aria-labelledby="h-contact">
+  <div class="sc-wrap close__grid">
+   <div data-sc-in>
+    <h2 class="sc-display" id="h-contact">בואו נשריין תאריך</h2>
+    <p class="lead" style="margin-top:14px">ספרו לנו על היישוב, האולם והמועד, ונחזור אליכם עם הצעה.</p>
+    <div class="idcard">
+     <span class="who">ישראל אדם</span>
+     <span class="role">מנכ״ל קרקס בראבו</span>
+     <a class="tel" href="tel:+972546303388"><span class="num">054-6303388</span></a>
+     <a href="https://www.circusbravo.co.il" target="_blank" rel="noopener"><span class="num">www.circusbravo.co.il</span></a>
+    </div>
+    <div class="close__ctas"><a class="btn btn--ghost" href="https://wa.me/972546303388?text=%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9B%D7%A0%D7%A1%20%D7%A8%D7%9B%D7%96%D7%99%20%D7%94%D7%AA%D7%A8%D7%91%D7%95%D7%AA.%20%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%94%D7%95%D7%A4%D7%A2%D7%94%20%D7%A9%D7%9C%20%D7%A7%D7%A8%D7%A7%D7%A1%20%D7%91%D7%A8%D7%90%D7%91%D7%95." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>וואטסאפ ישיר</a></div>
+   </div>
+   <div data-sc-reveal="up" data-sc-reveal-at="0.05 0.32">
+    <div class="ticket">
+     <div class="ticket__head"><img src="assets/fx/logo-cream.svg" alt="קרקס בראבו" width="900" height="198"><span>לשריון תאריך</span></div>
+     <form class="book" id="book" novalidate>
+      <p class="fnote"><span class="req">*</span> שדה חובה</p>
+      <div class="row2">
+       <div class="fld"><label for="f-name">שם מלא <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-required="true" aria-describedby="f-name-e"><span class="err" id="f-name-e" hidden>חסר לנו שם כדי לחזור אליכם.</span></div>
+       <div class="fld"><label for="f-org">רשות, יישוב או מתנ״ס <span class="req">*</span></label><input id="f-org" name="org" autocomplete="organization" required aria-required="true" aria-describedby="f-org-e"><span class="err" id="f-org-e" hidden>חסרים לנו רשות או יישוב כדי לחזור אליכם.</span></div>
+      </div>
+      <div class="row2">
+       <div class="fld"><label for="f-phone">טלפון <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required aria-required="true" aria-describedby="f-phone-e"><span class="err" id="f-phone-e" hidden>צריך מספר טלפון תקין כדי שנוכל לחזור אליכם.</span></div>
+       <div class="fld"><label for="f-email">מייל (לא חובה)</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
+      </div>
+      <div class="row2">
+       <div class="fld"><label for="f-hall">שם האולם (לא חובה)</label><input id="f-hall" name="hall" autocomplete="off"></div>
+       <div class="fld"><label for="f-date">תאריך משוער (לא חובה)</label><input id="f-date" name="date" autocomplete="off" placeholder="למשל: אמצע יולי 2027"></div>
+      </div>
+      <fieldset class="fld">
+       <legend>עונה מבוקשת</legend>
+       <div class="chips">
+        <label class="chip"><input type="radio" name="season" value="קיץ 2027" checked><span>קיץ&nbsp;<span class="num">2027</span></span></label>
+        <label class="chip"><input type="radio" name="season" value="חנוכה"><span>חנוכה</span></label>
+        <label class="chip"><input type="radio" name="season" value="פסח"><span>פסח</span></label>
+        <label class="chip"><input type="radio" name="season" value="מועד אחר"><span>מועד אחר</span></label>
+       </div>
+      </fieldset>
+      <button class="btn btn--dark" type="submit">שליחה בוואטסאפ</button>
+      <p class="fnote">הכפתור פותח הודעת וואטסאפ עם הפרטים שמילאתם, ישירות לנייד של ישראל אדם. נשאר רק לשלוח.</p>
+      <p class="fdone" role="status" hidden>ההודעה מוכנה בוואטסאפ. אם הוואטסאפ לא נפתח, התקשרו ל־<a href="tel:+972546303388"><span class="num">054-6303388</span></a>.</p>
+     </form>
+    </div>
+   </div>
+  </div>
+  <footer class="foot">
+   <div class="sc-wrap">
+    <p class="sign">נתראה בנאמבר הבא. <b>בראבו!</b></p>
+    <a href="#top" aria-label="קרקס בראבו, לראש הדף"><img class="flogo" src="assets/fx/logo-cream.svg" alt="קרקס בראבו" width="900" height="198" loading="lazy"></a>
+    <p class="tag">קרקס תיאטרלי לכל המשפחה · כל שנה עולם חדש · מאז <span class="num">2014</span></p>
+    <div class="soc">
+     <a href="https://www.instagram.com/circusbravo/" target="_blank" rel="noopener" aria-label="קרקס בראבו באינסטגרם"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.4.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.4.1-4 .1s-3 0-4-.1C5.3 20 4 18.7 3.9 16c-.1-1-.1-1.4-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1 0 1.3-.1 4-.1zM12 2c-2.7 0-3.1 0-4.1.1C4.3 2.3 2.3 4.3 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg></a>
+     <a href="https://www.tiktok.com/@circusbravo" target="_blank" rel="noopener" aria-label="קרקס בראבו בטיקטוק"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2-2.8V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.5 7.5 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg></a>
+     <a href="https://www.youtube.com/channel/UCKDVlRiAzlk0ID_VENA0Clg" target="_blank" rel="noopener" aria-label="קרקס בראבו ביוטיוב"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15V9l5.8 3z"/></svg></a>
+    </div>
+    <nav class="fnav" aria-label="ניווט תחתון"><a href="#gate">קרקס החלומות</a><a href="#world">עולם בראבו</a><a href="#videos">סרטונים</a><a href="#offer">לרכזי ורכזות תרבות</a><a href="#press">אמרו עלינו</a><a href="#faq">שאלות נפוצות</a><a href="#contact">צרו קשר</a></nav>
+    <p class="contact-line"><span>ישראל אדם, מנכ״ל</span><a href="tel:+972546303388"><span class="num">054-6303388</span></a><a href="https://wa.me/972546303388?text=%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9B%D7%A0%D7%A1%20%D7%A8%D7%9B%D7%96%D7%99%20%D7%94%D7%AA%D7%A8%D7%91%D7%95%D7%AA.%20%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%94%D7%95%D7%A4%D7%A2%D7%94%20%D7%A9%D7%9C%20%D7%A7%D7%A8%D7%A7%D7%A1%20%D7%91%D7%A8%D7%90%D7%91%D7%95." target="_blank" rel="noopener">וואטסאפ</a><a href="https://www.circusbravo.co.il" target="_blank" rel="noopener"><span class="num">www.circusbravo.co.il</span></a></p>
+    <div class="legal"><span>© א.א בראבו גרופ בע״מ</span><span>צילומי המופע: <bdi dir="ltr">Alena Circus Photo</bdi></span></div>
+   </div>
+  </footer>
+ </section>
+</main>
+
+<!-- ===================== WORLD OF BRAVO (full page) ===================== -->
+<main id="world" data-page="world" hidden data-title="עולם בראבו | כל ההפקות מבית קרקס בראבו">
+ <section class="wpage" aria-labelledby="h-worldp">
+  <div class="sc-wrap">
+   <p class="eyebrow">כל שנה עולם חדש · מאז&nbsp;<span class="num">2014</span></p>
+   <h1 class="sc-display" id="h-worldp" tabindex="-1">עולם בראבו</h1>
+   <p class="lead">כל ההפקות מבית בראבו, מהחדש לישן. לחצו על הפקה כדי לראות את הפוסטר בגדול.</p>
+   <div class="wgrid" id="wgrid" role="list" aria-label="הפקות קרקס בראבו"></div>
+  </div>
+  <div class="pfoot">
+   <div class="sc-wrap">
+    <h2 class="sc-display">העולם הבא יכול לעלות אצלכם</h2>
+    <div class="ctas"><a class="btn" href="#contact">לשריון תאריך</a><a class="btn btn--ghost" href="#gate">לקרקס החלומות</a></div>
+    <p class="yt"><span>צפו ביוטיוב:</span><a href="https://www.youtube.com/watch?v=Msn5Cos-yp8" target="_blank" rel="noopener">הרפתקאות היער האבוד · חנוכה <span class="num">2025</span></a><a href="https://www.youtube.com/watch?v=xisdbs4K3rM" target="_blank" rel="noopener">לילה מטורף במוזיאון · פסח <span class="num">2024</span></a></p>
+   </div>
+  </div>
+  <div class="wfoot">
+   <div class="sc-wrap">
+    <p class="contact-line"><span>ישראל אדם, מנכ״ל</span><a href="tel:+972546303388"><span class="num">054-6303388</span></a><a href="#contact">לשריון תאריך</a></p>
+    <div class="legal"><span>© א.א בראבו גרופ בע״מ</span><span>צילומי המופע: <bdi dir="ltr">Alena Circus Photo</bdi></span></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<dialog class="lb" id="lb" aria-label="תצוגה מוגדלת">
+ <div class="lb__in">
+  <div class="lb__top"><span id="lb-count" aria-live="polite"></span><button class="lbb" type="button" id="lb-x" aria-label="סגירה">×</button></div>
+  <div class="lb__stage" id="lb-stage">
+   <img class="lb__img" id="lb-img" alt="">
+   <button class="lbb lb__prev" type="button" id="lb-prev" aria-label="ההפקה הקודמת (חדשה יותר)">→</button>
+   <button class="lbb lb__next" type="button" id="lb-next" aria-label="ההפקה הבאה (ישנה יותר)">←</button>
+  </div>
+  <p class="lb__cap" id="lb-cap"></p>
+ </div>
+</dialog>
+
+<script src="scrollcraft.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
