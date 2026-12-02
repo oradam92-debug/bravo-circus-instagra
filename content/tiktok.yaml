@@ -1129,3 +1129,12 @@ posts:
   approved: true
   buffer_id: null
   status: pending
+- id: meet-cast-ahinoam
+  date: '2026-12-08'
+  time: '21:30'
+  media: incoming/2026-12-02_meet-cast-ahinoam.mp4
+  caption: 'נוצה אחת, אלומת אור אחת, ומי שמובילה אותנו לאורך כל המופע 🤍 הכירו את אחינועם, מנחת קרקס החלומות. מה הרגע הכי שקט ויפה שזכור לכם מהופעה כלשהי? 👇 תמונה: Alena Circus Photo · כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #הכירואתהלהקה #חנוכה2026'
+  ai: false
+  approved: true
+  buffer_id: null
+  status: pending
