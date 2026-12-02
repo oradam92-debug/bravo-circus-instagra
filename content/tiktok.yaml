@@ -1092,3 +1092,22 @@ posts:
   approved: true
   status: pending
   cover_group: r23-one-frame-3-details
+- id: trend-hanukkah-table
+  date: '2026-12-04'
+  time: '11:00'
+  media: incoming/2026-12-02_trend-hanukkah-table.mp4
+  caption: 'כל אחד מביא משהו לשולחן החנוכה 🕎 אצלנו: 3 כדורים, פרצופים מצחיקים, סיבובים על חבל, נחיתה על הרגליים (בדרך כלל) – ושיר לכל המשפחה. ומה אתם מביאים לשולחן השנה – סופגניות, לביבות או משהו אחר? 👇 צילום אמיתי מהמופע · תמונת הפתיחה: Alena Circus Photo. כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #שולחןחנוכה'
+  ai: false
+  approved: false
+  buffer_id: null
+  status: pending
+  hold_reason: ממתין לאישור ישראל שאחינועם שרה במופע (השורה "ושיר לכל המשפחה")
+- id: trend-4-wishes
+  date: '2026-12-05'
+  time: '21:30'
+  media: incoming/2026-12-02_trend-4-wishes-tiktok.mp4
+  caption: '4 משאלות לחנוכה – ואחת מהן לא צריכה במה 💛 ואיזו משאלה שלכם הייתה נכנסת לרשימה? 👇 (הסביבון בפתיחה – תלת-מימד, כל השאר צילום אמיתי מהמופע) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #משאלות #חנוכה2026'
+  ai: false
+  approved: true
+  buffer_id: null
+  status: pending
