@@ -843,9 +843,11 @@ posts:
   caption: 'נר 2 של חנוכה 🕎 עפים באוויר – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+  buffer_id: 6b109665b5555591eda1ae96
+  scheduled_for: 2026-12-05 19:30
 - id: candle-3
   date: '2026-12-06'
   time: '19:30'
@@ -1109,8 +1111,9 @@ posts:
   caption: '4 משאלות לחנוכה – ואחת מהן לא צריכה במה 💛 ואיזו משאלה שלכם הייתה נכנסת לרשימה? 👇 (הסביבון בפתיחה – תלת-מימד, כל השאר צילום אמיתי מהמופע) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #משאלות #חנוכה2026'
   ai: false
   approved: true
-  buffer_id: null
-  status: pending
+  buffer_id: 6b1096669a59a87abb2ec33d
+  status: scheduled
+  scheduled_for: 2026-12-05 21:30
 - id: meet-cast-straps
   date: '2026-12-03'
   time: '16:30'
@@ -1118,8 +1121,9 @@ posts:
   caption: 'רגע אחד באוויר. אור אחד. בלי מילים 🤍 הכירו את האקרובטית ברצועות – צילום אמיתי מהמופע, בהילוך איטי. מה עובר לכם בלב כשמישהי תלויה ככה מעל הבמה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #הכירואתהלהקה #חנוכה2026'
   ai: false
   approved: true
-  buffer_id: null
-  status: pending
+  buffer_id: 6b10966337ad1221ca06c1dd
+  status: scheduled
+  scheduled_for: 2026-12-03 16:30
 - id: meet-cast-net
   date: '2026-12-06'
   time: '21:30'
