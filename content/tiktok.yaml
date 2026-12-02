@@ -1111,3 +1111,12 @@ posts:
   approved: true
   buffer_id: null
   status: pending
+- id: meet-cast-straps
+  date: '2026-12-03'
+  time: '16:30'
+  media: incoming/2026-12-02_meet-cast-straps.mp4
+  caption: 'רגע אחד באוויר. אור אחד. בלי מילים 🤍 הכירו את האקרובטית ברצועות – צילום אמיתי מהמופע, בהילוך איטי. מה עובר לכם בלב כשמישהי תלויה ככה מעל הבמה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #הכירואתהלהקה #חנוכה2026'
+  ai: false
+  approved: true
+  buffer_id: null
+  status: pending
