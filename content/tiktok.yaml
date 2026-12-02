@@ -1120,3 +1120,12 @@ posts:
   approved: true
   buffer_id: null
   status: pending
+- id: meet-cast-net
+  date: '2026-12-06'
+  time: '21:30'
+  media: incoming/2026-12-02_meet-cast-net.mp4
+  caption: 'בלי מהירות, בלי רעש – רק רשת, אור סגול ומישהי שמרחפת בתוכה 🤍 הכירו את האקרובטית ברשת – צילום אמיתי מהמופע, בהילוך איטי. מה הדבר הכי עדין שראיתם פעם על במה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #הכירואתהלהקה #חנוכה2026'
+  ai: false
+  approved: true
+  buffer_id: null
+  status: pending
