@@ -789,9 +789,11 @@ posts:
   caption: 'מה זה? 🤔 כתבו את הניחוש שלכם לפני החשיפה 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי – פורמט "מה זה?"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+  buffer_id: 6b1030bb3597381af156d556
+  scheduled_for: 2026-12-05 13:00
 - id: guess-socks
   date: '2026-12-07'
   time: '13:00'
