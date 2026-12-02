@@ -511,9 +511,11 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 <script>
 {
 'use strict';
-/* Where form submissions go. Empty = no server yet: the form prepares a WhatsApp message instead,
-   and never shows "קיבלנו" unless a real server answered OK. */
-const FORM_ENDPOINT = '';
+/* Every inquiry goes to WhatsApp AND to email.
+   LEAD_EMAIL: the inbox that receives inquiries, sent through FormSubmit (formsubmit.co).
+   The first inquiry triggers a one-time activation email from FormSubmit to that inbox: click it once.
+   Until LEAD_EMAIL is set, only WhatsApp is used, and "קיבלנו" is never shown without a confirmed send. */
+const LEAD_EMAIL = '';
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone = () => innerWidth <= 820;
@@ -651,7 +653,7 @@ $('#vframe').addEventListener('click', function () {
 
 /* ---------- form ---------- */
 const form = $('#form');
-$('#note').textContent = FORM_ENDPOINT ? '' : 'הפרטים יגיעו אלינו בוואטסאפ: בלחיצה נפתחת הודעה מוכנה, ואתם שולחים.';
+$('#note').textContent = LEAD_EMAIL ? 'הפרטים נשלחים אלינו במייל, ובמקביל נפתחת הודעת וואטסאפ מוכנה.' : 'הפרטים יגיעו אלינו בוואטסאפ: בלחיצה נפתחת הודעה מוכנה, ואתם שולחים.';
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
   const f = form, err = $('#err');
@@ -659,22 +661,30 @@ form.addEventListener('submit', async ev => {
   if (need.length) { err.textContent = 'כדי שנחזור אליכם, מלאו שם מלא, רשות או ארגון וטלפון.'; f[need[0]].focus(); return; }
   err.textContent = '';
   const data = { name: f.name.value.trim(), org: f.org.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), when: f.when.value.trim(), area: f.area.value.trim() };
-  if (FORM_ENDPOINT) {
-    const btn = $('#send'); btn.disabled = true;
-    try {
-      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      if (!r.ok) throw new Error(r.status);
-      $('#ok').hidden = false; f.reset(); $('#ok').focus && $('#ok').focus();
-    } catch (x) { err.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב, או לכתוב לנו בוואטסאפ.'; $('#waGo').hidden = false; }
-    btn.disabled = false; return;
-  }
   const lines = ['היי, ראיתי אתכם בכנס ואשמח להצעה ותוכנית העמדה.', 'שם: ' + data.name, 'רשות/ארגון: ' + data.org, 'טלפון: ' + data.tel];
   if (data.email) lines.push('אימייל: ' + data.email);
   if (data.when) lines.push('מועד: ' + data.when);
   if (data.area) lines.push('שטח: ' + data.area);
+  // 1. WhatsApp first, inside the click, so the browser does not block the new tab
   const url = 'https://wa.me/972502668089?text=' + encodeURIComponent(lines.join('\n'));
   let win = null; try { win = window.open(url, '_blank', 'noopener'); } catch (x) {}
-  const go = $('#waGo'); go.href = url; go.hidden = false; if (!win) go.focus();
+  const go = $('#waGo'); go.href = url; go.hidden = false;
+  // 2. Email, when an inbox is set. "קיבלנו" only after the service confirms.
+  if (!LEAD_EMAIL) { if (!win) go.focus(); return; }
+  const btn = $('#send'); btn.disabled = true;
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(LEAD_EMAIL), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ _subject: 'פנייה חדשה מאתר WIPARK: ' + data.org, _template: 'table', _captcha: 'false',
+        'שם מלא': data.name, 'רשות / ארגון': data.org, 'טלפון': data.tel, 'אימייל': data.email || '-', 'מועד': data.when || '-', 'שטח': data.area || '-', _replyto: data.email || undefined })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+    $('#ok').hidden = false; f.reset();
+  } catch (x) {
+    err.textContent = 'המייל לא נשלח. הפרטים מוכנים בוואטסאפ, או התקשרו: 050-266-8089.';
+  }
+  btn.disabled = false;
 });
 
 draw();
