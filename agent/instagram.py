@@ -108,7 +108,7 @@ class Instagram:
         return cid
 
     def publish(self, media_urls: list[str], caption: str, ai_generated: bool = False,
-                cover_url: str | None = None) -> str:
+                cover_url: str | None = None, user_tags: list[str] | None = None) -> str:
         """Publish a single image, a reel (single .mp4) or a carousel (2-10 items)."""
         if not media_urls:
             raise InstagramError("no media")
@@ -117,6 +117,11 @@ class Instagram:
             flags["cover_url"] = cover_url  # custom reel cover image (JPG)
         # hidden tags: people tagged on the media itself (visible only on tap), not in the caption
         tags = [c.strip().lstrip("@") for c in os.getenv("IG_USER_TAGS", "").split(",") if c.strip()]
+        # per-post hidden tags from the queue entry (user_tags: [handle, ...]) come first
+        for u in reversed(user_tags or []):
+            u = str(u).strip().lstrip("@")
+            if u and u not in tags:
+                tags.insert(0, u)
         is_video = [u.lower().endswith((".mp4", ".mov")) for u in media_urls]
 
         if len(media_urls) == 1:

@@ -152,7 +152,8 @@ def cmd_publish(cfg: Config, _args) -> None:
             continue
         try:
             cover = f"{cfg.media_base_url}/{p['cover']}" if p.get("cover") else None
-            ig_id = ig.publish(urls, p["caption"], ai_generated=bool(p.get("ai_generated")), cover_url=cover)
+            ig_id = ig.publish(urls, p["caption"], ai_generated=bool(p.get("ai_generated")), cover_url=cover,
+                               user_tags=p.get("user_tags"))
         except InstagramError as e:
             log.error("publish failed for %s: %s", p["date"], e)
             p["last_error"] = str(e)[:300]
