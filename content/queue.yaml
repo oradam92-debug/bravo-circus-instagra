@@ -649,7 +649,11 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #אקרובטיקה'
   approved: true
-  status: scheduled
+  status: published
+  ig_id: '18182708902403591'
+  published_at: 2026-12-02T20:35+02:00
+  story_id: '18131394937975090'
+  fb_id: '2787654658303490'
 - date: '2026-12-03'
   time: '10:00'
   media:
