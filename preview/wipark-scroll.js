@@ -666,142 +666,8 @@ const W_LAYOUT = {
     { k: 'ninja', x: -55, y: 345, w: 270, h: 150 },
     { k: 'logo', x: 0, y: -75, w: 340, h: 640 }] }
 };
-function mountWow(container, opts) {
-  const F = 1000, HC0 = 1000;
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const wowBase = opts.wowBase, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const host = document.createElement('div');
-  host.setAttribute('aria-hidden', 'true');
-  container.appendChild(host);
-  const root = host.attachShadow({ mode: 'open' });
-  root.innerHTML = '<style>' + WOW_CSS + '</style><canvas></canvas><div class="glow"></div>';
-  const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
-  const els = {}, shadows = {};
-  let dirty = true;
-  for (const k of ['ninja', 'double', 'candy', 'logo']) {
-    const d = document.createElement('div'); d.className = 'o' + (k === 'logo' ? ' lg' : '');
-    const im = new Image(); im.decoding = 'async'; im.alt = '';
-    if (k === 'logo') { im.fetchPriority = 'high'; im.src = opts.logoUrl; const w = document.createElement('span'); w.className = 'wp-logo'; w.style.display = 'block'; w.appendChild(im); d.appendChild(w); }
-    else { im.src = wowBase + 'ride-' + k + '.webp'; d.appendChild(im); }
-    root.appendChild(d); els[k] = { d, im };
-    const s = new Image(); s.decoding = 'async'; s.src = wowBase + 'shadow-' + k + '.webp'; shadows[k] = s;
-    s.onload = im.onload = () => { dirty = true; if (RM) draw(0); else kick(); };
-  }
-  let W = 0, H = 0, dpr = 1, L = null, end = null, endPx = 1, unit = 1, items = [], anc = { cx: 0, bottom: 0, top: 0, w: 0 };
-  let pT = 0, p = 0, mx = 0, my = 0, tmx = 0, tmy = 0, hasMouse = false, raf = 0, alive = true, visible = true;
-  const t0 = performance.now();
-  /* the ground: a navy space with soft blue and red light and a sparse, faint field of specks (depth cue, not a plan) */
-  const specks = []; { let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 260; i++) specks.push([r() * 2 - 1, r() * 2 - 1, .5 + r() * 1.2, .05 + r() * .12]); }
-  function cam(pc, tx, ty, hEnd) {
-    const e = ease(pc), m = ease(smooth(.38, 1, pc));
-    return { hc: HC0 - (HC0 - hEnd) * e, cx: tx * m, cy: ty * m, m, yaw: (-5 + (W_YAW_END + 5) * ease(smooth(.2, 1, pc))) * Math.PI / 180 };
-  }
-  function layout() {
-    const r = host.getBoundingClientRect();
-    W = Math.max(1, r.width); H = Math.max(1, r.height);
-    dpr = Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.75);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    const tall = W / H < .9;
-    L = tall ? W_LAYOUT.tall : W_LAYOUT.wide;
-    unit = tall ? W / L.ref[0] : Math.min(W / L.ref[0], H / L.ref[1]);
-    if (tall && H / unit < 700) unit = H / 700; /* short phones: keep the composition inside the screen */
-    const c0 = cam(0, 0, 0, 0);
-    items = L.items.map(o => {
-      const S = F / (HC0 - o.h), sx = o.x * unit / S, sy = o.y * unit / S, cs = Math.cos(-c0.yaw), sn = Math.sin(-c0.yaw);
-      return { k: o.k, h: o.h, x: sx * cs - sy * sn, y: sx * sn + sy * cs, w: o.w * unit / S, asp: W_ASPECT[o.k], s0: S, ph: (o.x * 7 + o.y * 3) % 6.28 };
-    });
-    const lo = L.items.find(o => o.k === 'logo'), lh = lo.w * unit * W_ASPECT.logo;
-    anc = { cx: W / 2 + lo.x * unit, top: H / 2 + lo.y * unit - lh / 2, bottom: H / 2 + lo.y * unit + lh / 2, w: lo.w * unit };
-    const n = items.find(o => o.k === 'ninja');
-    endPx = tall ? L.endW * W : Math.min(L.endW * W, 1.2 * H); /* short landscape screens: the frame must fit the height too */
-    end = { tx: n.x, ty: n.y, h: n.h + F / (endPx / n.w) };
-    for (const o of items) { const e = els[o.k].d; e.style.width = (o.w * o.s0) + 'px'; e.style.zIndex = 10 + Math.round(o.h); }
-    dirty = true;
-  }
-  function frame(now) {
-    raf = 0; if (!alive) return;
-    const t = (now - t0) / 1000;
-    if (!hasMouse || W < 700) { const a = W < 700 ? .3 : .55; tmx = Math.sin(t * .37) * a; tmy = Math.cos(t * .29) * a * .75; }
-    mx += (tmx - mx) * .07; my += (tmy - my) * .07;
-    p += (pT - p) * .16; if (Math.abs(pT - p) < .0004) p = pT;
-    draw(t);
-    if (visible) raf = requestAnimationFrame(frame);
-  }
-  function draw(t) {
-    if (!end) return;
-    const c = cam(clamp(p, 0, 1), end.tx, end.ty, end.h);
-    const hc = c.hc, cx = c.cx + mx * 20 * unit, cy = c.cy + my * 14 * unit;
-    const yaw = c.yaw + mx * 1.6 * Math.PI / 180, cs = Math.cos(yaw), sn = Math.sin(yaw);
-    const lx = .2 - mx * .12, ly = .32 - my * .08;
-    /* the frame's open middle sits a little off the cut-out's centre: pan so it lands centred */
-    const ox = W / 2 + c.m * .075 * endPx, oy = H / 2 + c.m * .03 * endPx;
-    const proj = (x, y, h) => { const s = F / (hc - h), dx = x - cx, dy = y - cy; return [ox + (dx * cs - dy * sn) * s, oy + (dx * sn + dy * cs) * s, s]; };
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const bg = ctx.createRadialGradient(W / 2, H * .45, 0, W / 2, H / 2, Math.hypot(W, H) * .6);
-    bg.addColorStop(0, '#16235A'); bg.addColorStop(.55, '#101A44'); bg.addColorStop(1, '#070B22');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    const sg = F / hc, R = Math.hypot(W, H) / sg;
-    ctx.save(); ctx.translate(ox, oy); ctx.rotate(yaw); ctx.scale(sg, sg); ctx.translate(-cx, -cy);
-    /* light pools on the ground: blue under the park, red to one side */
-    const pool = (x, y, r, col) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(7,11,34,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); };
-    pool(0, 0, 900 * unit, 'rgba(28,94,162,.30)');
-    pool(-520 * unit, -330 * unit, 620 * unit, 'rgba(236,19,50,.16)');
-    pool(560 * unit, 380 * unit, 560 * unit, 'rgba(236,19,50,.10)');
-    ctx.fillStyle = '#C3CAE6';
-    const span = 1400 * unit;
-    for (const [sx, sy, r, a] of specks) { ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(sx * span, sy * span, r / sg, 0, 6.283); ctx.fill(); }
-    ctx.globalAlpha = 1; ctx.restore();
-    for (const o of items) {
-      const bob = RM ? 0 : Math.sin(t * (o.k === 'logo' ? 1.1 : .8) + o.ph) * (o.k === 'logo' ? 10 : 7);
-      const h = o.h + bob + (o.k === 'logo' ? 420 * smooth(0, .42, p) : 0), dist = hc - h;
-      const fade = o.k === 'logo' ? smooth(70, 230, dist) : smooth(30, 120, dist);
-      const el = els[o.k].d;
-      if (fade <= .001) { el.style.opacity = 0; el.style.visibility = 'hidden'; }
-      else {
-        const [sx, sy, s] = proj(o.x, o.y, h);
-        const wpx = o.w * o.s0, hpx = wpx * o.asp;
-        el.style.visibility = 'visible'; el.style.opacity = fade.toFixed(3);
-        el.style.transform = `translate3d(${(sx - wpx / 2).toFixed(1)}px,${(sy - hpx / 2).toFixed(1)}px,0) rotate(${yaw}rad) scale(${(s / o.s0).toFixed(4)})`;
-        if (o.k === 'logo') {
-          const lean = 18 * smooth(.02, .3, p);
-          els.logo.d.firstChild.style.transform = `perspective(${(900 * unit).toFixed(0)}px) rotateX(${(-my * 12 + lean).toFixed(2)}deg) rotateY(${(mx * 16).toFixed(2)}deg) rotateZ(${(-yaw * 57.3 + mx * 2).toFixed(2)}deg)`;
-        }
-      }
-      const sh = shadows[o.k];
-      if (sh.complete && sh.naturalWidth) {
-        const [gx, gy, s] = proj(o.x + h * lx, o.y + h * ly, 0);
-        const spread = 1 + h / 1600, pad = o.k === 'logo' ? 40 / 450 : 48 / W_PADW[o.k];
-        const sw = o.w * (1 + 2 * pad) * s * spread, shh = sw * sh.naturalHeight / sh.naturalWidth;
-        ctx.save(); ctx.translate(gx, gy); ctx.rotate(yaw);
-        ctx.globalAlpha = (o.k === 'logo' ? .5 : clamp(.9 - o.h / 650, .15, .8)) * fade * fade;
-        ctx.drawImage(sh, -sw / 2, -shh / 2, sw, shh); ctx.restore();
-      }
-    }
-    ctx.globalAlpha = 1; dirty = false;
-  }
-  const kick = () => { if (!RM && !raf && alive && visible) raf = requestAnimationFrame(frame); };
-  const onMove = ev => { if (ev.pointerType === 'touch') return; hasMouse = true; tmx = clamp(ev.clientX / innerWidth * 2 - 1, -1, 1); tmy = clamp(ev.clientY / innerHeight * 2 - 1, -1, 1); kick(); };
-  const ro = new ResizeObserver(() => { layout(); if (RM) draw(0); else kick(); if (opts.onLayout) opts.onLayout(); });
-  ro.observe(host);
-  const io = new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; if (visible) kick(); }, { rootMargin: '100px' });
-  io.observe(host);
-  if (!RM) addEventListener('pointermove', onMove, { passive: true });
-  layout(); if (RM) draw(0); else kick();
-  return {
-    logoImg: els.logo.im,
-    anchor: () => anc,
-    update(v) { if (RM) return; pT = clamp(+v || 0, 0, 1); kick(); },
-    jump(v) { if (RM) return; pT = p = clamp(+v || 0, 0, 1); draw((performance.now() - t0) / 1000); },
-    destroy() { alive = false; if (raf) cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener('pointermove', onMove); host.remove(); }
-  };
-}
-
-/* sales video: Ido's cut (no burnt-in captions, no close-up faces). */
 const SALE_VIDEO = 'assets/home/sale-16x9.mp4', SALE_POSTER = 'assets/home/sale-16x9.jpg';
 const HOME_WA = 'היי WIPARK, אשמח לשמוע על הפארק הבא';
-
 const HCSS = LOGO_CSS + `
 .hm{background:var(--deep);color:#fff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hm :focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -818,7 +684,7 @@ const HCSS = LOGO_CSS + `
 .h-act{position:relative}
 .h-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
-.hh-shade{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 80% 70% at 50% 48%,rgba(7,11,34,.35),rgba(7,11,34,.82)),linear-gradient(rgba(7,11,34,.35),rgba(7,11,34,0) 30%,rgba(7,11,34,.5))}
+.hh-shade{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 60% 50% at 50% 45%,rgba(236,19,50,.22),rgba(236,19,50,0) 70%),radial-gradient(ellipse 90% 80% at 50% 40%,#1A2A6A,#101A44 55%,#070B22)}
 .hh-c{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,26px);padding:70px 20px 40px;will-change:transform,opacity}
 .hh-logo{width:min(820px,82vw,calc(62vh * 2.6))}
 .hh-logo img{filter:drop-shadow(0 18px 40px rgba(3,6,24,.6))}
@@ -931,8 +797,6 @@ function homeHtml(A, U, TIX) {
 <main>
 <section class="h-act" id="hHero" aria-labelledby="hH1">
  <div class="h-stage" id="hStage">
-  <img class="hh-bg" id="hhPoster" src="${H}hero-16x9.jpg" alt="" aria-hidden="true">
-  <video class="hh-bg" id="hhVid" muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="hh-shade" id="hhShade"></div>
   <div class="hh-c" id="hhC">
   <span class="wp-logo hh-logo"><img id="hhLogo" src="${logo}" alt="WIPARK" width="900" height="345" fetchpriority="high"></span>
@@ -995,14 +859,12 @@ function setupHome(host) {
   const on = (t, ev, f, o) => { t.addEventListener(ev, f, o); offs.push(() => t.removeEventListener(ev, f, o)); };
 
   /* 1. the opening: the park on video, the real logo over it */
-  const hhC = $('#hhC'), hhVid = $('#hhVid'), hhPoster = $('#hhPoster'), hhShade = $('#hhShade');
+  const hhC = $('#hhC'), hhShade = $('#hhShade');
   let hmode = '';
   const pickHero = () => {
     const m = innerWidth / innerHeight < .9 ? '9x16' : '16x9'; if (m === hmode) return; hmode = m;
-    hhPoster.src = HB + 'hero-' + m + '.jpg';
-    if (!RM) { hhVid.src = HB + 'hero-' + m + '.mp4'; hhVid.play().then(() => { hhPoster.style.opacity = 0; }).catch(() => {}); }
+
   };
-  pickHero();
   const place = () => {};
   animateLogo($('#hhLogo'), { delay: 150 });
   let lastW = 0, lastH = 0;
@@ -1064,7 +926,6 @@ function setupHome(host) {
       const e = ease(seg(a, 0, .5));
       hhC.style.transform = 'translateY(' + (-14 * e).toFixed(2) + 'vh) scale(' + (1 - .3 * e).toFixed(3) + ')';
       const c = seg(a, .3, .5); hhC.style.opacity = 1 - c; hhC.style.visibility = c >= 1 ? 'hidden' : '';
-      hhVid.style.transform = hhPoster.style.transform = 'scale(' + (1 + .1 * a).toFixed(3) + ')';
       hhShade.style.opacity = .85 + .15 * seg(a, .3, .7);
       const tI = ease(seg(a, .45, .75));
       ttl.style.opacity = tI; ttl.style.transform = 'translateY(calc(-50% + ' + (34 * (1 - tI)).toFixed(1) + 'px))';
@@ -1084,7 +945,7 @@ function setupHome(host) {
     }
   };
   let raf = 0; const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
-  let rt = 0; const onR = () => { size(); render(); clearTimeout(rt); rt = setTimeout(() => { pickHero(); if (near) pickLoop(); }, 200); };
+  let rt = 0; const onR = () => { size(); render(); clearTimeout(rt); rt = setTimeout(() => { if (near) pickLoop(); }, 200); };
   size(); render();
   on(window, 'scroll', onS, { passive: true }); on(window, 'resize', onR);
   host._off = () => { offs.forEach(f => f()); ioNear.disconnect(); ioView.disconnect(); ioActs.disconnect(); };
