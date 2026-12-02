@@ -156,14 +156,14 @@ def place(layer_list, im, cx, y):
 GOLD_TXT = ((255, 238, 180), (214, 160, 60))
 SOFT_TXT = ((240, 226, 200), (210, 190, 150))
 top_small = text_rgba('הכירו את הלהקה', 52, SOFT_TXT, glow=0)
-def fit(txt, sz, maxw=780):
+def fit(txt, sz, maxw=690):  # centered: 540±345 stays inside TikTok-safe x 84–902
     while font(sz).getlength(txt, direction='rtl', language='he') > maxw: sz -= 2
     return sz
 title = text_rgba(CFG['title'], fit(CFG['title'], 138), GOLD_TXT, glow=18)
 sub = text_rgba(CFG['sub'], 50, SOFT_TXT) if CFG['sub'] else None
 credit = text_rgba(CFG['credit'], 30, ((225, 225, 225), (200, 200, 200))) if CFG['credit'] else None
 logo = Image.open('/tmp/emo/logo_key.png')
-logo = logo.resize((800, int(logo.height * 800 / logo.width)), Image.LANCZOS)
+logo = logo.resize((690, int(logo.height * 690 / logo.width)), Image.LANCZOS)
 house = text_rgba('מבית בראבו', 54, SOFT_TXT)
 hanuka = text_rgba('חנוכה 2026', 92, GOLD_TXT, glow=16)
 
