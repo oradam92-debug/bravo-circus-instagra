@@ -8,6 +8,7 @@
 if (customElements.get('wipark-scroll')) return;
 
 const LEAD_EMAIL = 'bravo@bravo-group.co.il';
+const W3F_KEY = '98db2cf3-f572-4fec-94e0-1de9d41a7d80'; /* Web3Forms public access key, mail goes to LEAD_EMAIL */
 const PHONE_INTL = '972502668089';
 const SCRIPT_BASE = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
 const WA_TEXT = 'היי, ראיתי אתכם בכנס ואשמח להצעה ותוכנית העמדה. אני מ־___ (רשות), ואנחנו מתכננים אירוע ל־___ (חג/תאריך).';
@@ -631,10 +632,10 @@ function setupKaytana(host) {
     const d = { first: f.first.value.trim(), last: f.last.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), camp: f.camp.value.trim(), count: f.count.value.trim(), details: f.details.value.trim() };
     const btn = $('#send'); btn.disabled = true;
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(LEAD_EMAIL), {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'הרשמת קייטנה מאתר WIPARK: ' + d.camp, _template: 'table', _captcha: 'false',
-          'שם פרטי': d.first, 'שם משפחה': d.last, 'טלפון': d.tel, 'אימייל': d.email || '-', 'שם הקייטנה': d.camp, 'כמות משתתפים מוערכת': d.count, 'פרטי הפנייה': d.details || '-', _replyto: d.email || undefined })
+        body: JSON.stringify({ access_key: W3F_KEY, from_name: 'אתר WIPARK', subject: 'הרשמת קייטנה מאתר WIPARK: ' + d.camp,
+          'שם פרטי': d.first, 'שם משפחה': d.last, 'טלפון': d.tel, 'אימייל': d.email || '-', 'שם הקייטנה': d.camp, 'כמות משתתפים מוערכת': d.count, 'פרטי הפנייה': d.details || '-', replyto: d.email || undefined })
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
@@ -873,10 +874,10 @@ class WiparkScroll extends HTMLElement {
       if (!LEAD_EMAIL) { if (!win) go.focus(); return; }
       const btn = $('#send'); btn.disabled = true;
       try {
-        const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(LEAD_EMAIL), {
+        const r = await fetch('https://api.web3forms.com/submit', {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: 'פנייה חדשה מאתר WIPARK: ' + data.org, _template: 'table', _captcha: 'false',
-            'שם מלא': data.name, 'רשות / ארגון': data.org, 'טלפון': data.tel, 'אימייל': data.email || '-', 'מועד': data.when || '-', 'שטח': data.area || '-', _replyto: data.email || undefined })
+          body: JSON.stringify({ access_key: W3F_KEY, from_name: 'אתר WIPARK', subject: 'פנייה חדשה מאתר WIPARK: ' + data.org,
+            'שם מלא': data.name, 'רשות / ארגון': data.org, 'טלפון': data.tel, 'אימייל': data.email || '-', 'מועד': data.when || '-', 'שטח': data.area || '-', replyto: data.email || undefined })
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
