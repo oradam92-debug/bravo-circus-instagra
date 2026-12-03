@@ -16,7 +16,10 @@ ap.add_argument("--samples", type=int, default=128)
 ap.add_argument("--frames", type=int, default=1)
 ap.add_argument("--lit", type=int, default=8, help="כמה נרות דולקים (חוץ מהשמש), מימין לשמאל")
 ap.add_argument("--ignite", type=int, default=0, help="פריים שבו נדלק הנר החדש (נר מספר --lit); 0 = כולם דולקים מההתחלה")
-ap.add_argument("--cam", default="dolly", choices=["dolly", "opener"], help="opener = דחיפה קצרה פנימה לפתיח של פרק נרות")
+ap.add_argument("--cam", default="dolly", choices=["dolly", "opener", "macro"],
+                help="opener = דחיפה קצרה פנימה לפתיח של פרק נרות; macro = מאקרו על הנר הראשון, השמש בבוקה מאחור, דחיפה אל תוך הלהבה (נר ראשון 3.12)")
+ap.add_argument("--range", type=int, nargs=2, metavar=("FIRST", "LAST"), help="לרנדר רק פריימים FIRST..LAST (להמשך רינדור שנקטע / חלוקה למנות); בלי קידוד MP4")
+ap.add_argument("--push-start", type=int, default=30, help="macro: פריים שבו מתחילה הדחיפה אל הלהבה")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 random.seed(7)
 
@@ -135,7 +138,8 @@ for i, (x, z) in enumerate(cups):
     h = 0.13 + random.uniform(-0.004, 0.004)
     bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.0105, depth=h, location=(x, 0, z + h / 2)); c = obj(bpy.context.object, M_WAX)
     # טפטוף שעווה קטן – אי-סדירות שעושה את זה אמיתי
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.004, location=(x + 0.009, 0.004, z + h - random.uniform(0.01, 0.04))); obj(bpy.context.object, M_WAX)
+    # במאקרו הטפטוף פונה למצלמה ונראה כמו חור כהה בנר (רוני, נר ראשון 3.12) – מעבירים אותו לצד האחורי
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.004, location=(x + (-0.009 if a.cam == "macro" else 0.009), 0.004, z + h - random.uniform(0.01, 0.04))); obj(bpy.context.object, M_WAX)
     bpy.context.object.scale.z = 2.2
     bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.0012, depth=0.012, location=(x, 0, z + h + 0.005)); obj(bpy.context.object, M_WICK)
     if i in lit:
@@ -192,8 +196,23 @@ bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam
 cam.data.lens = 45; cam.data.sensor_width = 36
 cam.data.dof.use_dof = True; cam.data.dof.focus_object = tgt; cam.data.dof.aperture_fstop = 2.0
 tr = cam.constraints.new("TRACK_TO"); tr.target = tgt
+if a.cam == "macro":
+    # הנר הראשון = הקיצוני מימין (x חיובי). המצלמה מימין-קדימה, כך שהשמש יושבת מאחוריו בעומק, מטושטשת
+    fx, fz = xs[order[0]], cups[order[0]][1] + 0.144
+    tgt.location = (fx - 0.03, 0, fz - 0.01)
+    cam.data.lens = 60; cam.data.dof.aperture_fstop = 1.8
 for fr in range(1, a.frames + 1):
     p = (fr - 1) / max(1, a.frames - 1)
+    if a.cam == "macro":
+        q = min(1.0, max(0.0, (fr - a.push_start) / max(1, a.frames - a.push_start)))
+        e = q ** 2.2  # דחיפה שמאיצה אל תוך הלהבה
+        ang = math.radians(74 - 6 * p); d = 0.62 - 0.53 * e
+        jx, jz = 0.0012 * math.sin(fr * 0.9), 0.001 * math.sin(fr * 1.3 + 2)
+        tgt.location = (fx - 0.03 * (1 - e), 0, fz - 0.01 + 0.012 * e)
+        cam.location = (fx + d * math.sin(ang) + jx, -d * math.cos(ang), fz + 0.05 * (1 - e) + 0.004 + jz)
+        if a.frames > 1:
+            cam.keyframe_insert("location", frame=fr); tgt.keyframe_insert("location", frame=fr)
+        continue
     if a.cam == "opener":
         e = 1 - (1 - p) ** 2  # מאטה לקראת הסוף – תנועת מצלמה עם משקל
         ang = math.radians(4 - 4 * e); d = 2.5 - 0.2 * e
@@ -216,7 +235,11 @@ if a.frames == 1:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf", LOOK.replace(",format=yuv420p", ""),
                     os.path.join(a.out, "still.jpg")], check=True)
 else:
-    sc.render.filepath = os.path.join(a.out, "f_####"); bpy.ops.render.render(animation=True)
+    sc.render.filepath = os.path.join(a.out, "f_####")
+    if a.range:
+        sc.frame_start, sc.frame_end = a.range
+        bpy.ops.render.render(animation=True); sys.exit(0)
+    bpy.ops.render.render(animation=True)
     mp4 = os.path.join(a.out, "anim.mp4")
     # גרעין צילום עדין – רינדור נקי מדי מסגיר CG
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "25", "-i", os.path.join(a.out, "f_%04d.png"),
