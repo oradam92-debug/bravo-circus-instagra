@@ -1092,7 +1092,7 @@ class WiparkScroll extends HTMLElement {
     const page = this.getAttribute('page') || 'home';
     this.A = A; this.root = root;
     if (page === 'kaytana') {
-      root.innerHTML = '<style>' + CSS + '</style>' + kayHtml(A, this.getAttribute('home-url') || '../');
+      root.innerHTML = '<style>' + CSS + '.bar,.hbar{padding-right:66px!important}' + '</style>' + kayHtml(A, this.getAttribute('home-url') || '../');
       setupKaytana(this);
     } else {
       const top = page === 'home';
@@ -1104,10 +1104,10 @@ class WiparkScroll extends HTMLElement {
           : `<span class="btn ${cls} off" role="link" aria-disabled="true" title="מכירת הכרטיסים תיפתח בקרוב">${label}<i>בקרוב</i></span>`;
         let H = homeHtml(A, U, TIX);
         if (EN) { H = toEnglish(H).replace('<div class="hm" id="top">', '<div class="hm" id="top" dir="ltr" lang="en">'); this.setAttribute('dir', 'ltr'); }
-        root.innerHTML = '<style>' + CSS + HCSS + (EN ? ':host{direction:ltr;text-align:left}' : '') + '</style>' + H;
+        root.innerHTML = '<style>' + CSS + '.bar,.hbar{padding-right:66px!important}' + HCSS + (EN ? ':host{direction:ltr;text-align:left}' : '') + '</style>' + H;
         setupHome(this);
       } else {
-        root.innerHTML = '<style>' + CSS + '</style>' + html(A, page, U);
+        root.innerHTML = '<style>' + CSS + '.bar,.hbar{padding-right:66px!important}' + '</style>' + html(A, page, U);
         this.setup();
       }
     }

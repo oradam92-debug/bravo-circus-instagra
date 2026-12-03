@@ -674,10 +674,10 @@ class WiparkScroll extends HTMLElement {
     const page = this.getAttribute('page') || 'home';
     this.A = A; this.root = root;
     if (page === 'kaytana') {
-      root.innerHTML = '<style>' + CSS + '</style>' + kayHtml(A, this.getAttribute('home-url') || '../');
+      root.innerHTML = '<style>' + CSS + '.bar,.hbar{padding-right:66px!important}' + '</style>' + kayHtml(A, this.getAttribute('home-url') || '../');
       setupKaytana(this);
     } else {
-      root.innerHTML = '<style>' + CSS + '</style>' + html(A, this.getAttribute('kaytana-url') || 'kaytana/');
+      root.innerHTML = '<style>' + CSS + '.bar,.hbar{padding-right:66px!important}' + '</style>' + html(A, this.getAttribute('kaytana-url') || 'kaytana/');
       this.setup();
     }
     requestAnimationFrame(() => this.classList.add('ready'));

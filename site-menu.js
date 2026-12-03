@@ -25,9 +25,9 @@
   r.innerHTML =
     '<style>' +
     ':host{all:initial}' +
-    '.tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 9px;min-width:44px;min-height:96px;box-sizing:border-box;border:0;border-radius:14px 0 0 14px;background:#EC1332;color:#fff;font:800 14px/1 Heebo,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(7,11,34,.35)}' +
-    '.tab span{writing-mode:vertical-rl;letter-spacing:.02em}' +
-    '.tab svg{width:18px;height:18px;flex:none}' +
+    '.tab{position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));z-index:2147483000;display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;box-sizing:border-box;border:0;border-radius:12px;background:rgba(7,11,34,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;cursor:pointer}' +
+    '.tab:hover{background:rgba(7,11,34,.8)}' +
+        '.tab svg{width:24px;height:24px;flex:none}' +
     '.tab:focus-visible,.p a:focus-visible,.x:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
     '.sc{position:fixed;inset:0;z-index:2147483001;background:rgba(7,11,34,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}' +
     '.p:lang(en) a{direction:ltr}.p{position:fixed;top:0;right:0;bottom:0;z-index:2147483002;width:min(300px,84vw);box-sizing:border-box;padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:#101A44;color:#fff;font-family:Heebo,system-ui,sans-serif;display:flex;flex-direction:column;gap:8px;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-12px 0 40px rgba(0,0,0,.35)}' +
@@ -44,7 +44,7 @@
     '@media print{.tab,.sc,.p{display:none}}' +
     '</style>' +
     '<button class="tab" type="button" aria-expanded="false" aria-controls="wpm" aria-label="' + T.open + '">' +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>' + T.menu + '</span></button>' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
     '<div class="sc" aria-hidden="true"></div>' +
     '<nav class="p" id="wpm" aria-label="' + T.nav + '" hidden>' +
     '<div class="hd"><b>WIPARK</b><button class="x" type="button" aria-label="' + T.close + '">×</button></div>' +
