@@ -1,0 +1,94 @@
+{
+ "_doc": "נר חמישי – ג' 8.12, 16:00. נושא: \"גובה\" – בדים, רצועות, חישוק, תלייה הפוכה. מעבר: השוט החדש עולה מלמטה (rise). ניצוצות: עמודים שעולים.",
+ "opener_text": [
+  "נר חמישי",
+  "של חנוכה"
+ ],
+ "opener": {
+  "hold_frames": 46,
+  "title_y": 320
+ },
+ "transition": "rise",
+ "trans_frames": 6,
+ "particles": "rise",
+ "segments": [
+  {
+   "src": "studio/real/2026-12-03_backstage-IMG_7321.mov",
+   "in": 5.4,
+   "out": 7.9,
+   "note": "האמנית בלבן מתרוממת מהרצפה אל האוויר"
+  },
+  {
+   "src": "studio/real/2026-12-03_backstage-IMG_7326.mov",
+   "in": 0.0,
+   "out": 2.2,
+   "note": "בדים – מסתובבת גבוה מעל הבמה"
+  },
+  {
+   "src": "studio/real/bravo_v01.mov",
+   "grade": "sdr",
+   "in": 0.0,
+   "out": 0.9,
+   "note": "פיצול על הבדים הכתומים"
+  },
+  {
+   "src": "studio/real/bravo_v03.mov",
+   "grade": "sdr",
+   "in": 16.0,
+   "out": 16.9,
+   "note": "חישוק אוויר באור סגול (v03 – ב-v01 יש טקסט צרוב)"
+  },
+  {
+   "src": "studio/real/2026-12-03_backstage-IMG_7325.mov",
+   "in": 5.2,
+   "out": 7.6,
+   "pop": true,
+   "blur_bg": [
+    450,
+    1500
+   ],
+   "note": "על הבד עם כדור אור (נר 1: 0–2.92)"
+  },
+  {
+   "src": "studio/real/2026-12-03_backstage-IMG_7326.mov",
+   "in": 7.2,
+   "out": 8.9,
+   "note": "עפה מעל הבמה, האלומות נדלקות"
+  }
+ ],
+ "texts": [
+  {
+   "lines": [
+    "כל ערב נר נוסף –",
+    "והבמה עולה למעלה"
+   ],
+   "from_seg": 0,
+   "to_seg": 2,
+   "y": 1310
+  },
+  {
+   "lines": [
+    "תסתכלו",
+    "למעלה"
+   ],
+   "from_seg": 4,
+   "to_seg": 5,
+   "y": 1330
+  }
+ ],
+ "closer": {
+  "dur": 3.9,
+  "fade_in": 0.56,
+  "lines": [
+   "חמישה נרות",
+   "וחג אורים שמח",
+   "חנוכה 2026"
+  ],
+  "greet_y": 1290
+ },
+ "music": {
+  "start": 37.0,
+  "harmonic": true,
+  "whoosh_gain": 0.2
+ }
+}

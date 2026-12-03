@@ -1,0 +1,21 @@
+{
+ "_doc": "נר שמיני – ו' 11.12, 15:15. גמר: \"כל האורות דולקים\" – הרגעים הכי גדולים + חנוכייה מלאה. מעבר: לשון להבה (flame).",
+ "opener_text": ["נר שמיני", "של חנוכה"],
+ "opener": {"hold_frames": 50, "title_y": 290},
+ "transition": "flame", "trans_frames": 7,
+ "particles": "trails",
+ "segments": [
+  {"src": "studio/real/bravo_v03.mov", "grade": "sdr", "in": 11.0, "out": 12.4, "note": "המעופף הצהוב עף גבוה מעל הקרש (v03 – בלי טקסט)"},
+  {"src": "studio/real/bravo_v01.mov", "grade": "sdr", "in": 27.12, "out": 28.6, "note": "אמנית בשק אוויר באור סגול"},
+  {"src": "studio/real/bravo_v01.mov", "grade": "sdr", "in": 3.52, "out": 4.4, "note": "אוויר מעל העננים הוורודים"},
+  {"src": "studio/real/bravo_v01.mov", "grade": "sdr", "in": 52.92, "out": 54.3, "pop": true, "note": "סלטה מול השער"},
+  {"src": "studio/real/2026-12-03_backstage-IMG_7324.mov", "in": 1.0, "out": 3.2, "note": "האמנית על הרצפה עם הכתר המואר (נר 1: 10.3–12.5)"},
+  {"src": "studio/real/bravo_v01.mov", "grade": "sdr", "in": 54.36, "out": 55.84, "note": "סלטה צהובה – הסיום הגדול"}
+ ],
+ "texts": [
+  {"lines": ["שמונה ערבים –", "שמונה אורות"], "from_seg": 0, "to_seg": 2, "y": 1300},
+  {"lines": ["והערב –", "כל האורות דולקים"], "from_seg": 4, "to_seg": 5, "y": 1310}
+ ],
+ "closer": {"dur": 4.6, "fade_in": 0.6, "lines": ["חג אורים שמח", "ושבת שלום", "חנוכה 2026"], "greet_y": 1280},
+ "music": {"drop": 35.6, "whoosh_gain": 0.2}
+}

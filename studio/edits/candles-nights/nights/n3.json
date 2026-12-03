@@ -1,0 +1,20 @@
+{
+ "_doc": "נר שלישי – א' 6.12, 16:00. נושא: \"מה קורה רגע לפני\" – הכנות, ציוד, רגע ההמתנה. מעבר: עיגול אור שנפתח (iris). ניצוצות: שובל רגיל.",
+ "opener_text": ["נר שלישי", "של חנוכה"],
+ "opener": {"hold_frames": 48, "title_y": 300},
+ "transition": "iris", "trans_frames": 7,
+ "particles": "trails",
+ "segments": [
+  {"src": "studio/real/2026-12-03_backstage-IMG_7317.mov", "in": 5.2, "out": 7.4, "amb": 1, "note": "קושר את הקביים – רגע אחר מנר 1 (שם 0.5–2.1)"},
+  {"src": "studio/real/2026-12-03_backstage-IMG_7318.mov", "in": 0.1, "out": 2.2, "amb": 1, "iris": [560, 700], "note": "אמן בגופייה מפוספסת מביא רצועות וקרבינרים"},
+  {"src": "studio/real/2026-12-03_backstage-IMG_7322.mov", "in": 2.7, "out": 4.6, "amb": 1, "iris": [540, 500], "note": "קפיצות ניסיון על הקביים מאחורי הקלעים (נר 1 השתמש ב-0–1.32)"},
+  {"src": "studio/real/2026-12-03_backstage-IMG_7315.mov", "in": 0.0, "out": 2.2, "iris": [700, 600], "note": "מבט מהקלעים אל הבמה המעורפלת"},
+  {"src": "studio/real/2026-12-03_backstage-IMG_7321.mov", "in": 0.4, "out": 2.8, "pop": true, "iris": [620, 860], "note": "אמנית בלבן עומדת בערפל על הבמה, מחכה לאור"}
+ ],
+ "texts": [
+  {"lines": ["מה קורה כאן", "רגע לפני?"], "from_seg": 0, "to_seg": 2, "y": 1310},
+  {"lines": ["ואז –", "הבמה מחכה"], "from_seg": 3, "to_seg": 4, "y": 1330}
+ ],
+ "closer": {"dur": 3.9, "fade_in": 0.56, "lines": ["שלושה נרות", "וחג אורים שמח", "חנוכה 2026"], "greet_y": 1290},
+ "music": {"start": 24.0, "harmonic": true, "whoosh_gain": 0.18}
+}

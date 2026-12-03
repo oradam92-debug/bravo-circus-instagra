@@ -210,3 +210,12 @@
 2. **סטורי:** ב-15:45 כבר מתוזמן סטורי "חג אורים שמח – גן שמואל", והסטורי האוטומטי של הרילס עולה ב-16:00. אלה שני סטורי של חג באותו רבע שעה. לא חוסם.
 3. **טיקטוק:** ביקשתם 16:00, אבל candle-1-3d עולה ב-17:30 (שעה וחצי). לכן הכנסתי ב-15:30: שעתיים מ-17:30 ושעתיים וחצי מ-two-modes ב-13:00. כך יש ביום 3 פוסטים מאושרים, בתוך החריגה של 3 ביום. **אם trend-hanukkah-table (11:00, טיוטה) יאושר, יהיו 4.**
 4. **"מהקלעים לבמה" (החדר המקביל):** לפי הפתק שלך מ-17:10 ("אל תעלה את זה – אני אעבוד על הסרטון בחדר באינסטגרם"), הטיוטות שם מוקפאות. הסרטון הזה הוא העבודה של החדר, לפי הבקשה שלך מ-17:04, וגם הוא מבוסס על 7314 ועל חלק מאותו חומר. **אם אתה לא רוצה שהוא יעלה – מספיק להחליף את approved ל-false בשתי הרשומות.**
+
+## נרות – קלינג (נרות 2–8, 3.12 ערב · נועה)
+**לפי ההחלטה של נועה ואביב, רק נר שמיני (הגמר, ו׳ 11.12) מקבל פתיח קלינג.** בנרות 2–7 פתיח Blender עדיף: החנוכייה כולה בפריים והספירה מדויקת. לכן לא מוציאים שם קרדיטים. **הגיבוי לנר שמיני מוכן:** פתיח Blender (`render_3d.sh 8`). אם השוט לא מגיע עד 10.12 בערב, הסרטון יוצא עם הגיבוי.
+- **כלי:** `image_to_video` · **מודל:** `kling-video-v3_0_turbo` · ‏5 ש׳ · ‏9:16 · ‏1080p · כ-50 קרדיטים. **ניסיון אחד.**
+- **פריים פתיחה:** `studio/edits/candles-nights/kling_n8_ref.jpg` (רינדור Blender של אביב, 1080×1920). מאקרו על הנר השמיני, הקיצוני משמאל, והוא עוד כבוי. מימינו שלושה נרות דולקים, וברקע בוקה סגול-זהב.
+- **פרומפט (EN):** `Macro shot of a brass Hanukkah menorah in a dark theatre: the leftmost white wax candle is still unlit, the candles to its right are already burning. A single tiny golden ember floats in from the left and touches the unlit wick; the wick catches and a real, natural candle flame blooms and settles, flickering gently. Then the camera pushes slowly toward the new flame until its warm glow fills the frame. Photoreal, macro lens, shallow depth of field, subtle handheld micro-shake, film grain, warm gold and deep purple palette. Keep the number of candles exactly as in the first frame. No people, no hands, no text, no logos.`
+- **Negative:** `people, hands, fingers, face, text, letters, watermark, logo, extra candles, extra flames, candles disappearing, cartoon, CGI look, fire spreading, melting`
+- **שילוב:** בפתיח משתמשים בכ-0–3 ש׳. הכותרת "נר שמיני / של חנוכה" נשארת מעליו. בסוף הסרטון סגיר Blender עם החנוכייה המלאה – שמונה נרות והשמש – וגם הספירה נבדקת בו. בקובץ ה-.txt מסמנים AI, ובתור `ai_generated: true`. אין תווית AI על המסך. **רוני בודקת שבשוט לא נוספו להבות.**
+- **התוצאה:** `/tmp/candles/kling_night8.mp4`.

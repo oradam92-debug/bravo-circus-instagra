@@ -1,0 +1,20 @@
+{
+ "_doc": "נר שישי – ד' 9.12, 16:00. נושא: \"צחוק\" – המימים, הדלי, הקביים. מעבר: זום-פאנץ' קופצני. ניצוצות: פיצוץ עגול.",
+ "opener_text": ["נר שישי", "של חנוכה"],
+ "opener": {"hold_frames": 46, "title_y": 290},
+ "transition": "punch", "trans_frames": 5,
+ "particles": "confetti",
+ "segments": [
+  {"src": "studio/real/bravo_v01.mov", "grade": "sdr", "in": 20.3, "out": 21.84, "note": "המים שולח נשיקה ומרים ידיים"},
+  {"src": "studio/real/bravo_v01.mov", "grade": "sdr", "in": 29.4, "out": 30.16, "note": "ליצן עם דלי על הראש, ועוד פרצוף מציץ"},
+  {"src": "studio/real/2026-12-03_backstage-IMG_7322.mov", "in": 2.6, "out": 4.4, "amb": 1, "note": "קפיצות על הקביים מאחורי הקלעים, פרצוף מצחיק"},
+  {"src": "studio/real/bravo_v01.mov", "grade": "sdr", "in": 51.3, "out": 52.84, "note": "המים מתנדנד על הרולה-בולה"},
+  {"src": "studio/real/bravo_v01.mov", "grade": "sdr", "in": 47.56, "out": 49.0, "pop": true, "note": "דלי מים נשפך על המים – פרצוף מופתע"}
+ ],
+ "texts": [
+  {"lines": ["בנר השישי", "מותר לצחוק"], "from_seg": 0, "to_seg": 2, "y": 1320},
+  {"lines": ["ומישהו", "תמיד נרטב"], "from_seg": 4, "to_seg": 4, "y": 1340}
+ ],
+ "closer": {"dur": 3.9, "fade_in": 0.56, "lines": ["שישה נרות", "וחג אורים שמח", "חנוכה 2026"], "greet_y": 1290},
+ "music": {"start": 21.0, "whoosh_gain": 0.24, "whoosh_dur": 0.3}
+}

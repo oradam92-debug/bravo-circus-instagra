@@ -16,10 +16,18 @@ ap.add_argument("--samples", type=int, default=128)
 ap.add_argument("--frames", type=int, default=1)
 ap.add_argument("--lit", type=int, default=8, help="כמה נרות דולקים (חוץ מהשמש), מימין לשמאל")
 ap.add_argument("--ignite", type=int, default=0, help="פריים שבו נדלק הנר החדש (נר מספר --lit); 0 = כולם דולקים מההתחלה")
-ap.add_argument("--cam", default="dolly", choices=["dolly", "opener", "macro"],
+ap.add_argument("--cam", default="dolly", choices=["dolly", "opener", "macro", "hero"],
                 help="opener = דחיפה קצרה פנימה לפתיח של פרק נרות; macro = מאקרו על הנר הראשון, השמש בבוקה מאחור, דחיפה אל תוך הלהבה (נר ראשון 3.12)")
 ap.add_argument("--range", type=int, nargs=2, metavar=("FIRST", "LAST"), help="לרנדר רק פריימים FIRST..LAST (להמשך רינדור שנקטע / חלוקה למנות); בלי קידוד MP4")
-ap.add_argument("--push-start", type=int, default=30, help="macro: פריים שבו מתחילה הדחיפה אל הלהבה")
+ap.add_argument("--push-start", type=int, default=30, help="macro/hero: פריים שבו מתחילה הדחיפה אל הלהבה")
+# hero (נרות 2–8, 3.12): פריים רחב עם כל החנוכייה (ספירת נרות), הנר החדש נדלק, ואז דחיפה אל הלהבה החדשה – רינדור אחד = פתיח + סגיר
+ap.add_argument("--az", type=float, default=0.0, help="hero: זווית המצלמה במעלות (חיובי = מימין לצופה)")
+ap.add_argument("--drift", type=float, default=6.0, help="hero: סיבוב איטי (מעלות) לאורך הפריים הרחב")
+ap.add_argument("--elev", type=float, default=0.55, help="hero: גובה המצלמה (מ')")
+ap.add_argument("--dist", type=float, default=2.45, help="hero: מרחק בפריים הרחב")
+ap.add_argument("--bokeh-seed", type=int, default=7, help="פיזור אחר של אורות הבמה ברקע לכל ערב")
+ap.add_argument("--project-only", action="store_true", help="רק לכתוב flame.json (מיקום הלהבה החדשה במסך לכל פריים), בלי רינדור")
+ap.add_argument("--warm", type=float, default=0.33, help="שיעור האורות החמים מול הסגולים ברקע (0..1)")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 random.seed(7)
 
@@ -172,11 +180,12 @@ for f, L, ph, new in flames:
 # ---------- במה ----------
 bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, 0)); obj(bpy.context.object, M_FLOOR)
 # אורות במה מטושטשים ברקע (בוקה) בסגול-זהב של המותג
+_rb = random.Random(a.bokeh_seed)
 for k in range(26):
-    x, z = random.uniform(-3, 3), random.uniform(0.3, 3.5)
-    col = random.choice([(0.55, 0.2, 1.0), (1.0, 0.7, 0.25), (1.0, 0.5, 0.15)])
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=random.uniform(0.03, 0.07), location=(x, 6 + random.uniform(0, 3), z))
-    obj(bpy.context.object, mat(f"bokeh{k}", emit=col, strength=random.uniform(6, 18)))
+    x, z = _rb.uniform(-3, 3), _rb.uniform(0.3, 3.5)
+    col = (0.55, 0.2, 1.0) if _rb.random() > a.warm * 1.5 else _rb.choice([(1.0, 0.7, 0.25), (1.0, 0.5, 0.15)])
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=_rb.uniform(0.03, 0.07), location=(x, 6 + _rb.uniform(0, 3), z))
+    obj(bpy.context.object, mat(f"bokeh{k}", emit=col, strength=_rb.uniform(6, 18)))
 # אור מילוי סגול מאחור + אור כתר זהוב
 bpy.ops.object.light_add(type="AREA", location=(0, 2.5, 1.6)); L = bpy.context.object
 L.data.energy = 30; L.data.size = 2; L.data.color = (0.5, 0.25, 1.0); L.rotation_euler = (math.radians(-60), 0, 0)
@@ -201,8 +210,25 @@ if a.cam == "macro":
     fx, fz = xs[order[0]], cups[order[0]][1] + 0.144
     tgt.location = (fx - 0.03, 0, fz - 0.01)
     cam.data.lens = 60; cam.data.dof.aperture_fstop = 1.8
+if a.cam == "hero":
+    nx, nz = xs[order[a.lit - 1]], cups[order[a.lit - 1]][1] + 0.144   # הלהבה של הנר החדש
 for fr in range(1, a.frames + 1):
     p = (fr - 1) / max(1, a.frames - 1)
+    if a.cam == "hero":
+        q = min(1.0, max(0.0, (fr - a.push_start) / max(1, a.frames - a.push_start)))
+        e = q ** 2.4                      # דחיפה שמאיצה אל תוך הלהבה החדשה
+        hold = min(1.0, (fr - 1) / max(1, a.push_start - 1))
+        ang = math.radians(a.az + a.drift * hold)
+        d = a.dist - (a.dist - 0.07) * e
+        tx, tz = 0.0 + (nx - 0.0) * e, 0.38 + (nz - 0.38) * e
+        jx, jz = 0.0015 * math.sin(fr * 0.9), 0.0012 * math.sin(fr * 1.3 + 2)
+        tgt.location = (tx, 0, tz)
+        cam.location = (tx + d * math.sin(ang) + jx, -d * math.cos(ang), a.elev + (nz + 0.01 - a.elev) * e + jz)
+        cam.data.dof.aperture_fstop = 2.8 - 1.0 * e
+        if a.frames > 1:
+            cam.keyframe_insert("location", frame=fr); tgt.keyframe_insert("location", frame=fr)
+            cam.data.dof.keyframe_insert("aperture_fstop", frame=fr)
+        continue
     if a.cam == "macro":
         q = min(1.0, max(0.0, (fr - a.push_start) / max(1, a.frames - a.push_start)))
         e = q ** 2.2  # דחיפה שמאיצה אל תוך הלהבה
@@ -225,6 +251,17 @@ for fr in range(1, a.frames + 1):
 
 # ---------- רינדור ----------
 os.makedirs(a.out, exist_ok=True)
+if a.cam == "hero" and a.frames > 1:
+    # לבניית הסרטון: איפה הפתיל/הלהבה של הנר החדש על המסך (0..1, y מלמעלה) – לניצוץ שמדליק אותו
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    pos = {}
+    for fr in range(1, a.frames + 1):
+        sc.frame_set(fr)
+        v = world_to_camera_view(sc, cam, Vector((nx, 0, nz - 0.01)))
+        pos[fr] = [v.x, 1 - v.y]
+    json.dump(pos, open(os.path.join(a.out, "flame.json"), "w"))
+    if a.project_only: sys.exit(0)
 sc.render.image_settings.file_format = "PNG"
 # "עדשה אמיתית": הילה סביב מקורות אור + גרעין עדין – רינדור נקי מדי מסגיר CG
 LOOK = ("format=gbrp,split[a][b];[b]curves=all='0/0 0.75/0 1/1',gblur=sigma=18[g];"

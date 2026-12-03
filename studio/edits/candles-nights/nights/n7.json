@@ -1,0 +1,121 @@
+{
+ "_doc": "נר שביעי – ה' 10.12, 16:00. נושא: \"הלהקה\" – כל ערב אמן אחר: מונטאז' מהיר של הרבה אמנים שונים + תמונות של Alena. מעבר: חיתוך על הביט עם פריים זהב.",
+ "opener_text": [
+  "נר שביעי",
+  "של חנוכה"
+ ],
+ "opener": {
+  "hold_frames": 44,
+  "title_y": 300
+ },
+ "transition": "beat",
+ "trans_frames": 2,
+ "particles": "twin",
+ "segments": [
+  {
+   "src": "studio/real/bravo_v01.mov",
+   "grade": "sdr",
+   "in": 2.2,
+   "out": 3.4,
+   "note": "להטוטן אש מול השער האדום"
+  },
+  {
+   "src": "studio/real/photos/2026-12-01_acro-flip.jpg",
+   "in": 0,
+   "out": 1.3,
+   "kb": [
+    1.0,
+    1.07
+   ],
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "note": "תמונה: סלטה (Alena)"
+  },
+  {
+   "src": "studio/real/bravo_v01.mov",
+   "grade": "sdr",
+   "in": 23.5,
+   "out": 24.9,
+   "note": "רקדנית עם דגל קשת"
+  },
+  {
+   "src": "studio/real/bravo_v01.mov",
+   "grade": "sdr",
+   "in": 36.0,
+   "out": 36.9,
+   "note": "להקת הקביים בזברה"
+  },
+  {
+   "src": "studio/real/photos/2026-12-01_juggler-table.jpg",
+   "in": 0,
+   "out": 1.3,
+   "kb": [
+    1.06,
+    1.0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "note": "תמונה: להטוטן ליד השולחן (Alena)"
+  },
+  {
+   "src": "studio/real/bravo_v01.mov",
+   "grade": "sdr",
+   "in": 38.18,
+   "out": 38.98,
+   "note": "להטוטן בלבן, כדור על הכתף"
+  },
+  {
+   "src": "studio/real/photos/2026-12-01_ahinoam-feather.jpg",
+   "in": 0,
+   "out": 1.5,
+   "kb": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "note": "תמונה: אחינועם עם הנוצה (Alena)"
+  }
+ ],
+ "texts": [
+  {
+   "lines": [
+    "שבעה נרות –",
+    "ולהקה אחת"
+   ],
+   "from_seg": 0,
+   "to_seg": 2,
+   "y": 1300
+  },
+  {
+   "lines": [
+    "כל אחד",
+    "אור אחר"
+   ],
+   "from_seg": 4,
+   "to_seg": 6,
+   "y": 1300
+  }
+ ],
+ "closer": {
+  "dur": 3.9,
+  "fade_in": 0.56,
+  "lines": [
+   "שבעה נרות",
+   "וחג אורים שמח",
+   "חנוכה 2026"
+  ],
+  "greet_y": 1290
+ },
+ "music": {
+  "start": 27.0,
+  "whoosh_gain": 0.12,
+  "whoosh_dur": 0.25
+ }
+}
