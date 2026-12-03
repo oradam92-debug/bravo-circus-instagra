@@ -84,6 +84,7 @@ raw = f'{tmp}/raw.wav'; sf.write(raw, mix, SR)
 r = subprocess.run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 j = json.loads(r[r.rfind('{'):])
 af = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
-      f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000")
+      f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000,"
+      f"alimiter=limit=0.70:attack=1:release=60:level=false")   # רוני 3.12: אחרי AAC ה-true peak עלה ל-‎-0.5 – תקרה ‎-3.1dBFS לפני הקידוד
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-t', str(TOTAL), OUT], check=True)
 print('audio ok', OUT)

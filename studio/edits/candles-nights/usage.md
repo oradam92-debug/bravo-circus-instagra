@@ -39,3 +39,10 @@
 | נר 2 | | v01 | 26.02–27.06 | להקת הקביים |
 | נר 2 | | v01 | 36.00–36.92 | הולכי קביים בזברה |
 | נר 2 | | Blender n2 | 16–33 | חנוכייה: השמש + 2 |
+| נר 5 | אלבום שמתעורר (סטופ-מושן) | photo acro-flip | – | אמנית עם נוצה באלומה (Alena) |
+| נר 5 | | photo aerial-net-orb | – | רשת אוויר + כדור אור (Alena) |
+| נר 5 | | photo ahinoam-feather | – | סלטה מעל זירת המצפן (Alena) |
+| נר 5 | | photo juggler-table | – | ג'אגלר מעל שולחן אור (Alena) |
+| נר 5 | | photo silks-dreamcatcher | – | בדים מעל השער (Alena) |
+| נר 5 | | photo ahinoam-blue-dreamcatcher | – | שתי אמניות מול השער (Alena) |
+| נר 5 | | Blender n5 | 1–33 | הנר החמישי נדלק; השמש + 5 |
