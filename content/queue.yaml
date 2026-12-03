@@ -1375,7 +1375,7 @@ posts:
   idea: 'סבב רענון 1: candle-7'
   approved: false
   status: withdrawn
-  withdrawn_reason: "הוחלף בסרטון נר 7 החדש (candle-night-7, סבב 2, 3.12)"
+  withdrawn_reason: הוחלף בסרטון נר 7 החדש (candle-night-7, סבב 2, 3.12)
 - date: '2026-12-10'
   time: '19:00'
   media:
