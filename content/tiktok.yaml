@@ -1142,3 +1142,12 @@ posts:
   approved: true
   buffer_id: null
   status: pending
+- id: first-candle-backstage
+  date: '2026-12-04'
+  time: '15:30'
+  media: incoming/2026-12-03_first-candle-backstage.mp4
+  caption: 'חג אורים שמח 🕎 בזמן שאתם מדליקים את הנרות – אנחנו מדליקים את הבמה. רגעים אמיתיים מאחורי הקלעים של קרקס החלומות. מי אצלכם מדליק את הנר הראשון השנה? 👇 (הנר בפתיחה – AI, החנוכייה בסוף – תלת מימד, השאר צילום אמיתי) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #מאחוריהקלעים #חנוכה2026'
+  ai: true
+  approved: true
+  buffer_id: null
+  status: pending
