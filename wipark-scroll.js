@@ -27,7 +27,8 @@ function injectFonts(A) {
   const s = document.createElement('style'); s.id = 'wipark-fonts'; s.textContent = css; document.head.appendChild(s);
 }
 
-const CSS = `
+const CSS = `[aria-invalid=true]{border-color:#EC1332!important;box-shadow:0 0 0 3px rgba(236,19,50,.18)!important}
+
 :host{display:block;position:relative;direction:rtl;text-align:right;--navy:#101A44;--navy-2:#0A1030;--deep:#070B22;--red:#EC1332;--red-2:#C40E28;--coral:#F5576B;--blue:#1C5EA2;--yel:#FFD21F;--ice:#EEF2F9;--ink:#F4F6FC;--soft:#C3CAE6;--mute:#4E5878;--split:50%;
   --fd:"WP Karantina","Karantina","WP Heebo",system-ui,sans-serif;--ft:"WP Heebo","Heebo",system-ui,sans-serif;
   background:var(--deep);color:var(--ink);font-family:var(--ft);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -1043,8 +1044,14 @@ function setupKaytana(host) {
   form.addEventListener('submit', async ev => {
     ev.preventDefault();
     const f = form, err = $('#err');
-    const need = ['first', 'last', 'tel', 'camp', 'count'].filter(n => !String(f[n].value).trim());
-    if (need.length) { err.textContent = 'כדי שנחזור אליכם, מלאו שם פרטי ושם משפחה, טלפון, שם הקייטנה וכמות משתתפים.'; f[need[0]].focus(); return; }
+    const req = ['first', 'last', 'tel', 'camp', 'count'];
+    req.forEach(n => f[n].removeAttribute('aria-invalid'));
+    const need = req.filter(n => !String(f[n].value).trim());
+    if (need.length) {
+      need.forEach(n => f[n].setAttribute('aria-invalid', 'true'));
+      err.textContent = 'חסרים פרטים בשדות שמסומנים באדום: שם פרטי, שם משפחה, טלפון, שם הקייטנה וכמות משתתפים.';
+      f[need[0]].focus(); return;
+    }
     err.textContent = '';
     const d = { first: f.first.value.trim(), last: f.last.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), camp: f.camp.value.trim(), count: f.count.value.trim(), details: f.details.value.trim() };
     const btn = $('#send'); btn.disabled = true;
@@ -1058,7 +1065,10 @@ function setupKaytana(host) {
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       $('#ok').hidden = false; f.reset();
     } catch (x) {
-      err.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב, לכתוב לנו בוואטסאפ או להתקשר: 050-266-8089.';
+      const msg = ['הרשמת קייטנה – WIPARK', 'שם: ' + d.first + ' ' + d.last, 'טלפון: ' + d.tel, d.email ? 'אימייל: ' + d.email : '', 'קייטנה: ' + d.camp, 'משתתפים: ' + d.count, d.details ? 'פרטים: ' + d.details : ''].filter(Boolean).join('\n');
+      err.textContent = 'השליחה במייל לא הצליחה כרגע. אפשר לשלוח את אותם פרטים בוואטסאפ בלחיצה אחת: ';
+      const a = document.createElement('a'); a.href = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'שליחה בוואטסאפ'; a.style.cssText = 'font-weight:800;color:inherit;text-decoration:underline';
+      err.appendChild(a);
     }
     btn.disabled = false;
   });
