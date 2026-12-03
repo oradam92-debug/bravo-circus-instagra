@@ -923,7 +923,7 @@ posts:
   approved: false
   status: withdrawn
   ai_generated: true
-  withdrawn_reason: "הוחלף בסרטון נר 2 החדש (החלטת ישראל 3.12)"
+  withdrawn_reason: הוחלף בסרטון נר 2 החדש (החלטת ישראל 3.12)
 - date: '2026-12-05'
   time: '19:00'
   media:
