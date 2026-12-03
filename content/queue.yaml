@@ -993,7 +993,7 @@ posts:
   approved: false
   status: withdrawn
   ai_generated: true
-  withdrawn_reason: "הוחלף בסרטון נר 3 החדש (החלטת ישראל 3.12)"
+  withdrawn_reason: הוחלף בסרטון נר 3 החדש (החלטת ישראל 3.12)
 - date: '2026-12-06'
   time: '19:00'
   media:
@@ -1102,7 +1102,7 @@ posts:
   approved: false
   status: withdrawn
   ai_generated: true
-  withdrawn_reason: "הוחלף בסרטון נר 4 החדש (החלטת ישראל 3.12)"
+  withdrawn_reason: הוחלף בסרטון נר 4 החדש (החלטת ישראל 3.12)
 - date: '2026-12-07'
   time: '19:00'
   media:
@@ -1569,8 +1569,10 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #נרשני #שנייםעלהבמה'
   idea: 'נר שני 3.12 – "שניים על הבמה": סרטון הנר של הערב (החלטת ישראל 3.12 "כל נר סרטון חדש"). פתיח וסגיר תלת מימד (Blender) + צילום אמיתי. רילס + סטורי + פייסבוק'
-  approved: true
+  approved: false
   ai_generated: false
+  status: withdrawn
+  withdrawn_reason: 'ישראל 3.12 21:17: דומה מדי לנר ראשון – מוחלף בגרסה חדשה'
 - date: '2026-12-06'
   time: '16:00'
   media:
