@@ -774,9 +774,10 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #הנרהראשון'
   idea: הנר הראשון – פתיחת AI (הפיה) + צילום אמיתי
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   ai_generated: true
+  withdrawn_reason: הוחלף בסרטון נר ראשון החדש (החלטת ישראל 3.12)
 - date: '2026-12-04'
   time: '13:00'
   media:
@@ -1512,7 +1513,7 @@ posts:
   approved: true
   status: scheduled
 - date: '2026-12-04'
-  time: '16:00'
+  time: '10:00'
   media:
   - incoming/2026-12-03_first-candle-backstage.mp4
   caption: 'חג אורים שמח מכל צוות קרקס החלומות 🕎✨
