@@ -56,9 +56,9 @@ def fade(img, a):
 # 3) הקמע (תלת-מימד + תנועה): מרחף מאחורי הקלעים, טס עם המצלמה במעבר, ומתפוצץ לאור בכניסה לבמה
 def ease(t): return t * t * (3 - 2 * t)
 def notzi_pos(i):
-    if i < b1: return (110, 250 + 18 * math.sin(i / 6)), 1.0
+    if i < b1: return (30, 40 + 14 * math.sin(i / 6)), 0.8       # למעלה משמאל – לא על הפנים של האמנית בשמלה
     if i < REV:
-        t = ease((i - b1) / (REV - b1)); return (110 + t * 520, 250 - t * 60), 1.0 + 0.15 * t
+        t = ease((i - b1) / (REV - b1)); return (30 + t * 600, 40 + t * 150), 0.8 + 0.2 * t
     return None, 0
 glow = Image.new("RGBA", (W, H)); ImageDraw.Draw(glow).ellipse((0, 0, 1, 1))
 def radial(cx, cy, r, color, alpha):
