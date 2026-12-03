@@ -7,7 +7,7 @@
 'use strict';
 if (customElements.get('wipark-scroll')) return;
 
-const LEAD_EMAIL = 'bravo@bravo-group.co.il';
+const LEAD_EMAIL = 'oradam92@gmail.com';
 const PHONE_INTL = '972502668089';
 const SCRIPT_BASE = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
 const WA_TEXT = 'היי, ראיתי אתכם בכנס ואשמח להצעה ותוכנית העמדה. אני מ־___ (רשות), ואנחנו מתכננים אירוע ל־___ (חג/תאריך).';
