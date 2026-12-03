@@ -77,7 +77,7 @@ for f in range(NT):
         cur = numeral_wipe(shot(NN - 1, t - T_NUM[NN - 1]), hh, MASK[NN - 1], p) if p < 1 else hh
     img = cur
     # שורת הנרות: מופיעה עם "סופרים איתנו?", נעלמת כשהחנוכייה האמיתית נכנסת
-    ra = min(smooth(ramp(t, 1.3, 0.4)), 1 - smooth(ramp(t, T_H, 0.4)))
+    ra = min(smooth(ramp(t, 1.5, 0.4)), 1 - smooth(ramp(t, T_H, 0.4)))
     if ra > 0:
         band = np.exp(-((yy[:, :1] - (ROW_Y + 20)) / 120) ** 2)[..., None] * 0.45 * ra; img = img * (1 - band)
         img = candle_row(img, k + 1, t, ra)
@@ -88,10 +88,10 @@ for f in range(NT):
         band = np.exp(-((yy[:, :1] - 420) / 170) ** 2)[..., None] * 0.35 * a; img = img * (1 - band)
         place(img, im, 540, 420, a, f'num{k}')
     a = 1 - ramp(t, 1.2, 0.3)
-    if a > 0:
-        band = np.exp(-((yy[:, :1] - 410) / 150) ** 2)[..., None] * 0.5 * a; img = img * (1 - band)
-        place(img, T_TITLE, 540, 345, a, 'title'); place(img, T_TITLE2, 540, 468, a, 'title2')
-    a = min(ramp(t, 1.35, 0.25), 1 - ramp(t, T_NUM[0] - 0.1, 0.2)); place(img, TX0, 540, 1440, a, 'tx0')
+    if a > 0:   # כותרת בשליש התחתון – בפתיחה הפנים של האמנית למעלה
+        band = np.exp(-((yy[:, :1] - 1215) / 150) ** 2)[..., None] * 0.55 * a; img = img * (1 - band)
+        place(img, T_TITLE, 540, 1150, a, 'title'); place(img, T_TITLE2, 540, 1272, a, 'title2')
+    a = min(ramp(t, 1.55, 0.25), 1 - ramp(t, T_NUM[0] - 0.1, 0.2)); place(img, TX0, 540, 1440, a, 'tx0')
     a = min(ramp(t, T_NUM[NN - 1] + 0.15, 0.2), 1 - ramp(t, T_H - 0.1, 0.2)); place(img, TX5, 540, 1440, a, 'tx5')
     if t >= T_H:
         tc = t - T_H

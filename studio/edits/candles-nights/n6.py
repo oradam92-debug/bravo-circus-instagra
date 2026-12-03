@@ -20,10 +20,15 @@ D = [len(c) / FPS for c in CL]
 T0 = np.cumsum([0] + D[:-1]).tolist(); T_H = T0[-1] + D[-1]
 TOTAL = round(T_H + 4.6, 2); NT = int(TOTAL * FPS)
 
+TINT = [np.array(c, np.float32) for c in ((1.0, 0.93, 0.85), (0.95, 0.88, 1.0), (0.97, 0.88, 1.0), (0.9, 0.95, 1.0), (1.0, 0.92, 0.82))]
+def grade(f, k=None):
+    """הערפל בחזרות בהיר מאוד – מורידים שחורים ומגבירים ניגודיות כדי שהאור והאמנים יבלטו."""
+    g = np.clip((f - 0.16) * 1.45, 0, 1) ** 1.3
+    return g * TINT[k] if k is not None else g
 def light_target(fr):
     """המקור הבהיר בפריים האחרון: מקסימום הבהירות המטושטשת + הצבע שלו."""
-    f = f32(fr); lum = cv2.GaussianBlur(f.mean(2), (0, 0), 30)
-    y, x = np.unravel_index(np.argmax(lum[200:1700, 60:1020]), (1500, 960)); y += 200; x += 60
+    f = grade(f32(fr)); lum = cv2.GaussianBlur(f.mean(2), (0, 0), 30)
+    y, x = np.unravel_index(np.argmax(lum[420:1500, 200:880]), (1080, 680)); y += 420; x += 200   # רוני: לא בקצה (שיקוף בשוליים)
     col = f[max(0, y - 40):y + 40, max(0, x - 40):x + 40].reshape(-1, 3).mean(0)
     col = col / max(col.max(), 1e-3)
     return (float(x), float(y)), np.clip(col * 0.85 + np.array([1.0, 0.8, 0.55]) * 0.15, 0, 1)
@@ -52,16 +57,16 @@ for f in range(NT):
     t = f / FPS
     if t < T_H:
         k = max(j for j in range(len(SH)) if T0[j] <= t); u = (t - T0[k]) / D[k]
-        fr = f32(CL[k][min(int((t - T0[k]) * FPS), len(CL[k]) - 1)])
+        fr = grade(f32(CL[k][min(int((t - T0[k]) * FPS), len(CL[k]) - 1)]), k)
         (P, col) = TG[k]
         img, (sx, sy) = push(fr, P, u)
         # האור של השוט גדל וממלא את המסך ב-0.45 ש׳ האחרונות
-        a_end = smooth(ramp(t, T0[k] + D[k] - 0.45, 0.45))
-        img = bloom(img, sx, sy, 160 + 1400 * a_end ** 2, col, 0.35 + 0.65 * a_end)
+        a_end = smooth(ramp(t, T0[k] + D[k] - 0.32, 0.32))
+        img = bloom(img, sx, sy, 110 + 1100 * a_end ** 3, col, 0.12 + 0.88 * a_end ** 2)
         # יציאה מהאור של השוט הקודם (0.4 ש׳ ראשונות)
         if k > 0:
-            a_in = 1 - smooth(ramp(t, T0[k], 0.4)); pc = TG[k - 1][1]
-            img = bloom(img, 540, 960, 300 + 1400 * a_in ** 2, pc, a_in)
+            a_in = 1 - smooth(ramp(t, T0[k], 0.28)); pc = TG[k - 1][1]
+            img = bloom(img, 540, 960, 200 + 1100 * a_in ** 3, pc, a_in ** 2)
     else:
         # היציאה מהלהבה של הנר השישי: pull-back מזום 5 אל 1 סביב הלהבה
         tc = t - T_H; u = smooth(min(1, tc / 2.0))
@@ -70,7 +75,7 @@ for f in range(NT):
         tx = 540 + (fxh - 540) * u; ty = 960 + (fyh - 960) * u
         M = np.float32([[z, 0, tx - z * fxh], [0, z, ty - z * fyh]])
         img = cv2.warpAffine(hh, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
-        a_in = 1 - smooth(ramp(tc, 0, 0.5)); img = bloom(img, 540, 960, 300 + 1400 * a_in ** 2, TG[-1][1], a_in)
+        a_in = 1 - smooth(ramp(tc, 0, 0.35)); img = bloom(img, 540, 960, 200 + 1100 * a_in ** 3, TG[-1][1], a_in ** 2)
     a = 1 - ramp(t, 1.2, 0.3)
     if a > 0:
         band = np.exp(-((yy[:, :1] - 410) / 150) ** 2)[..., None] * 0.5 * a; img = img * (1 - band)
