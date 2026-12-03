@@ -1,21 +1,111 @@
 {
  "_doc": "נר רביעי – ב' 7.12, 16:00. נושא: \"אור\" – כנפי לד, שמלת לד, קוביית לד, כדורים זוהרים, אלומה. מעבר: האור מציף ונבלע (bloom).",
- "opener_text": ["נר רביעי", "של חנוכה"],
- "opener": {"hold_frames": 46, "title_y": 280},
- "transition": "bloom", "trans_frames": 7,
+ "opener_text": [
+  "נר רביעי",
+  "של חנוכה"
+ ],
+ "opener": {
+  "hold_frames": 60,
+  "title_y": 280
+ },
+ "transition": "bloom",
+ "trans_frames": 7,
  "particles": "trails",
  "segments": [
-  {"src": "studio/real/bravo_v03.mov", "grade": "sdr", "in": 8.44, "out": 9.16, "note": "שמלת לד נדלקת על הבמה (v03 – בלי טקסט צרוב)"},
-  {"src": "studio/real/bravo_v03.mov", "grade": "sdr", "in": 9.24, "out": 9.92, "note": "כנפי לד פרושות בחושך"},
-  {"src": "studio/real/2026-12-03_backstage-IMG_7323.mov", "in": 2.5, "out": 4.3, "amb": 1, "note": "כנפי הלד מאחורי הקלעים, מסתובבת (נר 1 השתמש ב-0.56–2.4)"},
-  {"src": "studio/real/bravo_v01.mov", "grade": "sdr", "in": 30.28, "out": 31.28, "note": "ג'אגלינג באור UV – כדורים זוהרים"},
-  {"src": "studio/real/bravo_v03.mov", "grade": "sdr", "in": 10.0, "out": 10.88, "pop": true, "note": "קוביית לד מסתובבת"},
-  {"src": "studio/real/2026-12-03_backstage-IMG_7324.mov", "in": 12.6, "out": 14.4, "note": "האלומה הלבנה, כדור האור ביד (נר 1: 10.3–12.5)"}
+  {
+   "src": "studio/real/bravo_v03.mov",
+   "grade": "sdr",
+   "in": 8.44,
+   "out": 9.16,
+   "note": "שמלת לד נדלקת על הבמה (v03 – בלי טקסט צרוב)"
+  },
+  {
+   "src": "studio/real/bravo_v03.mov",
+   "grade": "sdr",
+   "in": 9.24,
+   "out": 9.92,
+   "note": "כנפי לד פרושות בחושך"
+  },
+  {
+   "src": "studio/real/2026-12-03_backstage-IMG_7323.mov",
+   "in": 2.3,
+   "out": 4.4,
+   "amb": 1,
+   "note": "כנפי הלד מאחורי הקלעים, מסתובבת (נר 1 השתמש ב-0.56–2.4)"
+  },
+  {
+   "src": "studio/real/photos/2026-12-01_ahinoam-blue-orbs.jpg",
+   "in": 0,
+   "out": 1.6,
+   "kb": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "note": "תמונה: אחינועם עם כדורי האור הכחולים (Alena)"
+  },
+  {
+   "src": "studio/real/bravo_v01.mov",
+   "grade": "sdr",
+   "in": 30.28,
+   "out": 31.28,
+   "note": "ג'אגלינג באור UV – כדורים זוהרים – חיתוך למעלה-ימין: בלי ראש הצופה (צללית מאחור) בפינה השמאלית התחתונה",
+   "crop": [
+    180,
+    0,
+    1080,
+    1600
+   ]
+  },
+  {
+   "src": "studio/real/bravo_v03.mov",
+   "grade": "sdr",
+   "in": 10.0,
+   "out": 10.88,
+   "pop": true,
+   "note": "קוביית לד מסתובבת"
+  },
+  {
+   "src": "studio/real/2026-12-03_backstage-IMG_7324.mov",
+   "in": 12.6,
+   "out": 14.6,
+   "note": "האלומה הלבנה, כדור האור ביד (נר 1: 10.3–12.5)"
+  }
  ],
  "texts": [
-  {"lines": ["ארבעה נרות בבית –", "ועל הבמה, הכול זוהר"], "from_seg": 0, "to_seg": 2, "y": 1300},
-  {"lines": ["גם הכדורים", "מאירים"], "from_seg": 3, "to_seg": 3, "y": 1320}
+  {
+   "lines": [
+    "ארבעה נרות בבית –",
+    "ועל הבמה, הכול זוהר"
+   ],
+   "from_seg": 0,
+   "to_seg": 2,
+   "y": 1300
+  },
+  {
+   "lines": [
+    "גם הכדורים –",
+    "וגם הקובייה"
+   ],
+   "from_seg": 4,
+   "to_seg": 5,
+   "y": 1320
+  }
  ],
- "closer": {"dur": 3.9, "fade_in": 0.56, "lines": ["חג אורים שמח", "חנוכה 2026"], "greet_y": 1300},
- "music": {"start": 30.5, "whoosh_gain": 0.16}
+ "closer": {
+  "dur": 3.9,
+  "fade_in": 0.56,
+  "lines": [
+   "חג אורים שמח",
+   "חנוכה 2026"
+  ],
+  "greet_y": 1300
+ },
+ "music": {
+  "start": 30.5,
+  "whoosh_gain": 0.16
+ }
 }
