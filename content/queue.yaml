@@ -719,8 +719,10 @@ posts:
   caption: ''
   idea: סטורי ראש העין – טקסט צרוב
   approved: true
-  status: scheduled
+  status: published
   story_only: true
+  story_id: '18336585160262904'
+  published_at: 2026-12-03T15:34+02:00
 - date: '2026-12-03'
   time: '19:00'
   media:
