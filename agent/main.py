@@ -330,6 +330,12 @@ def cmd_reply(cfg: Config, _args) -> None:
                     lambda txt, rid=sender.get("id"): ig.send_dm(rid, txt), thread=thread)
             except InstagramError as e:
                 log.warning("DM reply failed: %s", e)
+                # don't retry the same message every run; surface it to Israel instead
+                if not cfg.dry_run:
+                    seen.add(f"m:{last['id']}")
+                    handled.append(f"m:{last['id']}")
+                activity.append(f"⚠️ **הודעה פרטית** מ-@{sender.get('username', '?')} – לא נשלחה תשובה אוטומטית "
+                                f"(מחוץ לחלון 24 השעות של אינסטגרם או הודעה בלי טקסט). כדאי לענות ידנית באפליקציה.")
 
     save_state("handled", handled[-5000:])
     if activity:
