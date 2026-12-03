@@ -186,3 +186,15 @@
 - אינסטגרם + פייסבוק: 4.12 13:00 – `reply-age` יוצא, ונכנס "מהקלעים לבמה".
 - טיקטוק: 4.12 11:00 – `trend-hanukkah-table` (הטיוטה שחיכתה לך) יוצא, ונכנס "מהקלעים לבמה".
 - ההחלפה נעשית רק כשהסרטון עובר את רוני ואת הדס. אם הוא לא מוכן עד 4.12 בשעה 10:30, הפוסטים הקיימים נשארים במקומם.
+
+## נר ראשון 3.12 – קלינג
+**נועה (צלמת AI) בחרה שוט אחד – פתיח:** ניצוץ מדליק את הנר הראשון, והלהבה הופכת לפנס במה. אין אנשים ואין ידיים בשוט. **הגיבוי מוכן:** אם השוט לא מגיע בזמן, הסרטון יוצא עם פתיח התלת מימד של אביב (Blender), שכבר רונדר.
+- **כלי:** `image_to_video`. אם אין תמיכה, `omni_ref_video` עם התמונה כ-image_1.
+- **מודל:** `kling-video-v3_0_omni`. אפשר גם `v4_0`, אם הוא זמין בחשבון ולא יקר יותר.
+- **משך:** 5 ש׳, ‏9:16, ‏1080×1920. בעריכה משתמשים בכ-2.6 ש׳ (0.0–2.6).
+- **פריים פתיחה (reference):** `studio/edits/first-candle/kling_ref_start.jpg`. זה הפריים הראשון של פתיח התלת מימד: חנוכייה מפליז במאקרו, הנר הראשון כבוי, והשמש דולקת ברקע בבוקה. כך השוט מתחבר לגיבוי ולסגיר.
+- **פרומפט (EN):**
+  `Extreme macro shot in near darkness: an unlit white wax Hanukkah candle in a brass menorah, the lit shamash glowing softly out of focus in the background. A single tiny golden ember drifts in slowly from the right and touches the wick; the wick catches and a real candle flame blooms, flickering naturally. The camera pushes slowly into the flame until it fills the frame, and the flame's glow turns into a bright warm theatre spotlight beam cutting through stage haze. Photoreal, 50mm macro lens, shallow depth of field, gentle handheld micro-shake, film grain, warm gold and deep purple palette. No people, no hands, no text, no logos.`
+- **Negative:** `people, hands, fingers, face, text, letters, watermark, logo, extra candles lit, cartoon, CGI look, oversaturated, fire spreading`
+- **עלות משוערת:** בערך 35–70 קרדיטים לשוט אחד של 5 ש׳, לפי המודל והמצב (std/pro). המספר המדויק – לבדוק ב-`query_membership_and_credits` לפני השליחה. היתרה כ-500. **ניסיון אחד בלבד, בלי ריצות ניסיון.**
+- **שילוב:** ה-AI מחליף את 0–2.6 ש׳ (הפתיח). הטקסט "נר ראשון / של חנוכה" נשאר מעליו. ב-.txt מסמנים AI, ובתור `ai_generated: true`. אין תווית AI על המסך.
