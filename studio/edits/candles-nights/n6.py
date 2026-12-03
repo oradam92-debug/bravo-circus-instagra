@@ -62,6 +62,9 @@ for f in range(NT):
     if t < T_H:
         k = max(j for j in range(len(SH)) if T0[j] <= t); u = (t - T0[k]) / D[k]
         fr = grade(f32(CL[k][min(int((t - T0[k]) * FPS), len(CL[k]) - 1)]), k)
+        if k == 1:   # רוני: ב-7325 יש צלליות של אנשים בחושך בתחתית (צוות/קהל – לא ברור) ← טשטוש + החשכה של 1450–1920, כמו בנר 1
+            m = np.clip((yy[:, :1] - 1450) / 120, 0, 1)[..., None]
+            fr = fr * (1 - m) + cv2.GaussianBlur(fr, (0, 0), 30) * 0.55 * m
         (P, col) = TG[k]
         img, (sx, sy) = push(fr, P, u)
         # האור של השוט גדל וממלא את המסך ב-0.45 ש׳ האחרונות
