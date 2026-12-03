@@ -828,12 +828,13 @@ posts:
   cover_group: candle-1
   caption: 'נר 1 של חנוכה 🕎 הנס של האור – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
   ai: false
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   source: פתיח תלת מימד (1.6 ש׳, CGI) + צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י ישראל 1.12 – החלפת candle-1, בלי תווית AI
   buffer_id: 6b0f5092667b9591ecebb4af
   scheduled_for: 2026-12-04 17:30
+  withdrawn_reason: "הוחלף בסרטון נר 1 החדש (החלטת ישראל 3.12)"
 - id: candle-2
   date: '2026-12-05'
   time: '19:30'

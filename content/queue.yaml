@@ -830,8 +830,10 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
   idea: 'סבב רענון 1: candle-1 – עם פתיח תלת מימד (אביב/יונתן), הוחלף באישור ישראל 1.12'
-  approved: true
+  approved: false
+  status: withdrawn
   ai_generated: true
+  withdrawn_reason: "הוחלף בסרטון נר 1 החדש (החלטת ישראל 3.12)"
 - date: '2026-12-04'
   time: '19:00'
   media:
