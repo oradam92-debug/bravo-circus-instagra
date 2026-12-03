@@ -832,7 +832,7 @@ posts:
   status: withdrawn
   source: פתיח תלת מימד (1.6 ש׳, CGI) + צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י ישראל 1.12 – החלפת candle-1, בלי תווית AI
-  buffer_id: 6b0f5092667b9591ecebb4af
+  buffer_id: null
   scheduled_for: 2026-12-04 17:30
   withdrawn_reason: הוחלף בסרטון נר 1 החדש (החלטת ישראל 3.12)
 - id: candle-2
@@ -847,7 +847,7 @@ posts:
   status: withdrawn
   source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
-  buffer_id: 6b109665b5555591eda1ae96
+  buffer_id: null
   scheduled_for: 2026-12-05 19:30
   withdrawn_reason: הוחלף בסרטון נר 2 החדש (החלטת ישראל 3.12)
 - id: candle-3
@@ -862,7 +862,7 @@ posts:
   status: withdrawn
   source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
-  buffer_id: 6b11b025e7e84c9dadfff454
+  buffer_id: null
   scheduled_for: 2026-12-06 19:30
   withdrawn_reason: הוחלף בסרטון נר 3 החדש (החלטת ישראל 3.12)
 - id: candle-4
@@ -1167,7 +1167,7 @@ posts:
   caption: 'שבוע טוב וחג אורים שמח 🕎 נר שני – ועל הבמה הכול בזוגות. עם מי אתם מדליקים את הנרות השנה? 👇 (החנוכייה – תלת מימד, השאר צילום אמיתי) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרשני #חנוכה2026'
   ai: false
   approved: false
-  buffer_id: 6b11b023b350f86725646059
+  buffer_id: null
   status: withdrawn
   source: 'נר שני 3.12 – "שניים על הבמה": סרטון הנר של הערב (החלטת ישראל 3.12 "כל נר סרטון חדש"). פתיח וסגיר תלת מימד (Blender) + צילום אמיתי. רילס + סטורי + פייסבוק'
   review: אושר ע"י אורן (סמכות תור + הוראת ישראל 3.12 "כל נר סרטון חדש") אחרי רוני והדס
