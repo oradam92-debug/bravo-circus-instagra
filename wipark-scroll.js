@@ -784,6 +784,36 @@ const ICON = {
   play: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l13.2-8.5a1 1 0 0 0 0-1.7L7.5 2.6A1 1 0 0 0 6 3.5z"/></svg>',
   snd: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>'
 };
+
+/* English home: same page, translated strings, left-to-right */
+const HOME_EN = [
+  ['מאז 2016 · מעל מיליון מבקרים · בכל חג פארק במקום אחר בארץ', 'Since 2016 · Over a million visitors · A new location every holiday'],
+  ['מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה', 'WIPARK giant red and white double obstacle course, from above'],
+  ['WIPARK – פארק האקסטרים הגדול בישראל', 'WIPARK – Israel&#39;s biggest extreme park'],
+  ['פארק האקסטרים המתנפח הגדול בישראל', 'Israel&#39;s biggest inflatable extreme park'],
+  ['מכירת הכרטיסים נפתחת בקרוב', 'Ticket sales open soon'],
+  ['מכירת הכרטיסים תיפתח בקרוב', 'Ticket sales open soon'],
+  ['בכל חג פארק במקום אחר בארץ', 'A new location every holiday'],
+  ['בכל חג – במקום אחר בארץ.', 'Every holiday – somewhere new in Israel.'],
+  ['<span>פארק האקסטרים</span><em>הגדול בישראל.</em>', '<span>Israel&#39;s biggest</span><em>extreme park.</em>'],
+  ['<span>מתקני ענק לגדולים,</span><span>מתחם לקטנטנים.</span>', '<span>Giant rides for big kids,</span><span>a zone for little ones.</span>'],
+  ['<span>הפארק הבא</span><em>בדרך.</em>', '<span>The next park</span><em>is on its way.</em>'],
+  ['מבית בראבו · מאז ', 'by Bravo · since '],
+  ['מעל מיליון מבקרים', 'Over a million visitors'],
+  ['דברו איתנו בוואטסאפ', 'Talk to us on WhatsApp'],
+  ['קייטנות וקבוצות', 'Camps &amp; groups'],
+  ['למנהלי תרבות', 'For municipalities'],
+  ['לראש העמוד', 'back to top'],
+  ['סרטון WIPARK', 'WIPARK video'],
+  ['צפו בסרטון', 'Watch the video'],
+  ['עוד באתר', 'More'],
+  ['פעולות מהירות', 'Quick actions'],
+  ['באינסטגרם', 'on Instagram'], ['בפייסבוק', 'on Facebook'], ['בטיקטוק', 'on TikTok'],
+  ['כרטיסים', 'Tickets'], ['בקרוב', 'Soon'], ['מאז ', 'Since '],
+  [encodeURIComponent('היי WIPARK, אשמח לשמוע על הפארק הבא'), encodeURIComponent('Hi WIPARK, I would love to hear about the next park')]
+];
+function toEnglish(h) { HOME_EN.forEach(([a, b]) => { h = h.split(a).join(b); }); return h; }
+
 function homeHtml(A, U, TIX) {
   const logo = A + 'assets/web/wipark-logo.webp', H = A + 'assets/home/';
   const wa = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(HOME_WA);
@@ -1066,12 +1096,15 @@ class WiparkScroll extends HTMLElement {
       setupKaytana(this);
     } else {
       const top = page === 'home';
-      const U = { home: top ? '#top' : '../', tarbut: top ? 'tarbut/' : '#top', kaytana: top ? 'kaytana/' : '../kaytana/' };
+      const EN = top && (this.getAttribute('lang') || '').toLowerCase() === 'en';
+      const U = EN ? { home: '#top', tarbut: '../tarbut/', kaytana: '../kaytana/' } : { home: top ? '#top' : '../', tarbut: top ? 'tarbut/' : '#top', kaytana: top ? 'kaytana/' : '../kaytana/' };
       if (top) {
         const TIX = (cls, label) => TICKETS_URL
           ? `<a class="btn ${cls}" href="${TICKETS_URL}" target="_blank" rel="noopener">${label}</a>`
           : `<span class="btn ${cls} off" role="link" aria-disabled="true" title="מכירת הכרטיסים תיפתח בקרוב">${label}<i>בקרוב</i></span>`;
-        root.innerHTML = '<style>' + CSS + HCSS + '</style>' + homeHtml(A, U, TIX);
+        let H = homeHtml(A, U, TIX);
+        if (EN) { H = toEnglish(H).replace('<div class="hm" id="top">', '<div class="hm" id="top" dir="ltr" lang="en">'); this.setAttribute('dir', 'ltr'); }
+        root.innerHTML = '<style>' + CSS + HCSS + (EN ? ':host{direction:ltr;text-align:left}' : '') + '</style>' + H;
         setupHome(this);
       } else {
         root.innerHTML = '<style>' + CSS + '</style>' + html(A, page, U);
