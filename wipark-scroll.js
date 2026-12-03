@@ -7,7 +7,7 @@
 'use strict';
 if (customElements.get('wipark-scroll')) return;
 
-const LEAD_EMAIL = 'oradam92@gmail.com';
+const LEAD_EMAIL = '6b6f0eb3de61bef24b3156ef3a52b95d'; /* FormSubmit alias – leads go to the owner's inbox, address not exposed */
 const TICKETS_URL = ''; /* קישור למכירת הכרטיסים. ריק = המכירה סגורה: הכפתור מוצג אבל לא לחיץ */
 const PHONE_INTL = '972502668089';
 const SCRIPT_BASE = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
