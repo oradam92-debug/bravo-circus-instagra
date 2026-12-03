@@ -20,7 +20,7 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
-      ENABLE_DMS: ${{ vars.ENABLE_DMS || 'false' }}
+      ENABLE_DMS: ${{ vars.ENABLE_DMS || 'true' }}
       AUTO_APPROVE: ${{ vars.AUTO_APPROVE || 'true' }}
       CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
     steps:
