@@ -308,7 +308,12 @@ def cmd_reply(cfg: Config, _args) -> None:
     # direct messages (only inside Instagram's 24h reply window)
     if cfg.enable_dms:
         cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=23)
-        for conv in ig.conversations():
+        try:
+            convs = ig.conversations()
+        except InstagramError as e:
+            log.warning("DMs skipped: %s", e)
+            convs = []
+        for conv in convs:
             msgs = conv.get("messages", {}).get("data", [])
             if not msgs:
                 continue
@@ -320,8 +325,11 @@ def cmd_reply(cfg: Config, _args) -> None:
             if created < cutoff:
                 continue
             thread = [f"{m.get('from', {}).get('username')}: {m.get('message', '')}" for m in reversed(msgs)]
-            act(f"m:{last['id']}", "הודעה פרטית", last.get("message", ""), sender.get("username", "?"),
-                lambda txt, rid=sender.get("id"): ig.send_dm(rid, txt), thread=thread)
+            try:
+                act(f"m:{last['id']}", "הודעה פרטית", last.get("message", ""), sender.get("username", "?"),
+                    lambda txt, rid=sender.get("id"): ig.send_dm(rid, txt), thread=thread)
+            except InstagramError as e:
+                log.warning("DM reply failed: %s", e)
 
     save_state("handled", handled[-5000:])
     if activity:
