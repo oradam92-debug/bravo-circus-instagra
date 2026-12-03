@@ -843,12 +843,13 @@ posts:
   cover_group: candle-2
   caption: 'נר 2 של חנוכה 🕎 עפים באוויר – איזה נר הכי אהבתם עד עכשיו? 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #8נרות'
   ai: false
-  approved: true
-  status: scheduled
+  approved: false
+  status: withdrawn
   source: צילום אמיתי – סדרת "8 נרות – 8 רגעים"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
   buffer_id: 6b109665b5555591eda1ae96
   scheduled_for: 2026-12-05 19:30
+  withdrawn_reason: "הוחלף בסרטון נר 2 החדש (החלטת ישראל 3.12)"
 - id: candle-3
   date: '2026-12-06'
   time: '19:30'
@@ -1152,3 +1153,14 @@ posts:
   approved: true
   buffer_id: null
   status: pending
+- id: candle-night-2
+  date: '2026-12-05'
+  time: '17:45'
+  media: incoming/2026-12-05_candle-night-2.mp4
+  caption: 'שבוע טוב וחג אורים שמח 🕎 נר שני – ועל הבמה הכול בזוגות. עם מי אתם מדליקים את הנרות השנה? 👇 (החנוכייה – תלת מימד, השאר צילום אמיתי) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרשני #חנוכה2026'
+  ai: false
+  approved: true
+  buffer_id: null
+  status: pending
+  source: 'נר שני 3.12 – "שניים על הבמה": סרטון הנר של הערב (החלטת ישראל 3.12 "כל נר סרטון חדש"). פתיח וסגיר תלת מימד (Blender) + צילום אמיתי. רילס + סטורי + פייסבוק'
+  review: אושר ע"י אורן (סמכות תור + הוראת ישראל 3.12 "כל נר סרטון חדש") אחרי רוני והדס
