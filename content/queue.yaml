@@ -797,7 +797,9 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
   idea: 'סבב רענון 2: reply-age'
-  approved: true
+  approved: false
+  status: withdrawn
+  withdrawn_reason: הוחלף ב"ככה מצלמים את החנוכייה" (אישור ישראל 3.12 23:27)
 - date: '2026-12-04'
   time: '15:45'
   media:
@@ -1206,7 +1208,7 @@ posts:
   approved: false
   status: withdrawn
   ai_generated: true
-  withdrawn_reason: "הוחלף בסרטון נר 5 החדש (candle-night-5, סבב 2, 3.12)"
+  withdrawn_reason: הוחלף בסרטון נר 5 החדש (candle-night-5, סבב 2, 3.12)
 - date: '2026-12-08'
   time: '19:00'
   media:
@@ -1451,7 +1453,7 @@ posts:
   approved: false
   status: withdrawn
   ai_generated: true
-  withdrawn_reason: "הוחלף בסרטון נר 8 החדש (candle-night-8, סבב 2, 3.12)"
+  withdrawn_reason: הוחלף בסרטון נר 8 החדש (candle-night-8, סבב 2, 3.12)
 - date: '2026-12-11'
   time: '16:00'
   media:
@@ -1607,7 +1609,7 @@ posts:
   status: withdrawn
   ai_generated: false
   hold_reason: ממתין לאישור ישראל אחרי הערה על נר 2 (3.12 21:17)
-  withdrawn_reason: "סבב 1 – מוחלף ב-candle-night-3-v2 (צורה חדשה, ישראל 3.12)"
+  withdrawn_reason: סבב 1 – מוחלף ב-candle-night-3-v2 (צורה חדשה, ישראל 3.12)
 - date: '2026-12-07'
   time: '16:00'
   media:
@@ -1633,7 +1635,7 @@ posts:
   status: withdrawn
   ai_generated: false
   hold_reason: ממתין לאישור ישראל אחרי הערה על נר 2 (3.12 21:17)
-  withdrawn_reason: "סבב 1 – מוחלף ב-candle-night-4-v2 (צורה חדשה, ישראל 3.12)"
+  withdrawn_reason: סבב 1 – מוחלף ב-candle-night-4-v2 (צורה חדשה, ישראל 3.12)
 - date: '2026-12-05'
   time: '17:45'
   media:
@@ -1754,3 +1756,26 @@ posts:
   approved: false
   ai_generated: true
   hold_reason: ממתין לאישור ישראל
+- date: '2026-12-04'
+  time: '12:00'
+  media:
+  - incoming/2026-12-03_hanukkiya-photo-hack.mp4
+  caption: 'טיפ קטן לנר הראשון הערב 🕎📸
+
+    רוצים שהחנוכייה תצא בתמונה כמו בגלויה? מכבים את האור בחדר, נוגעים בחנוכייה במסך של הטלפון ומורידים קצת את החשיפה (בדרך כלל גוררים את סמל השמש למטה). ככה רק הנרות זוהרים, עם כל החום שלהם ✨
+
+    נסו את הטריק הערב ותספרו לנו איך יצא.
+
+    ואצלנו? אור בתוך החושך – זה בדיוק מה שקורה על הבמה בכל מופע של קרקס החלומות.
+
+    מי אצלכם מדליק השנה את הנר הראשון? 👇
+
+    (חנוכייה בתלת מימד, הבמה – צילום אמיתי)
+
+    כרטיסים בקופת תל אביב – הקישור בביו
+
+
+    #חנוכה #חנוכה2026 #נרראשון #חנוכייה #טיפצילום #קרקסהחלומות #קרקסבראבו #חנוכהעםהילדים'
+  idea: 'טרנד שקד #2 – ככה מצלמים את החנוכייה (אנימציה + תלת מימד)'
+  approved: true
+  ai_generated: false
