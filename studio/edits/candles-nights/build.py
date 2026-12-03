@@ -101,15 +101,15 @@ def r3(x):
 N_OPEN = len(open_idx)
 T_IGN = (open_idx.index(next(v for v in open_idx if v >= IGN - 1))) / FPS
 KL = None
-if OP.get('kling'):   # נועה: פתיח קלינג (24fps). parts = [מ, עד, מהירות]; ignite = הרגע (בשניות של הקליפ) שהפתיל נתפס
-    K = OP['kling']; kf = read_frames(K['path'], 'scale=1080:1920:flags=lanczos,format=rgb24')
-    KL = []; T_IGN = None; tt = 0
+if OP.get('kling'):
+    # נועה: קלינג רק לקלוז-אפ על הלהבה החדשה, אחרי ההדלקה של Blender (החנוכייה הרחבה + הספירה נשארות מ-Blender).
+    # parts = [מ, עד, מהירות] בשניות של הקליפ (24fps). רוני: 0–2.0 בקליפ נפסל (מקל/גפרור מגיע לנר הלא נכון, כתם בקצה); 2.0–2.9 – השכן נראה כבוי.
+    K = OP['kling']; kf = read_frames(os.path.join(REPO, K['path']), 'scale=1080:1920:flags=lanczos,format=rgb24')
+    HOLD = OP.get('hold_frames', 30)
+    KL = [None] * HOLD
     for a0, a1, sp in K['parts']:
-        n = int(round((a1 - a0) / sp * FPS))
-        for k in range(n):
-            src_t = a0 + k / FPS * sp
-            if T_IGN is None and src_t >= K['ignite']: T_IGN = len(KL) / FPS
-            KL.append(kf[min(int(round(src_t * 24)), len(kf) - 1)])
+        for k in range(int(round((a1 - a0) / sp * FPS))):
+            KL.append(kf[min(int(round((a0 + k / FPS * sp) * 24)), len(kf) - 1)])
     N_OPEN = len(KL)
 
 # ---------------- ציר זמן ----------------
@@ -210,13 +210,21 @@ TXT = []
 for tx in CFG['texts']:
     im = block(tx['lines'], tx.get('size', 92), *CREAM)
     f0 = segs[tx['from_seg']]['f0']; f1 = segs[tx['to_seg']]['f0'] + segs[tx['to_seg']]['n']
-    TXT.append((im, f0, f1, tx['y']))
+    a_ = np.asarray(im)[..., 3]; rows = np.where(a_.max(1) > 200)[0]
+    y = min(tx['y'], 1495 - rows[-1] + im.height // 2)          # תחתית הדיו לא יורדת מתחת ל-1495 (אזור בטוח עד 1510)
+    print('text', tx['lines'], 'ink y', y - im.height // 2 + rows[0], '..', y - im.height // 2 + rows[-1], flush=True)
+    TXT.append((im, f0, f1, y))
 CREDIT = text_rgba('צילום: Alena Circus Photo', 34, *CREAM) if any(s['src'].endswith('.jpg') for s in segs) else None
 logo = Image.open('/tmp/fc/logo_key.png'); logo = logo.resize((660, int(logo.height * 660 / logo.width)), Image.LANCZOS)
 house = text_rgba('מבית בראבו', 54, *CREAM)
-greet = block(C['lines'][:-1], 100, *GOLD, glow=16)
+greet = block(C['lines'][:-1], C.get('greet_size', 92), *GOLD, glow=16)
 year = text_rgba(C['lines'][-1], 54, *CREAM)
-CL_Y = C.get('greet_y', 1250)
+# רוני (נר 3): "חנוכה 2026" ירד מתחת ל-y 1510 – מעגנים מלמטה: התחתית של הגליפים (בלי ה-pad של 34) ב-1495
+def ink(im):   # גבולות הדיו האמיתיים (alpha של הטקסט, בלי הצל הרך)
+    a = np.asarray(im)[..., 3]; rows = np.where(a.max(1) > 200)[0]; return rows[0], rows[-1]
+_yt, _yb = ink(year); YEAR_Y = 1495 - _yb
+_gt, _gb = ink(greet); CL_Y = YEAR_Y + _yt - 14 - _gb
+print('closer text ink y:', CL_Y + _gt, '..', YEAR_Y + _yb, flush=True)
 
 # ---------------- ניצוצות (נטע/ליאור) – סגנון אחר בכל ערב ----------------
 PS = CFG.get('particles', 'trails')
@@ -278,16 +286,29 @@ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_f
                         '-pix_fmt', 'yuv420p', OUT], stdin=subprocess.PIPE)
 FLASH = 6
 CL_RANGE = C.get('frames', [IGN + 8, PUSH - 1])     # הפריים הרחב, כל הנרות דולקים
+# רוני (נר 2): הברכה ישבה על בסיס החנוכייה – מקטינים את הסגיר סביב קו הלהבות (y≈620), כמו zoom_out של נר 1
+ZS, ZCY = C.get('zoom', 0.88), C.get('zoom_cy', 620)
+_zw, _zh = round(W * ZS), round(H * ZS); _zx, _zy = (W - _zw) // 2, int(ZCY - ZCY * ZS)
+_zm = np.zeros((_zh, _zw), np.float32); _zm[28:-28, 28:-28] = 1; _zm = cv2.GaussianBlur(_zm, (0, 0), 12)[..., None]
+def zoom_out(cl):
+    out = cv2.GaussianBlur(cl, (0, 0), 30) * 0.9
+    sm = cv2.resize(cl, (_zw, _zh), interpolation=cv2.INTER_AREA)
+    out[_zy:_zy + _zh, _zx:_zx + _zw] = out[_zy:_zy + _zh, _zx:_zx + _zw] * (1 - _zm) + sm * _zm
+    return out
 for f in range(TOTAL):
     t = f / FPS
     if f < N_OPEN:
-        if KL is not None: img = KL[f].astype(np.float32) / 255
+        if KL is not None and KL[f] is not None:
+            img = KL[f].astype(np.float32) / 255
+            kk = f - KL.index(next(x for x in KL if x is not None))
+            if kk < 5:   # כניסה לקלוז-אפ: הבזק קצר מהלהבה של Blender
+                img = np.clip(img + (1 - kk / 5) ** 2 * 0.8, 0, 1)
         else:
             img = r3(open_idx[f]); img = match_spark(img, t)
         k = f - (N_OPEN - FLASH)
         if k >= 0:
             a = smooth((k + 1) / FLASH); img = np.clip(img * (1 + 2.5 * a) + a * np.array([0.9, 0.7, 0.4]) * 0.8, 0, 1)
-        a = 1 - ramp(t, (N_OPEN - 24) / FPS, 0.3)
+        a = 1 - ramp(t, ((HOLD - 8) if KL is not None else (N_OPEN - 24)) / FPS, 0.3)
         ty = OP.get('title_y', 290)
         # רוני (נר 2): בוקה מאחורי הכותרת נראה כמו נקודה בין המילים – מחשיכים רצועה רכה מאחורי הכותרת
         band = np.exp(-((yy[:, :1] - (ty + 130)) / 150) ** 2)[..., None] * 0.6 * a
@@ -309,13 +330,13 @@ for f in range(TOTAL):
         if f >= F_CLOSE:
             tc = (f - F_CLOSE) / FPS
             jf = CL_RANGE[0] + (f - F_CLOSE) * (CL_RANGE[1] - CL_RANGE[0]) / max(1, N_CLOSE - 1)
-            cl = r3(jf) * (0.55 + 0.45 * smooth(ramp(tc, 0.0, 0.9)))
+            cl = zoom_out(r3(jf)) * (0.55 + 0.45 * smooth(ramp(tc, 0.0, 0.9)))
             a = smooth(ramp(f, F_CLOSE, N_FADE))
             img = img * (1 - a) + cl * a
             comp(img, logo, 540 - logo.width // 2, 290, smooth(ramp(tc, 0.9, 0.5)))
             comp(img, house, 540 - house.width // 2, 290 + logo.height - 6, smooth(ramp(tc, 1.1, 0.5)))
             comp(img, greet, 540 - greet.width // 2, CL_Y, smooth(ramp(tc, 1.3, 0.5)))
-            comp(img, year, 540 - year.width // 2, CL_Y + greet.height - 10, smooth(ramp(tc, 1.5, 0.5)))
+            comp(img, year, 540 - year.width // 2, YEAR_Y, smooth(ramp(tc, 1.5, 0.5)))
     if f >= N_OPEN - 3: img = particles(img, f)
     enc.stdin.write((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8).tobytes())
 enc.stdin.close(); enc.wait()
