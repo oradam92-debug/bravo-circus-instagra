@@ -16,7 +16,7 @@ ap.add_argument("--samples", type=int, default=128)
 ap.add_argument("--frames", type=int, default=1)
 ap.add_argument("--lit", type=int, default=8, help="כמה נרות דולקים (חוץ מהשמש), מימין לשמאל")
 ap.add_argument("--ignite", type=int, default=0, help="פריים שבו נדלק הנר החדש (נר מספר --lit); 0 = כולם דולקים מההתחלה")
-ap.add_argument("--cam", default="dolly", choices=["dolly", "opener", "macro", "hero"],
+ap.add_argument("--cam", default="dolly", choices=["dolly", "opener", "macro", "hero", "room"],
                 help="opener = דחיפה קצרה פנימה לפתיח של פרק נרות; macro = מאקרו על הנר הראשון, השמש בבוקה מאחור, דחיפה אל תוך הלהבה (נר ראשון 3.12)")
 ap.add_argument("--range", type=int, nargs=2, metavar=("FIRST", "LAST"), help="לרנדר רק פריימים FIRST..LAST (להמשך רינדור שנקטע / חלוקה למנות); בלי קידוד MP4")
 ap.add_argument("--push-start", type=int, default=30, help="macro/hero: פריים שבו מתחילה הדחיפה אל הלהבה")
@@ -28,6 +28,12 @@ ap.add_argument("--dist", type=float, default=2.45, help="hero: מרחק בפר�
 ap.add_argument("--bokeh-seed", type=int, default=7, help="פיזור אחר של אורות הבמה ברקע לכל ערב")
 ap.add_argument("--project-only", action="store_true", help="רק לכתוב flame.json (מיקום הלהבה החדשה במסך לכל פריים), בלי רינדור")
 ap.add_argument("--warm", type=float, default=0.33, help="שיעור האורות החמים מול הסגולים ברקע (0..1)")
+# טרנד "ככה מצלמים את החנוכייה" (3.12): סלון ביתי במקום במה. --room-light = עוצמת תאורת התקרה (0 = כבוי, רק הנרות),
+# --exposure = חשיפת "המצלמה" (כמו סרגל החשיפה בטלפון). המצלמה קבועה (--cam room) – כל התנועה בעריכה, כדי שהמעברים יתאימו.
+ap.add_argument("--set", default="stage", choices=["stage", "room"])
+ap.add_argument("--room-light", type=float, default=1.0)
+ap.add_argument("--exposure", type=float, default=0.0)
+ap.add_argument("--flame-energy", type=float, default=1.4, help="עוצמת אור של כל להבה (W); בסלון צריך יותר כדי שהנרות יאירו את הפליז והשולחן")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 random.seed(7)
 
@@ -43,6 +49,7 @@ sc.render.fps = 25
 sc.frame_start, sc.frame_end = 1, a.frames
 sc.view_settings.view_transform = "AgX"
 sc.view_settings.look = "AgX - Medium High Contrast"
+sc.view_settings.exposure = a.exposure
 sc.render.film_transparent = False
 
 # ---------- חומרים ----------
@@ -155,7 +162,7 @@ for i, (x, z) in enumerate(cups):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=0.0085, location=(x, 0, fz + 0.004)); f = bpy.context.object
         f.scale = (1, 1, 2.9); obj(f, flame_mat(i))
         bpy.ops.object.light_add(type="POINT", location=(x, 0, fz + 0.01)); L = bpy.context.object
-        L.data.energy = 1.4; L.data.color = (1.0, 0.62, 0.3); L.data.shadow_soft_size = 0.006
+        L.data.energy = a.flame_energy; L.data.color = (1.0, 0.62, 0.3); L.data.shadow_soft_size = 0.006
         flames.append((f, L, random.uniform(0, 100), i == order[a.lit - 1] and a.ignite > 0))
 
 # הבהוב – רעש עדין בגובה, נטייה ועוצמה
@@ -173,31 +180,82 @@ for f, L, ph, new in flames:
         g = ignite_curve(fr) if new else 1.0
         f.scale = (g * 0.9 + 0.1 * (g > 0), g + 1e-4, 2.9 * s * g + 1e-4)
         f.rotation_euler = (0.06 * math.sin(t * 5.1), 0.08 * math.sin(t * 4.3), 0)
-        L.data.energy = 1.4 * (0.85 + 0.15 * s) * g
+        L.data.energy = a.flame_energy * (0.85 + 0.15 * s) * g
         if a.frames > 1:
             f.keyframe_insert("scale", frame=fr); f.keyframe_insert("rotation_euler", frame=fr); L.data.keyframe_insert("energy", frame=fr)
 
-# ---------- במה ----------
-bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, 0)); obj(bpy.context.object, M_FLOOR)
-# אורות במה מטושטשים ברקע (בוקה) בסגול-זהב של המותג
-_rb = random.Random(a.bokeh_seed)
-for k in range(26):
-    x, z = _rb.uniform(-3, 3), _rb.uniform(0.3, 3.5)
-    col = (0.55, 0.2, 1.0) if _rb.random() > a.warm * 1.5 else _rb.choice([(1.0, 0.7, 0.25), (1.0, 0.5, 0.15)])
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=_rb.uniform(0.03, 0.07), location=(x, 6 + _rb.uniform(0, 3), z))
-    obj(bpy.context.object, mat(f"bokeh{k}", emit=col, strength=_rb.uniform(6, 18)))
-# אור מילוי סגול מאחור + אור כתר זהוב
-bpy.ops.object.light_add(type="AREA", location=(0, 2.5, 1.6)); L = bpy.context.object
-L.data.energy = 30; L.data.size = 2; L.data.color = (0.5, 0.25, 1.0); L.rotation_euler = (math.radians(-60), 0, 0)
-bpy.ops.object.light_add(type="SPOT", location=(-1.2, -1.0, 2.4)); L = bpy.context.object
-L.data.energy = 90; L.data.spot_size = math.radians(30); L.data.color = (1.0, 0.8, 0.55); L.data.shadow_soft_size = 0.3
-L.rotation_euler = (Vector((0, 0, 0.4)) - L.location).to_track_quat("-Z", "Y").to_euler()
+def build_room():
+    """סלון ביתי (טרנד צילום החנוכייה 3.12): שולחן עץ, קיר, חלון לילה עם אורות רחוב, צלחת סופגניות וספל. בלי אנשים."""
+    wood = mat("wood", (0.33, 0.17, 0.08), rough=0.28, coat=0.4)
+    nt = wood.node_tree; b = nt.nodes["Principled BSDF"]
+    wv = nt.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 3.0; wv.inputs["Distortion"].default_value = 9; wv.inputs["Detail"].default_value = 6
+    cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.16, 0.07, 0.03, 1); cr.color_ramp.elements[1].color = (0.36, 0.19, 0.09, 1)
+    nt.links.new(wv.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
+    bpy.ops.mesh.primitive_cube_add(location=(0, -0.1, -0.02)); t = bpy.context.object; t.scale = (1.6, 1.1, 0.02); obj(t, wood)
+    # רצפה, קיר אחורי (עם פתח לחלון), קיר צד
+    bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, -0.76)); obj(bpy.context.object, mat("floor", (0.25, 0.2, 0.16), rough=0.6))
+    M_WALL = mat("wall", (0.78, 0.72, 0.62), rough=0.85)
+    for (x, z, sx, sz) in ((1.1, 0.6, 1.5, 1.6), (-2.05, 0.6, 0.65, 1.6), (-0.9, -0.42, 0.5, 0.58), (-0.9, 1.75, 0.5, 0.45)):
+        bpy.ops.mesh.primitive_cube_add(location=(x, 1.6, z)); w_ = bpy.context.object; w_.scale = (sx, 0.03, sz); obj(w_, M_WALL)
+    # חלון: לילה כחול כהה + אורות רחוב רחוקים (בוקה כשהחדר חשוך)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.9, 3.5, 0.75), rotation=(math.pi / 2, 0, 0)); s_ = bpy.context.object; s_.scale = (4, 4, 1)
+    obj(s_, mat("night", (0, 0, 0), emit=(0.015, 0.03, 0.1), strength=0.05))
+    _rw = random.Random(11)
+    for k in range(9):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=_rw.uniform(0.02, 0.04), location=(_rw.uniform(-1.3, -0.5), 3.3, _rw.uniform(0.2, 1.1)))
+        obj(bpy.context.object, mat(f"street{k}", emit=_rw.choice([(1.0, 0.62, 0.25), (1.0, 0.78, 0.45), (0.9, 0.85, 0.7)]), strength=_rw.uniform(8, 20)))
+    M_FR = mat("frame", (0.9, 0.88, 0.84), rough=0.5)
+    for (x, z, sx, sz) in ((-0.9, -0.13, 0.52, 0.03), (-0.9, 1.32, 0.52, 0.03), (-1.4, 0.6, 0.03, 0.75), (-0.4, 0.6, 0.03, 0.75), (-0.9, 0.6, 0.015, 0.72)):
+        bpy.ops.mesh.primitive_cube_add(location=(x, 1.58, z)); f_ = bpy.context.object; f_.scale = (sx, 0.04, sz); obj(f_, M_FR)
+    # תמונה ממוסגרת על הקיר + מדף עם צמח (עומק ברקע)
+    bpy.ops.mesh.primitive_cube_add(location=(0.75, 1.56, 0.95)); p_ = bpy.context.object; p_.scale = (0.28, 0.015, 0.2); obj(p_, mat("pframe", (0.12, 0.08, 0.05), rough=0.4))
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0.75, 1.54, 0.95), rotation=(math.pi / 2, 0, 0)); q_ = bpy.context.object; q_.scale = (0.5, 0.34, 1)
+    obj(q_, mat("print", (0.45, 0.32, 0.5), rough=0.7))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.09, depth=0.18, location=(1.05, 1.25, 0.09)); obj(bpy.context.object, mat("pot", (0.7, 0.42, 0.28), rough=0.6))
+    for k in range(7):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=random.uniform(0.07, 0.11), location=(1.05 + random.uniform(-0.12, 0.12), 1.25 + random.uniform(-0.08, 0.08), 0.26 + random.uniform(0, 0.25)))
+        obj(bpy.context.object, mat(f"leaf{k}", (0.08, 0.22, 0.07), rough=0.55))
+    # צלחת סופגניות + ספל, משמאל לחנוכייה ולפניה (לא מסתירים נרות)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.12, depth=0.012, location=(-0.42, -0.25, 0.006)); obj(bpy.context.object, mat("plate", (0.92, 0.92, 0.9), rough=0.15, coat=0.6))
+    for dx, dy in ((-0.04, -0.03), (0.05, 0.02)):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=0.05, location=(-0.42 + dx, -0.25 + dy, 0.045)); d_ = bpy.context.object; d_.scale.z = 0.62
+        obj(d_, mat("dough", (0.72, 0.38, 0.12), rough=0.6, sss=0.2))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.034, location=(-0.42 + dx, -0.25 + dy, 0.066)); s2 = bpy.context.object; s2.scale.z = 0.25
+        obj(s2, mat("sugar", (0.95, 0.94, 0.92), rough=0.9))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.04, depth=0.1, location=(0.5, -0.12, 0.05)); obj(bpy.context.object, mat("mug", (0.25, 0.32, 0.45), rough=0.25, coat=0.5))
+    # תאורת החדר: מנורת תקרה גדולה + מילוי קדמי = "אור דולק" שטוח ולבן
+    if a.room_light > 0:
+        bpy.ops.object.light_add(type="AREA", location=(0.2, -0.4, 1.9)); L = bpy.context.object
+        L.data.energy = 220 * a.room_light; L.data.size = 1.6; L.data.color = (0.92, 0.95, 1.0)
+        bpy.ops.object.light_add(type="AREA", location=(0.0, -2.2, 0.9)); L = bpy.context.object
+        L.data.energy = 120 * a.room_light; L.data.size = 2.0; L.data.color = (0.95, 0.97, 1.0); L.rotation_euler = (math.radians(80), 0, 0)
+    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.002, 0.002, 0.003, 1)
 
-# ערפל במה (volume) – אלומות אור, הדבר שהכי מוכר "במה אמיתית"
-w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
-w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.004, 0.002, 0.008, 1)
-vol = w.node_tree.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Density"].default_value = 0.025
-w.node_tree.links.new(vol.outputs[0], w.node_tree.nodes["World Output"].inputs["Volume"])
+if a.set == "room":
+    build_room()
+# ---------- במה ----------
+if a.set == "stage":
+    bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, 0)); obj(bpy.context.object, M_FLOOR)
+    # אורות במה מטושטשים ברקע (בוקה) בסגול-זהב של המותג
+    _rb = random.Random(a.bokeh_seed)
+    for k in range(26):
+        x, z = _rb.uniform(-3, 3), _rb.uniform(0.3, 3.5)
+        col = (0.55, 0.2, 1.0) if _rb.random() > a.warm * 1.5 else _rb.choice([(1.0, 0.7, 0.25), (1.0, 0.5, 0.15)])
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=_rb.uniform(0.03, 0.07), location=(x, 6 + _rb.uniform(0, 3), z))
+        obj(bpy.context.object, mat(f"bokeh{k}", emit=col, strength=_rb.uniform(6, 18)))
+    # אור מילוי סגול מאחור + אור כתר זהוב
+    bpy.ops.object.light_add(type="AREA", location=(0, 2.5, 1.6)); L = bpy.context.object
+    L.data.energy = 30; L.data.size = 2; L.data.color = (0.5, 0.25, 1.0); L.rotation_euler = (math.radians(-60), 0, 0)
+    bpy.ops.object.light_add(type="SPOT", location=(-1.2, -1.0, 2.4)); L = bpy.context.object
+    L.data.energy = 90; L.data.spot_size = math.radians(30); L.data.color = (1.0, 0.8, 0.55); L.data.shadow_soft_size = 0.3
+    L.rotation_euler = (Vector((0, 0, 0.4)) - L.location).to_track_quat("-Z", "Y").to_euler()
+
+    # ערפל במה (volume) – אלומות אור, הדבר שהכי מוכר "במה אמיתית"
+    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.004, 0.002, 0.008, 1)
+    vol = w.node_tree.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Density"].default_value = 0.025
+    w.node_tree.links.new(vol.outputs[0], w.node_tree.nodes["World Output"].inputs["Volume"])
 
 # ---------- מצלמה: 50 מ"מ, עומק שדה, דולי איטי + רעד יד קל ----------
 bpy.ops.object.empty_add(location=(0, 0, 0.36)); tgt = bpy.context.object
@@ -212,8 +270,14 @@ if a.cam == "macro":
     cam.data.lens = 60; cam.data.dof.aperture_fstop = 1.8
 if a.cam == "hero":
     nx, nz = xs[order[a.lit - 1]], cups[order[a.lit - 1]][1] + 0.144   # הלהבה של הנר החדש
+if a.cam == "room":
+    # מצלמה קבועה בגובה העיניים של מי שיושב ליד השולחן; כל החנוכייה + השולחן + החלון בפריים
+    cam.data.lens = 30; cam.data.dof.aperture_fstop = 2.2
+    tgt.location = (0, 0, 0.24); cam.location = (0.08, -2.05, 0.58)
 for fr in range(1, a.frames + 1):
     p = (fr - 1) / max(1, a.frames - 1)
+    if a.cam == "room":
+        continue
     if a.cam == "hero":
         q = min(1.0, max(0.0, (fr - a.push_start) / max(1, a.frames - a.push_start)))
         e = q ** 2.4                      # דחיפה שמאיצה אל תוך הלהבה החדשה
