@@ -385,19 +385,19 @@ function html(A, page, U) {
   const NAV = HOME
     ? `<a class="navlink" href="#park" data-jump>הפארק</a><a class="navlink" href="#venues" data-jump>איפה היינו</a><a class="navlink" href="${U.kaytana}">קייטנות וקבוצות</a><a class="navlink" href="${U.tarbut}">למנהלי תרבות</a>${TIX('btn-red', 'לכרטיסים')}`
     : `<a class="navlink" href="${U.home}">WIPARK</a><a class="navlink" href="${U.kaytana}">הרשמה לקייטנות</a><a class="btn btn-red" href="#contact" data-jump>קבלו הצעה</a>`;
-  const KICK = HOME ? 'WIPARK · מאז 2016 · מעל מיליון מבקרים' : 'WIPARK למנהלי תרבות · מאז 2016';
+  const KICK = HOME ? 'WIPARK · כבר 14 שנים · מעל 2 מיליון מבקרים' : 'WIPARK למנהלי תרבות · כבר 14 שנים';
   const H1 = HOME ? '<span>פארק האקסטרים</span><span>הגדול בישראל.</span>' : '<span>פארק אקסטרים שלם.</span><span>מגיע לעיר שלכם.</span>';
   const PANEL = HOME
-    ? `<p>מאז <span class="ltr">2016</span>, בכל שנה ובכל חג, פארק WIPARK במקום אחר בארץ: באצטדיונים, בהיכלים ובפארקים עירוניים. מעל מיליון מבקרים עד היום.</p>
+    ? `<p>כבר <span class="ltr">14</span> שנים, בכל שנה ובכל חג, פארק WIPARK במקום אחר בארץ: באצטדיונים, בהיכלים ובפארקים עירוניים. מעל 2 מיליון מבקרים עד היום.</p>
    <div class="acts">${TIX('btn-red', 'לרכישת כרטיסים')}<a class="btn btn-ghost" href="#park" data-jump>מה מחכה בפארק</a></div>`
     : `<p>עד <span class="ltr">5,000</span> מ״ר של מתקני ענק לאירועי החגים והקיץ ברשות שלכם. אתם נותנים שטח, ואנחנו מביאים, מקימים, מפעילים ומפרקים.</p>
    <div class="acts"><a class="btn btn-red" href="#contact" data-jump>קבלו הצעה ותוכנית העמדה</a><a class="btn btn-ghost" href="#venues" data-jump>איפה כבר היינו</a></div>`;
   const SCALE_H = HOME ? 'עשר שנים.<br>פארק אחד גדול.' : 'זה לא עוד מתנפח.<br>זה פארק.';
   const SCALE_P = HOME
-    ? 'WIPARK פועל מאז <span class="ltr">2016</span>, ובכל שנה ובכל חג מקים פארק אקסטרים במקום אחר בארץ. מסלולי נינג׳ה, קירות טיפוס בגובה <span class="ltr">7</span> מטרים, מסלולי מכשולים ענקיים ומתחם נפרד לקטנטנים, הכול בשטח אחד ועם צוות שמפעיל את הכול.'
-    : 'WIPARK הוא פארק האקסטרים המתנפח הגדול בישראל, ופועל מאז <span class="ltr">2016</span>: מסלולי נינג׳ה, קירות טיפוס בגובה <span class="ltr">7</span> מטרים, מסלולי מכשולים ענקיים ומתחם נפרד לקטנטנים. הכול בשטח אחד, עם צוות שמפעיל את הכול.';
+    ? 'WIPARK פועל כבר <span class="ltr">14</span> שנים, ובכל שנה ובכל חג מקים פארק אקסטרים במקום אחר בארץ. מסלולי נינג׳ה, קירות טיפוס בגובה <span class="ltr">7</span> מטרים, מסלולי מכשולים ענקיים ומתחם נפרד לקטנטנים, הכול בשטח אחד ועם צוות שמפעיל את הכול.'
+    : 'WIPARK הוא פארק האקסטרים המתנפח הגדול בישראל, ופועל כבר <span class="ltr">14</span> שנים: מסלולי נינג׳ה, קירות טיפוס בגובה <span class="ltr">7</span> מטרים, מסלולי מכשולים ענקיים ומתחם נפרד לקטנטנים. הכול בשטח אחד, עם צוות שמפעיל את הכול.';
   const M1 = HOME
-    ? '<div class="m in"><div class="bl"></div><div class="v ltr">2016</div><div class="k">השנה שבה הכול התחיל. מאז, פארק בכל שנה ובכל חג.</div></div>'
+    ? '<div class="m in"><div class="bl"></div><div class="v ltr">14</div><div class="k">שנים של אקסטרים, ופארק בכל שנה ובכל חג.</div></div>'
     : '<div class="m in"><div class="bl"></div><div class="v ltr" data-count="5000">5,000</div><div class="k">מ״ר בפארק הגדול שלנו. הקטן ביותר: <span class="ltr">1,000</span> מ״ר.</div></div>';
   return `
 <header class="bar" id="bar">
@@ -423,7 +423,7 @@ function html(A, page, U) {
  </div>
 </section>
 
-<div class="ticker" aria-label="WIPARK מאז 2016 בכל הארץ: תל אביב, פתח תקווה, אילת, ראשון לציון, חולון, רמת גן"><div class="tk-row" aria-hidden="true"><span>תל אביב</span><i>✦</i><span>פתח תקווה</span><i>✦</i><span>אילת</span><i>✦</i><span>ראשון לציון</span><i>✦</i><span>חולון</span><i>✦</i><span>רמת גן</span><i>✦</i><span>מאז 2016</span><i>✦</i><span>מעל מיליון מבקרים</span><i>✦</i><span>פארק האקסטרים הגדול בישראל</span><i>✦</i><span>תל אביב</span><i>✦</i><span>פתח תקווה</span><i>✦</i><span>אילת</span><i>✦</i><span>ראשון לציון</span><i>✦</i><span>חולון</span><i>✦</i><span>רמת גן</span><i>✦</i><span>מאז 2016</span><i>✦</i><span>מעל מיליון מבקרים</span><i>✦</i><span>פארק האקסטרים הגדול בישראל</span><i>✦</i></div></div>
+<div class="ticker" aria-label="WIPARK כבר 14 שנים בכל הארץ: תל אביב, פתח תקווה, אילת, ראשון לציון, חולון, רמת גן"><div class="tk-row" aria-hidden="true"><span>תל אביב</span><i>✦</i><span>פתח תקווה</span><i>✦</i><span>אילת</span><i>✦</i><span>ראשון לציון</span><i>✦</i><span>חולון</span><i>✦</i><span>רמת גן</span><i>✦</i><span>כבר 14 שנים</span><i>✦</i><span>מעל 2 מיליון מבקרים</span><i>✦</i><span>פארק האקסטרים הגדול בישראל</span><i>✦</i><span>תל אביב</span><i>✦</i><span>פתח תקווה</span><i>✦</i><span>אילת</span><i>✦</i><span>ראשון לציון</span><i>✦</i><span>חולון</span><i>✦</i><span>רמת גן</span><i>✦</i><span>כבר 14 שנים</span><i>✦</i><span>מעל 2 מיליון מבקרים</span><i>✦</i><span>פארק האקסטרים הגדול בישראל</span><i>✦</i></div></div>
 
 <section class="scale sheet" aria-labelledby="hScale">
  <img class="vposter" id="loopPoster" src="${img('loop-16x9.jpg')}" alt="" aria-hidden="true">
@@ -438,7 +438,7 @@ function html(A, page, U) {
    ${M1}
    <div class="m in"><div class="bl"></div><div class="v ltr" data-count="3000">3,000</div><div class="k">משתתפים בו־זמנית</div></div>
    <div class="m in"><div class="bl"></div><div class="v"><span class="ltr"><span data-count="20">20</span>+</span></div><div class="k">מתקני ענק שמהם מרכיבים את הפארק שלכם</div></div>
-   <div class="m in"><div class="bl"></div><div class="v">מיליון+</div><div class="k">מבקרים בפארקים שלנו עד היום</div></div>
+   <div class="m in"><div class="bl"></div><div class="v">2 מיליון+</div><div class="k">מבקרים בפארקים שלנו עד היום</div></div>
   </div>
  </div>
 </section>
@@ -485,8 +485,8 @@ function html(A, page, U) {
     <p>מסלולי נינג׳ה, קירות טיפוס בגובה <span class="ltr">7</span> מטרים, מסלולי מכשולים ענקיים ומתחם נפרד לקטנטנים. יותר מ־<span class="ltr">20</span> מתקני ענק, ומהם מרכיבים את הפארק לשטח שלכם.</p>
     <div class="fit">
      <div><b class="ltr">20+</b><span>מתקני ענק מתנפחים ומסלולי אקסטרים</span></div>
-     <div><b class="ltr">2016</b><span>השנה שבה הכול התחיל</span></div>
-     <div><b>מיליון+</b><span>מבקרים בפארקים שלנו עד היום</span></div>
+     <div><b class="ltr">14</b><span>שנים של אקסטרים</span></div>
+     <div><b>2 מיליון+</b><span>מבקרים בפארקים שלנו עד היום</span></div>
     </div>
    </div>
    <div class="colr" id="colA">
@@ -789,7 +789,7 @@ const ICON = {
 
 /* English home: same page, translated strings, left-to-right */
 const HOME_EN = [
-  ['מאז 2016 · מעל מיליון מבקרים · בכל חג פארק במקום אחר בארץ', 'Since 2016 · Over a million visitors · A new location every holiday'],
+  ['כבר 14 שנים · מעל 2 מיליון מבקרים · בכל חג פארק במקום אחר בארץ', '14 years · Over 2 million visitors · A new location every holiday'],
   ['מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה', 'WIPARK giant red and white double obstacle course, from above'],
   ['WIPARK – פארק האקסטרים הגדול בישראל', 'WIPARK – Israel&#39;s biggest extreme park'],
   ['פארק האקסטרים המתנפח הגדול בישראל', 'Israel&#39;s biggest inflatable extreme park'],
@@ -800,8 +800,9 @@ const HOME_EN = [
   ['<span>פארק האקסטרים</span><em>הגדול בישראל.</em>', '<span>Israel&#39;s biggest</span><em>extreme park.</em>'],
   ['<span>מתקני ענק לגדולים,</span><span>מתחם לקטנטנים.</span>', '<span>Giant rides for big kids,</span><span>a zone for little ones.</span>'],
   ['<span>הפארק הבא</span><em>בדרך.</em>', '<span>The next park</span><em>is on its way.</em>'],
-  ['מבית בראבו · מאז ', 'by Bravo · since '],
-  ['מעל מיליון מבקרים', 'Over a million visitors'],
+  ['מבית בראבו · ', 'by Bravo · '],
+  [' שנים</p>', ' years</p>'],
+  ['מעל 2 מיליון מבקרים', 'Over 2 million visitors'],
   ['דברו איתנו בוואטסאפ', 'Talk to us on WhatsApp'],
   ['קייטנות וקבוצות', 'Camps &amp; groups'],
   ['הצהרת נגישות', 'Accessibility statement'],
@@ -814,6 +815,10 @@ const HOME_EN = [
   ['באינסטגרם', 'on Instagram'], ['בפייסבוק', 'on Facebook'], ['בטיקטוק', 'on TikTok'],
   ['כרטיסים', 'Tickets'], ['בקרוב', 'Soon'], ['מאז ', 'Since '],
   [encodeURIComponent('היי WIPARK, אשמח לשמוע על הפארק הבא'), encodeURIComponent('Hi WIPARK, I would love to hear about the next park')]
+  ['כבר <span class="ltr">14</span> שנים', '<span class="ltr">14</span> years'],
+  ['כבר 14 שנים', '14 years'],
+  ['<span class="ltr">14</span> שנים', '<span class="ltr">14</span> years'],
+  ['שנים של אקסטרים', 'years of extreme'],
 ];
 function toEnglish(h) { HOME_EN.forEach(([a, b]) => { h = h.split(a).join(b); }); return h; }
 
@@ -821,7 +826,7 @@ function homeHtml(A, U, TIX) {
   const logo = A + 'assets/web/wipark-logo.webp', H = A + 'assets/home/';
   const wa = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(HOME_WA);
   const WA = `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${ICON.wa}דברו איתנו בוואטסאפ</a>`;
-  const band = '<div class="hb-run"><span>מאז <span class="ltr">2016</span></span><i></i><span>מעל מיליון מבקרים</span><i></i><span>בכל חג פארק במקום אחר בארץ</span><i></i></div>';
+  const band = '<div class="hb-run"><span>כבר <span class="ltr">14</span> שנים</span><i></i><span>מעל 2 מיליון מבקרים</span><i></i><span>בכל חג פארק במקום אחר בארץ</span><i></i></div>';
   return `<div class="hm" id="top">
 <header class="hbar" id="hbar">
  <a href="#top" data-top aria-label="WIPARK, לראש העמוד"><img class="lg" src="${logo}" alt="WIPARK" width="900" height="345"></a>
@@ -835,7 +840,7 @@ function homeHtml(A, U, TIX) {
   <span class="wp-logo hh-logo"><img id="hhLogo" src="${logo}" alt="WIPARK" width="900" height="345" fetchpriority="high"></span>
   <div class="h-cap" id="hCap">
    <span class="sr">WIPARK – פארק האקסטרים המתנפח הגדול בישראל</span>
-   <p class="h-kick">מאז <span class="ltr">2016</span> · מעל מיליון מבקרים</p>
+   <p class="h-kick">כבר <span class="ltr">14</span> שנים · מעל 2 מיליון מבקרים</p>
    <p class="h-soon"><i aria-hidden="true"></i>מכירת הכרטיסים נפתחת בקרוב</p>
    <a class="h-watch" href="#hVideo" data-to="hVideo"><b aria-hidden="true">▶</b>צפו בסרטון</a>
   </div>
@@ -843,7 +848,7 @@ function homeHtml(A, U, TIX) {
   <div class="h-title" id="hT"><h1 class="d" id="hH1"><span>פארק האקסטרים</span><em>הגדול בישראל.</em></h1></div>
  </div>
 </section>
-<section class="hband" aria-label="מאז 2016 · מעל מיליון מבקרים · בכל חג פארק במקום אחר בארץ">
+<section class="hband" aria-label="כבר 14 שנים · מעל 2 מיליון מבקרים · בכל חג פארק במקום אחר בארץ">
  <div class="hb-strip"><div class="hb-track" aria-hidden="true">${band}${band}${band}${band}</div></div>
 </section>
 <section class="hwhat" aria-labelledby="hW">
@@ -875,7 +880,7 @@ function homeHtml(A, U, TIX) {
    <a href="https://www.facebook.com/wipark.israel/" target="_blank" rel="noopener" aria-label="WIPARK בפייסבוק">${ICON.fb}</a>
    <a href="https://www.tiktok.com/@wipark_isr" target="_blank" rel="noopener" aria-label="WIPARK בטיקטוק">${ICON.tt}</a>
   </div>
-  <p class="hft-by">WIPARK מבית בראבו · מאז <span class="ltr">2016</span></p>
+  <p class="hft-by">WIPARK מבית בראבו · <span class="ltr">14</span> שנים</p>
  </div>
 </footer>
 <nav class="hmb" id="hmb" aria-label="פעולות מהירות">${TIX('btn-red', 'כרטיסים')}${WA}</nav>

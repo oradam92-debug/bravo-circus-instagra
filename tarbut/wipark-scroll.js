@@ -389,7 +389,7 @@ function html(A, KAY_URL) {
    <div class="m in"><div class="bl"></div><div class="v ltr" data-count="5000">5,000</div><div class="k">מ״ר בפארק הגדול שלנו. הקטן ביותר: <span class="ltr">1,000</span> מ״ר.</div></div>
    <div class="m in"><div class="bl"></div><div class="v ltr" data-count="3000">3,000</div><div class="k">משתתפים בו־זמנית</div></div>
    <div class="m in"><div class="bl"></div><div class="v"><span class="ltr"><span data-count="20">20</span>+</span></div><div class="k">מתקני ענק שמהם מרכיבים את הפארק שלכם</div></div>
-   <div class="m in"><div class="bl"></div><div class="v">מיליון+</div><div class="k">מבקרים בפארקים שלנו עד היום</div></div>
+   <div class="m in"><div class="bl"></div><div class="v">2 מיליון+</div><div class="k">מבקרים בפארקים שלנו עד היום</div></div>
   </div>
  </div>
 </section>
