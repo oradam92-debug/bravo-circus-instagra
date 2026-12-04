@@ -1216,11 +1216,13 @@ posts:
   media: incoming/2026-12-03_tt-ten-of-ten.mp4
   caption: 'הרגע הזה? 10/10 ✨ צילום אמיתי מהמופע. ואיזה רגע אתם הייתם נותנים 10/10 בחנוכה הזה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #קרקסבראבו #1010'
   ai: false
-  approved: true
-  buffer_id: 6b12183687adb08dd0b242a2
-  status: scheduled
+  approved: false
+  buffer_id: null
+  status: withdrawn
   scheduled_for: 2026-12-04 16:00
   note: פורסם בטעות בערוץ wipark_isr (4.12 16:03) – לא עלה ב-circusbravo
+  wrong_channel_sent: 6b12183687adb08dd0b242a2
+  withdrawn_reason: עלה בטעות ב-wipark_isr ונמחק ע"י ישראל; פורסם מחדש ב-circusbravo ברשומת *-circus
 - id: three-jumps-split
   date: '2026-12-07'
   time: '21:00'
@@ -1291,11 +1293,13 @@ posts:
   media: incoming/2026-12-03_hanukkiya-photo-hack.mp4
   caption: 'טיפ קטן לנר הראשון הערב 🕎📸 מכבים את האור בחדר ומורידים קצת את החשיפה במסך – ורק הנרות זוהרים ✨ נסו הערב ותספרו לנו איך יצא. מי אצלכם מדליק השנה את הנר הראשון? 👇 (חנוכייה בתלת מימד, הבמה – צילום אמיתי) כרטיסים בקופת תל אביב #חנוכה #חנוכה2026 #טיפצילום #קרקסהחלומות #קרקסבראבו'
   ai: false
-  approved: true
-  buffer_id: 6b1218362171fcbd6bfb3669
-  status: scheduled
+  approved: false
+  buffer_id: null
+  status: withdrawn
   scheduled_for: 2026-12-04 12:00
   note: פורסם בטעות בערוץ wipark_isr (באג בחירת ערוץ, 4.12) – לא עלה ב-circusbravo
+  wrong_channel_sent: 6b1218362171fcbd6bfb3669
+  withdrawn_reason: עלה בטעות ב-wipark_isr ונמחק ע"י ישראל; פורסם מחדש ב-circusbravo ברשומת *-circus
 - id: candle-night-6-v2
   date: '2026-12-09'
   time: '16:00'
@@ -1335,11 +1339,13 @@ posts:
   media: incoming/2026-12-04_first-candle-v2.mp4
   caption: 'חג אורים שמח 🕎 בזמן שאתם מדליקים את הנר הראשון בבית – אנחנו מדליקים את הבמה. כמה חנוכיות דולקות אצלכם הערב? 👇 (הנר והמעבר לבמה – AI, החנוכייה בסוף – תלת מימד, השאר צילום אמיתי) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרראשון #חנוכה2026'
   ai: true
-  approved: true
-  buffer_id: 6b129e966e4a4454e3b25850
-  status: scheduled
+  approved: false
+  buffer_id: null
+  status: withdrawn
   scheduled_for: 2026-12-04 14:30
   note: פורסם בטעות בערוץ wipark_isr (באג בחירת ערוץ, 4.12) – לא עלה ב-circusbravo
+  wrong_channel_sent: 6b129e966e4a4454e3b25850
+  withdrawn_reason: עלה בטעות ב-wipark_isr ונמחק ע"י ישראל; פורסם מחדש ב-circusbravo ברשומת *-circus
 - id: first-candle-v2-circus
   date: '2026-12-04'
   time: '18:15'
