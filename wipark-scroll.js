@@ -28,9 +28,9 @@ function injectFonts(A) {
   const s = document.createElement('style'); s.id = 'wipark-fonts'; s.textContent = css; document.head.appendChild(s);
 }
 
-const CSS = `[aria-invalid=true]{border-color:#EC1332!important;box-shadow:0 0 0 3px rgba(236,19,50,.18)!important}
+const CSS = `[aria-invalid=true]{border-color:#DE0E2C!important;box-shadow:0 0 0 3px rgba(236,19,50,.18)!important}
 
-:host{display:block;position:relative;direction:rtl;text-align:right;--navy:#101A44;--navy-2:#0A1030;--deep:#070B22;--red:#EC1332;--red-2:#C40E28;--coral:#F5576B;--blue:#1C5EA2;--yel:#FFD21F;--ice:#EEF2F9;--ink:#F4F6FC;--soft:#C3CAE6;--mute:#4E5878;--split:50%;
+:host{display:block;position:relative;direction:rtl;text-align:right;--navy:#101A44;--navy-2:#0A1030;--deep:#070B22;--red:#DE0E2C;--red-2:#C40E28;--coral:#F5576B;--blue:#1C5EA2;--yel:#FFD21F;--ice:#EEF2F9;--ink:#F4F6FC;--soft:#C3CAE6;--mute:#4E5878;--split:50%;
   --fd:"WP Karantina","Karantina","WP Heebo",system-ui,sans-serif;--ft:"WP Heebo","Heebo",system-ui,sans-serif;
   background:var(--deep);color:var(--ink);font-family:var(--ft);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 *,*::before,*::after{box-sizing:border-box}
@@ -586,12 +586,12 @@ ${HOME ? `<section class="aud sheet" id="park" aria-labelledby="hAud">
   <h2 class="d" id="hFin">הפארק הבא בדרך.</h2>
   <p>מכירת הכרטיסים תיפתח בקרוב.</p>
   <div class="acts">${TIX('btn-red', 'לרכישת כרטיסים')}<a class="btn btn-wa wa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener">דברו איתנו בוואטסאפ</a></div>
-  <nav class="fin-tabs"><a href="${U.kaytana}">קייטנות וקבוצות</a><a href="${U.tarbut}">למנהלי תרבות ורשויות</a><a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></nav>
+  <nav class="fin-tabs"><a href="${U.kaytana}">קייטנות וקבוצות</a><a href="${U.tarbut}">למנהלי תרבות ורשויות</a><a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a><a href="/negishut/">הצהרת נגישות</a></nav>
  </div>
 </section>
 </main>
 <footer>
- <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></span></div>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
 </footer>
 <nav class="mbar" aria-label="פעולות מהירות">${HOME ? TIX('btn-red', 'כרטיסים') : '<a class="btn btn-red" href="#contact" data-jump>קבלו הצעה</a>'}<a class="btn btn-wa wa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener">וואטסאפ</a></nav>`;
 }
@@ -804,6 +804,7 @@ const HOME_EN = [
   ['מעל מיליון מבקרים', 'Over a million visitors'],
   ['דברו איתנו בוואטסאפ', 'Talk to us on WhatsApp'],
   ['קייטנות וקבוצות', 'Camps &amp; groups'],
+  ['הצהרת נגישות', 'Accessibility statement'],
   ['למנהלי תרבות', 'For municipalities'],
   ['לראש העמוד', 'back to top'],
   ['סרטון WIPARK', 'WIPARK video'],
@@ -868,7 +869,7 @@ function homeHtml(A, U, TIX) {
 <footer class="hfoot">
  <div class="wrap">
   <img src="${logo}" alt="WIPARK" width="900" height="345" loading="lazy">
-  <nav class="hft-links" aria-label="עוד באתר"><a href="${U.kaytana}">קייטנות וקבוצות</a><a href="${U.tarbut}">למנהלי תרבות</a><a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></nav>
+  <nav class="hft-links" aria-label="עוד באתר"><a href="${U.kaytana}">קייטנות וקבוצות</a><a href="${U.tarbut}">למנהלי תרבות</a><a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a><a href="/negishut/">הצהרת נגישות</a></nav>
   <div class="hft-soc">
    <a href="https://www.instagram.com/wipark_isr/" target="_blank" rel="noopener" aria-label="WIPARK באינסטגרם">${ICON.ig}</a>
    <a href="https://www.facebook.com/wipark.israel/" target="_blank" rel="noopener" aria-label="WIPARK בפייסבוק">${ICON.fb}</a>
@@ -1011,7 +1012,7 @@ function kayHtml(A, HOME_URL) {
      <a class="tel" href="tel:+${PHONE_INTL}">או התקשרו: <b class="ltr">050-266-8089</b></a>
     </div>
    </div>
-   <form id="form" novalidate action="#" method="post">
+   <form id="form" novalidate action="#" method="post"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <label>שם פרטי<input name="first" type="text" autocomplete="given-name" required></label>
     <label>שם משפחה<input name="last" type="text" autocomplete="family-name" required></label>
     <label>מספר טלפון לחזרה<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
@@ -1028,7 +1029,7 @@ function kayHtml(A, HOME_URL) {
  </section>
 </main>
 <footer>
- <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></span></div>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
 </footer>`;
 }
 
@@ -1059,7 +1060,7 @@ function setupKaytana(host) {
     try {
       const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ access_key: W3F_KEY, from_name: 'אתר WIPARK', subject: 'הרשמת קייטנה מאתר WIPARK: ' + d.camp,
+        body: JSON.stringify({ access_key: W3F_KEY, botcheck: !!(f.botcheck && f.botcheck.checked), from_name: 'אתר WIPARK', subject: 'הרשמת קייטנה מאתר WIPARK: ' + d.camp,
           'שם פרטי': d.first, 'שם משפחה': d.last, 'טלפון': d.tel, 'אימייל': d.email || '-', 'שם הקייטנה': d.camp, 'כמות משתתפים מוערכת': d.count, 'פרטי הפנייה': d.details || '-', replyto: d.email || undefined })
       });
       const j = await r.json().catch(() => ({}));
@@ -1321,7 +1322,7 @@ class WiparkScroll extends HTMLElement {
       try {
         const r = await fetch('https://api.web3forms.com/submit', {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ access_key: W3F_KEY, from_name: 'אתר WIPARK', subject: 'פנייה חדשה מאתר WIPARK: ' + data.org,
+          body: JSON.stringify({ access_key: W3F_KEY, botcheck: !!(f.botcheck && f.botcheck.checked), from_name: 'אתר WIPARK', subject: 'פנייה חדשה מאתר WIPARK: ' + data.org,
             'שם מלא': data.name, 'רשות / ארגון': data.org, 'טלפון': data.tel, 'אימייל': data.email || '-', 'מועד': data.when || '-', 'שטח': data.area || '-', replyto: data.email || undefined })
         });
         const j = await r.json().catch(() => ({}));

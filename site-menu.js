@@ -8,12 +8,13 @@
   var rootPath = new URL(base, location.href).pathname;
   var EN = here.indexOf(rootPath + 'en/') === 0;
   var T = EN
-    ? { home: 'Home', tarbut: 'For municipalities (Hebrew)', kay: 'Camps & groups (Hebrew)', wa: 'Talk to us on WhatsApp', menu: 'Menu', open: 'Open site menu', close: 'Close menu', nav: 'Site menu', lang: 'עברית', langHref: base }
-    : { home: 'עמוד הבית', tarbut: 'למנהלי תרבות ורשויות', kay: 'קייטנות וקבוצות', wa: 'דברו איתנו בוואטסאפ', menu: 'תפריט', open: 'פתיחת תפריט האתר', close: 'סגירת התפריט', nav: 'תפריט האתר', lang: 'English', langHref: base + 'en/' };
+    ? { home: 'Home', tarbut: 'For municipalities (Hebrew)', kay: 'Camps & groups (Hebrew)', neg: 'Accessibility statement (Hebrew)', wa: 'Talk to us on WhatsApp', menu: 'Menu', open: 'Open site menu', close: 'Close menu', nav: 'Site menu', lang: 'עברית', langHref: base }
+    : { home: 'עמוד הבית', tarbut: 'למנהלי תרבות ורשויות', kay: 'קייטנות וקבוצות', neg: 'הצהרת נגישות', wa: 'דברו איתנו בוואטסאפ', menu: 'תפריט', open: 'פתיחת תפריט האתר', close: 'סגירת התפריט', nav: 'תפריט האתר', lang: 'English', langHref: base + 'en/' };
   var links = [
     { href: EN ? base + 'en/' : base, label: T.home, key: EN ? 'en/' : '' },
     { href: base + 'tarbut/', label: T.tarbut, key: 'tarbut/' },
-    { href: base + 'kaytana/', label: T.kay, key: 'kaytana/' }
+    { href: base + 'kaytana/', label: T.kay, key: 'kaytana/' },
+    { href: base + 'negishut/', label: T.neg, key: 'negishut/' }
   ];
   var cur = function (k) {
     return k ? here.indexOf(rootPath + k) === 0 : (here === rootPath || here === rootPath + 'index.html');
@@ -37,7 +38,7 @@
     '.x{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}' +
     '.p a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;color:#fff;text-decoration:none;font-size:17px;font-weight:700}' +
     '.p a:hover{background:rgba(255,255,255,.08)}' +
-    '.p a[aria-current]{background:rgba(236,19,50,.18);box-shadow:inset -3px 0 0 #EC1332}' +
+    '.p a[aria-current]{background:rgba(236,19,50,.18);box-shadow:inset -3px 0 0 #DE0E2C}' +
     '.p a.lang{gap:10px;margin-top:8px;border:1.5px solid rgba(255,255,255,.22)}.p a.lang svg{width:20px;height:20px}' +
     '.p a.wa{margin-top:auto;justify-content:center;background:#25D366;color:#073B1E}' +
     '@media (prefers-reduced-motion:reduce){.p,.sc{transition:none}}' +
