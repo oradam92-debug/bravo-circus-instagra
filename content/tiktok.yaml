@@ -1164,9 +1164,9 @@ posts:
   ai: true
   approved: false
   buffer_id: 6b11b022e7e84c9dadfff22f
-  status: held_draft_in_buffer
+  status: withdrawn
   scheduled_for: 2026-12-04 10:00
-  hold_reason: 'ישראל 4.12 09:41: שדרוג מעבר; פוסט Buffer 6b11b022e7e84c9dadfff22f הועבר לטיוטה'
+  withdrawn_reason: הוחלף בגרסה v2 (אישור ישראל 4.12 13:03)
 - id: candle-night-2
   date: '2026-12-05'
   time: '17:45'
@@ -1315,6 +1315,15 @@ posts:
   media: incoming/2026-12-04_holiday-rush-meme.mp4
   caption: 'הצוות שלנו בשבוע של 8 נרות 🤸‍♂️ ואיך נראה אצלכם בבית שבוע של חנוכה – רגוע או בלגן? 👇 צילום אמיתי מהחזרות. כרטיסים בקופת תל אביב. #קרקס #חנוכה #קרקסהחלומות #מאחוריהקלעים #אקרובטיקה #חנוכה2026'
   ai: false
+  approved: true
+  buffer_id: null
+  status: pending
+- id: first-candle-v2
+  date: '2026-12-04'
+  time: '14:30'
+  media: incoming/2026-12-04_first-candle-v2.mp4
+  caption: 'חג אורים שמח 🕎 בזמן שאתם מדליקים את הנר הראשון בבית – אנחנו מדליקים את הבמה. כמה חנוכיות דולקות אצלכם הערב? 👇 (הנר והמעבר לבמה – AI, החנוכייה בסוף – תלת מימד, השאר צילום אמיתי) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרראשון #חנוכה2026'
+  ai: true
   approved: true
   buffer_id: null
   status: pending
