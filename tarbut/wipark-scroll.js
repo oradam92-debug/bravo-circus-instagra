@@ -559,7 +559,7 @@ function html(A, KAY_URL) {
 </section>
 </main>
 <footer>
- <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
 </footer>
 <nav class="mbar" aria-label="פעולות מהירות"><a class="btn btn-red" href="#contact" data-jump>קבלו הצעה</a><a class="btn btn-wa wa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener">וואטסאפ</a></nav>`;
 }
@@ -609,7 +609,7 @@ function kayHtml(A, HOME_URL) {
  </section>
 </main>
 <footer>
- <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
 </footer>`;
 }
 

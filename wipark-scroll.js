@@ -591,7 +591,7 @@ ${HOME ? `<section class="aud sheet" id="park" aria-labelledby="hAud">
 </section>
 </main>
 <footer>
- <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
 </footer>
 <nav class="mbar" aria-label="פעולות מהירות">${HOME ? TIX('btn-red', 'כרטיסים') : '<a class="btn btn-red" href="#contact" data-jump>קבלו הצעה</a>'}<a class="btn btn-wa wa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener">וואטסאפ</a></nav>`;
 }
@@ -800,7 +800,6 @@ const HOME_EN = [
   ['<span>פארק האקסטרים</span><em>הגדול בישראל.</em>', '<span>Israel&#39;s biggest</span><em>extreme park.</em>'],
   ['<span>מתקני ענק לגדולים,</span><span>מתחם לקטנטנים.</span>', '<span>Giant rides for big kids,</span><span>a zone for little ones.</span>'],
   ['<span>הפארק הבא</span><em>בדרך.</em>', '<span>The next park</span><em>is on its way.</em>'],
-  ['מבית בראבו · ', 'by Bravo · '],
   [' שנים</p>', ' years</p>'],
   ['מעל 2 מיליון מבקרים', 'Over 2 million visitors'],
   ['דברו איתנו בוואטסאפ', 'Talk to us on WhatsApp'],
@@ -880,7 +879,7 @@ function homeHtml(A, U, TIX) {
    <a href="https://www.facebook.com/wipark.israel/" target="_blank" rel="noopener" aria-label="WIPARK בפייסבוק">${ICON.fb}</a>
    <a href="https://www.tiktok.com/@wipark_isr" target="_blank" rel="noopener" aria-label="WIPARK בטיקטוק">${ICON.tt}</a>
   </div>
-  <p class="hft-by">WIPARK מבית בראבו · <span class="ltr">14</span> שנים</p>
+  <p class="hft-by">WIPARK · <span class="ltr">14</span> שנים</p>
  </div>
 </footer>
 <nav class="hmb" id="hmb" aria-label="פעולות מהירות">${TIX('btn-red', 'כרטיסים')}${WA}</nav>
@@ -1034,7 +1033,7 @@ function kayHtml(A, HOME_URL) {
  </section>
 </main>
 <footer>
- <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
 </footer>`;
 }
 
