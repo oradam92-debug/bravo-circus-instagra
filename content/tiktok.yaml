@@ -1340,3 +1340,33 @@ posts:
   status: scheduled
   scheduled_for: 2026-12-04 14:30
   note: פורסם בטעות בערוץ wipark_isr (באג בחירת ערוץ, 4.12) – לא עלה ב-circusbravo
+- id: first-candle-v2-circus
+  date: '2026-12-04'
+  time: '18:15'
+  media: incoming/2026-12-04_first-candle-v2.mp4
+  caption: 'חג אורים שמח 🕎 בזמן שאתם מדליקים את הנר הראשון בבית – אנחנו מדליקים את הבמה. כמה חנוכיות דולקות אצלכם הערב? 👇 (הנר והמעבר לבמה – AI, החנוכייה בסוף – תלת מימד, השאר צילום אמיתי) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרראשון #חנוכה2026'
+  ai: true
+  approved: true
+  buffer_id: null
+  status: pending
+  note: פרסום מחדש ב-@circusbravo אחרי שעלה בטעות ב-wipark_isr (אישור ישראל 4.12 17:37)
+- id: hanukkiya-photo-hack-circus
+  date: '2026-12-05'
+  time: '15:30'
+  media: incoming/2026-12-03_hanukkiya-photo-hack.mp4
+  caption: 'טיפ קטן לנר השני הערב 🕎📸 מכבים את האור בחדר ומורידים קצת את החשיפה במסך – ורק הנרות זוהרים ✨ נסו הערב ותספרו לנו איך יצא. מי אצלכם מדליק את הנרות השנה? 👇 (חנוכייה בתלת מימד, הבמה – צילום אמיתי) כרטיסים בקופת תל אביב #חנוכה #חנוכה2026 #טיפצילום #קרקסהחלומות #קרקסבראבו'
+  ai: false
+  approved: true
+  buffer_id: null
+  status: pending
+  note: פרסום מחדש ב-@circusbravo אחרי שעלה בטעות ב-wipark_isr (אישור ישראל 4.12 17:37)
+- id: tt-ten-of-ten-circus
+  date: '2026-12-08'
+  time: '10:30'
+  media: incoming/2026-12-03_tt-ten-of-ten.mp4
+  caption: 'הרגע הזה? 10/10 ✨ צילום אמיתי מהמופע. ואיזה רגע אתם הייתם נותנים 10/10 בחנוכה הזה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #קרקסבראבו #1010'
+  ai: false
+  approved: true
+  buffer_id: null
+  status: pending
+  note: פרסום מחדש ב-@circusbravo אחרי שעלה בטעות ב-wipark_isr (אישור ישראל 4.12 17:37)
