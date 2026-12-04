@@ -803,11 +803,12 @@ posts:
   caption: 'מה זה? 👀 ניחשתם נכון? כתבו בתגובות 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי – פורמט "מה זה?"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
-  buffer_id: null
+  buffer_id: 6b12ddb9545495889722107c
   wrong_channel_draft: 6b129e97dfbb1593cdd18e6e
+  scheduled_for: 2026-12-07 13:00
 - id: candle-1
   date: '2026-12-04'
   time: '17:30'
@@ -1258,9 +1259,10 @@ posts:
   caption: 'חג אורים שמח 🕎 נר רביעי – ארבעה אורות מהמופע בהילוך הכי איטי שיש, וכל אחד מדליק עוד נר. איזה רגע הייתם רוצים לראות שוב בהילוך איטי? 👇 (צילום אמיתי מהמופע) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נררביעי #חנוכה2026'
   ai: false
   approved: true
-  buffer_id: null
-  status: pending
+  buffer_id: 6b12ddba955a075d98a506ee
+  status: scheduled
   source: 'נר רביעי סבב 2 (3.12) – "פוסטר בהילוך איטי": 4 רגעי אור בהילוך איטי בתוך מסגרת פוסטר, אורות רמפה נדלקים. מחליף את candle-night-4. רילס + סטורי + פייסבוק. MD5 8b4bbca83e54556ac1f232e9169db2cc'
+  scheduled_for: 2026-12-07 16:00
 - id: candle-night-3-v2
   date: '2026-12-06'
   time: '16:00'
