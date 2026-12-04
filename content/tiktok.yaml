@@ -803,9 +803,11 @@ posts:
   caption: 'מה זה? 👀 ניחשתם נכון? כתבו בתגובות 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
   ai: false
   approved: true
-  status: pending
+  status: scheduled
   source: צילום אמיתי – פורמט "מה זה?"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+  buffer_id: 6b129e97dfbb1593cdd18e6e
+  scheduled_for: 2026-12-07 13:00
 - id: candle-1
   date: '2026-12-04'
   time: '17:30'
@@ -1316,8 +1318,9 @@ posts:
   caption: 'הצוות שלנו בשבוע של 8 נרות 🤸‍♂️ ואיך נראה אצלכם בבית שבוע של חנוכה – רגוע או בלגן? 👇 צילום אמיתי מהחזרות. כרטיסים בקופת תל אביב. #קרקס #חנוכה #קרקסהחלומות #מאחוריהקלעים #אקרובטיקה #חנוכה2026'
   ai: false
   approved: true
-  buffer_id: null
-  status: pending
+  buffer_id: 6b129e976e4a4454e3b258e3
+  status: scheduled
+  scheduled_for: 2026-12-06 11:00
 - id: first-candle-v2
   date: '2026-12-04'
   time: '14:30'
@@ -1325,5 +1328,6 @@ posts:
   caption: 'חג אורים שמח 🕎 בזמן שאתם מדליקים את הנר הראשון בבית – אנחנו מדליקים את הבמה. כמה חנוכיות דולקות אצלכם הערב? 👇 (הנר והמעבר לבמה – AI, החנוכייה בסוף – תלת מימד, השאר צילום אמיתי) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרראשון #חנוכה2026'
   ai: true
   approved: true
-  buffer_id: null
-  status: pending
+  buffer_id: 6b129e966e4a4454e3b25850
+  status: scheduled
+  scheduled_for: 2026-12-04 14:30
