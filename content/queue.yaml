@@ -1833,3 +1833,11 @@ posts:
   approved: true
   ai_generated: false
   story_only: true
+- date: '2026-12-06'
+  time: '13:00'
+  media:
+  - incoming/2026-12-04_wipe-the-lens.mp4
+  idea: 'סטורי: רגע… משהו על העדשה (טרנד שקד 4.12 #1 Wipe the Lens, הפקה יומית – אושר ע"י אורן)'
+  approved: true
+  ai_generated: false
+  story_only: true
