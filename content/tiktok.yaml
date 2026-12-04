@@ -1353,9 +1353,10 @@ posts:
   caption: 'חג אורים שמח 🕎 בזמן שאתם מדליקים את הנר הראשון בבית – אנחנו מדליקים את הבמה. כמה חנוכיות דולקות אצלכם הערב? 👇 (הנר והמעבר לבמה – AI, החנוכייה בסוף – תלת מימד, השאר צילום אמיתי) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרראשון #חנוכה2026'
   ai: true
   approved: true
-  buffer_id: null
-  status: pending
+  buffer_id: 6b12df7610d0500bceb089e8
+  status: scheduled
   note: פרסום מחדש ב-@circusbravo אחרי שעלה בטעות ב-wipark_isr (אישור ישראל 4.12 17:37)
+  scheduled_for: 2026-12-04 18:15
 - id: hanukkiya-photo-hack-circus
   date: '2026-12-05'
   time: '15:30'
