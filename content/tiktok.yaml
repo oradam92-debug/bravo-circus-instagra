@@ -803,11 +803,11 @@ posts:
   caption: 'מה זה? 👀 ניחשתם נכון? כתבו בתגובות 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
   ai: false
   approved: true
-  status: scheduled
+  status: pending
   source: צילום אמיתי – פורמט "מה זה?"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
-  buffer_id: 6b129e97dfbb1593cdd18e6e
-  scheduled_for: 2026-12-07 13:00
+  buffer_id: null
+  wrong_channel_draft: 6b129e97dfbb1593cdd18e6e
 - id: candle-1
   date: '2026-12-04'
   time: '17:30'
@@ -1219,6 +1219,7 @@ posts:
   buffer_id: 6b12183687adb08dd0b242a2
   status: scheduled
   scheduled_for: 2026-12-04 16:00
+  note: פורסם בטעות בערוץ wipark_isr (4.12 16:03) – לא עלה ב-circusbravo
 - id: three-jumps-split
   date: '2026-12-07'
   time: '21:00'
