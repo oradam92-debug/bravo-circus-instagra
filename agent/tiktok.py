@@ -48,10 +48,13 @@ class Buffer:
         for org in orgs:
             chans = self.gql("query($i: ChannelsInput!) { channels(input: $i) { id name service } }",
                              {"i": {"organizationId": org["id"]}})["channels"]
+            want = os.getenv("TIKTOK_CHANNEL_NAME", "circusbravo").lower().lstrip("@")
             for c in chans:
-                if c["service"].lower() == "tiktok":
+                # several TikTok channels can share this Buffer org (e.g. wipark_isr) –
+                # only ever post to the circus channel, matched by name
+                if c["service"].lower() == "tiktok" and c.get("name", "").lower().lstrip("@") == want:
                     return {**c, "org": org["id"]}
-        raise BufferError("לא נמצא ערוץ טיקטוק מחובר ב-Buffer")
+        raise BufferError("לא נמצא ערוץ הטיקטוק @circusbravo ב-Buffer – לא מתזמנים כלום")
 
     def scheduled_count(self, org: str, channel: str) -> int:
         q = """query($i: PostsInput!) { posts(input: $i, first: 50) { edges { node { id status } } } }"""
