@@ -860,8 +860,10 @@ posts:
   caption: ''
   idea: סטורי – חג אורים שמח, גן שמואל (S39), טקסט צרוב
   approved: true
-  status: scheduled
+  status: published
   story_only: true
+  story_id: '17975186009989386'
+  published_at: 2026-12-04T16:31+02:00
 - date: '2026-12-04'
   time: '16:00'
   media:
