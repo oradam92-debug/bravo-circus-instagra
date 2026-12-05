@@ -947,8 +947,10 @@ posts:
   caption: ''
   idea: סטורי בוקר – גן שמואל היום, טקסט צרוב
   approved: true
-  status: scheduled
+  status: published
   story_only: true
+  story_id: '18366587827221695'
+  published_at: 2026-12-05T08:31+02:00
 - date: '2026-12-05'
   time: '16:00'
   media:
