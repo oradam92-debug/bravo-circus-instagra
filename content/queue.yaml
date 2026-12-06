@@ -1865,6 +1865,9 @@ posts:
   approved: true
   ai_generated: false
   story_only: true
+  story_id: '18123417730957272'
+  status: published
+  published_at: 2026-12-06T13:31+02:00
 - date: '2026-12-04'
   time: '14:30'
   media:
