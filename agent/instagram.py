@@ -271,6 +271,22 @@ class Instagram:
             raise InstagramError(f"conversations: {data['error']}")
         return data.get("data", [])
 
+    def private_reply(self, comment_id: str, text: str) -> dict:
+        """Meta "private reply": one DM to the author of a comment (IG or FB Page), allowed up to
+        7 days after the comment. The only way to message someone who hasn't written to us."""
+        import json
+        node, tok = self._page()
+        if self.dry_run:
+            log.info("[DRY_RUN] private reply to comment %s: %s", comment_id, text)
+            return {"id": "dry-run"}
+        r = requests.post(f"{self.base}/{node}/messages", timeout=30, data={
+            "recipient": json.dumps({"comment_id": comment_id}), "message": json.dumps({"text": text}),
+            "access_token": tok})
+        data = r.json()
+        if "error" in data:
+            raise InstagramError(f"private_reply: {data['error']}")
+        return data
+
     def send_dm(self, recipient_id: str, text: str) -> dict:
         import json
         node, tok = self._page()

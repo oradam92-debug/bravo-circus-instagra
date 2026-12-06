@@ -247,9 +247,50 @@ def cmd_reply(cfg: Config, _args) -> None:
     activity: list[str] = []
     icons = {"reply": "💬", "escalate": "⚠️", "hide": "🙈"}
 
-    def act(key: str, kind: str, text: str, user: str, do_reply, do_hide=None, **ctx):
+    # ---- sales desk (Israel 7.12): every commenter gets ONE private message with the ticket link ----
+    sales_on = os.getenv("SALES_DM", "true").lower() == "true"
+    sales_sent: dict = load_state("sales_dm", {})  # user-key -> ISO time of last sales DM
+    sales_count = {"sent": 0, "failed": 0}
+
+    def sales_text() -> str:
+        lines = []
+        try:
+            from .tour import load_tour, stops_for
+            tour, today = load_tour(), now(cfg).date()
+            for i in range(0, 4):
+                for st in stops_for(today + dt.timedelta(days=i), tour):
+                    when = "היום" if i == 0 else "מחר" if i == 1 else f"{(today + dt.timedelta(days=i)).strftime('%-d.%-m')}"
+                    lines.append(f"• {when} – {st['city']}" + (f" ({' | '.join(st['times'])})" if st['times'] else ""))
+        except Exception as e:  # tour file problems must never block the message
+            log.warning("sales_text tour: %s", e)
+        shows = ("\n\nהמופעים הקרובים:\n" + "\n".join(lines[:5])) if lines else ""
+        return ("היי! תודה שהגבתם לקרקס החלומות 🎪✨\n"
+                "רצינו לשלוח לכם ישר את הקישור לכל המועדים והכרטיסים:\n"
+                "https://www.kupat.co.il/bravo_circus" + shows +
+                "\n\nיש שאלה? פשוט עונים כאן ונשמח לעזור 💛")
+
+    def sales_dm(user_key: str, user: str, platform: str, send) -> None:
+        if not sales_on or not user_key:
+            return
+        last = sales_sent.get(user_key)
+        if last and dt.datetime.fromisoformat(last) > dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=5):
+            return  # max one sales message per person every 5 days
+        try:
+            send(sales_text())
+            sales_count["sent"] += 1
+            activity.append(f"💌 **מכירות** – נשלחה הודעה פרטית עם קישור לכרטיסים ל-{user} ({platform})")
+            log.info("sales DM -> %s (%s)", user, platform)
+        except InstagramError as e:
+            sales_count["failed"] += 1
+            log.warning("sales DM failed for %s: %s", user, e)
+        if not cfg.dry_run:
+            sales_sent[user_key] = dt.datetime.now(dt.timezone.utc).isoformat()
+
+    def act(key: str, kind: str, text: str, user: str, do_reply, do_hide=None, sales=None, **ctx):
         d = b.decide_reply(kind, text, user, **ctx)
         action = d.get("action", "escalate")
+        if sales and action in {"reply", "ignore"}:  # interested people – not complaints/spam
+            sales()
         stats[action] = stats.get(action, 0) + 1
         reply = (d.get("reply") or "").strip()
         log.info("%s @%s: %r -> %s %r", kind, user, text[:80], action, reply[:80])
@@ -282,6 +323,8 @@ def cmd_reply(cfg: Config, _args) -> None:
             act(key, "תגובה לפוסט", c.get("text", ""), c.get("username", "?"),
                 lambda txt, cid=c["id"], u=c.get("username", ""): ig.reply_comment(cid, f"@{u} {txt}"),
                 lambda cid=c["id"]: ig.hide_comment(cid),
+                sales=lambda cid=c["id"], u=c.get("username", ""): sales_dm(
+                    f"ig:{u}", f"@{u}", "אינסטגרם", lambda t: ig.private_reply(cid, t)),
                 post_caption=media.get("caption", ""), link=media.get("permalink", ""))
 
     # comments on the Facebook Page
@@ -303,6 +346,8 @@ def cmd_reply(cfg: Config, _args) -> None:
                 act(key, "תגובה לפוסט בפייסבוק", c.get("message", ""), author.get("name", "?"),
                     lambda txt, cid=c["id"]: ig.fb_reply_comment(cid, txt),
                     lambda cid=c["id"]: ig.fb_hide_comment(cid),
+                    sales=lambda cid=c["id"], a=author: sales_dm(
+                        f"fb:{a.get('id', '')}", a.get("name", "?"), "פייסבוק", lambda t: ig.private_reply(cid, t)),
                     post_caption=post.get("message", ""), link=post.get("permalink_url", ""))
 
     # direct messages (only inside Instagram's 24h reply window)
@@ -338,6 +383,8 @@ def cmd_reply(cfg: Config, _args) -> None:
                                 f"(מחוץ לחלון 24 השעות של אינסטגרם או הודעה בלי טקסט). כדאי לענות ידנית באפליקציה.")
 
     save_state("handled", handled[-5000:])
+    save_state("sales_dm", sales_sent)
+    print("מכירות:", sales_count)
     if activity:
         notify(cfg, ["### תגובות שטופלו", *activity])
     print("סיכום:", stats, "(DRY_RUN)" if cfg.dry_run else "")
