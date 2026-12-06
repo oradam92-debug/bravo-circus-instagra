@@ -771,7 +771,7 @@ posts:
 - id: parallax
   date: '2026-12-09'
   time: '13:00'
-  media: tiktok/real/parallax.mp4
+  media: incoming/parallax-m2.mp4
   cover_ms: 1200
   cover_group: parallax
   caption: 'כשהחלום יוצא מהתמונה 🎪 איזה אמן הכי הרשים אתכם? 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
@@ -797,7 +797,7 @@ posts:
 - id: guess-socks
   date: '2026-12-07'
   time: '13:00'
-  media: tiktok/real/guess-socks.mp4
+  media: incoming/guess-socks-m2.mp4
   cover_ms: 3600
   cover_group: guess-socks
   caption: 'מה זה? 👀 ניחשתם נכון? כתבו בתגובות 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
@@ -1066,7 +1066,7 @@ posts:
 - id: r23-reply-age
   date: '2026-12-08'
   time: '13:00'
-  media: incoming/2026-12-01_reply-age.mp4
+  media: incoming/2026-12-01_reply-age-m2.mp4
   caption: 'לאיזה גיל קרקס החלומות מתאים? 🎪 המופע מומלץ לגילאי 3-12 ומתאים לכל המשפחה. חשוב לדעת: כל גיל צריך כרטיס, גם תינוקות. כרטיסים לכל הערים באתר circusbravo.co.il. יש לכם עוד שאלה לפני שאתם מגיעים? כתבו לנו 👇 #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
@@ -1076,7 +1076,7 @@ posts:
 - id: r23-reply-length
   date: '2026-12-12'
   time: '17:00'
-  media: incoming/2026-12-01_reply-length.mp4
+  media: incoming/2026-12-01_reply-length-m2.mp4
   caption: 'כמה זמן המופע? שעה ורבע, בלי הפסקה 🎪 אקרובטיקה, הומור, מוזיקה, תפאורה ואפקטים – בהנחיית אחינומי, באולמות מקורים עם מקומות מסומנים. כרטיסים לכל הערים באתר circusbravo.co.il. מה עוד תרצו לדעת לפני שאתם מגיעים? 👇 #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
@@ -1085,7 +1085,7 @@ posts:
 - id: r23-phone-gallery
   date: '2026-12-10'
   time: '13:00'
-  media: incoming/2026-12-01_phone-gallery.mp4
+  media: incoming/2026-12-01_phone-gallery-m2.mp4
   caption: 'בזמן האחרון בגלריה שלי 📱 12 רגעים מקרקס החלומות (צילום אמיתי מהמופע). כרטיסים לכל הערים באתר circusbravo.co.il. עצרו את הסרטון: איזה רגע הייתם שומרים לעצמכם? #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
@@ -1094,7 +1094,7 @@ posts:
 - id: r23-spot-the-difference-1
   date: '2026-12-11'
   time: '13:00'
-  media: incoming/2026-12-01_spot-the-difference-1.mp4
+  media: incoming/2026-12-01_spot-the-difference-1-m2.mp4
   caption: 'מצאו 3 הבדלים 🔍 התמונה אמיתית מהמופע – ובאחת משתיהן שינינו 3 פרטים בעריכה. משחק קטן לכל המשפחה לפני חנוכה. כרטיסים לכל הערים באתר circusbravo.co.il. מי בבית מצא ראשון – ההורים או הילדים? #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
   approved: true
@@ -1143,7 +1143,7 @@ posts:
 - id: meet-cast-net
   date: '2026-12-06'
   time: '21:30'
-  media: incoming/2026-12-02_meet-cast-net.mp4
+  media: incoming/2026-12-02_meet-cast-net-m2.mp4
   caption: 'בלי מהירות, בלי רעש – רק רשת, אור סגול ומישהי שמרחפת בתוכה 🤍 הכירו את האקרובטית ברשת – צילום אמיתי מהמופע, בהילוך איטי. מה הדבר הכי עדין שראיתם פעם על במה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #הכירואתהלהקה #חנוכה2026'
   ai: false
   approved: true
@@ -1154,7 +1154,7 @@ posts:
 - id: meet-cast-ahinoam
   date: '2026-12-08'
   time: '21:30'
-  media: incoming/2026-12-02_meet-cast-ahinoam.mp4
+  media: incoming/2026-12-02_meet-cast-ahinoam-m2.mp4
   caption: 'נוצה אחת, אלומת אור אחת, ומי שמובילה אותנו לאורך כל המופע 🤍 הכירו את אחינועם, מנחת קרקס החלומות. מה הרגע הכי שקט ויפה שזכור לכם מהופעה כלשהי? 👇 תמונה: Alena Circus Photo · כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #הכירואתהלהקה #חנוכה2026'
   ai: false
   approved: true
@@ -1226,7 +1226,7 @@ posts:
 - id: three-jumps-split
   date: '2026-12-07'
   time: '21:00'
-  media: incoming/2026-12-03_three-jumps-split.mp4
+  media: incoming/2026-12-03_three-jumps-split-m2.mp4
   caption: 'כשאומרים לאמני קרקס ״רק קפיצה קטנה״ 😅 שלושה אמנים, שלוש קפיצות – צילום אמיתי מהמופע. כרטיסים בקופת תל אביב. איזו קפיצה הכי הפתיעה אתכם – ימין, אמצע או שמאל? 👇 #קרקס #חנוכה #קרקסהחלומות #קרקסבראבו #קפיצות'
   ai: false
   approved: true
@@ -1248,7 +1248,7 @@ posts:
 - id: candle-night-5-v2
   date: '2026-12-08'
   time: '16:00'
-  media: incoming/2026-12-08_candle-night-5.mp4
+  media: incoming/2026-12-08_candle-night-5-m2.mp4
   caption: 'חג אורים שמח 🕎 נר חמישי – פתחנו את האלבום של המופע, וכל תמונה מתעוררת. איזו תמונה הייתם תולים אצלכם בבית? 👇 (צילום: Alena Circus Photo · החנוכייה – תלת מימד) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרחמישי #חנוכה2026'
   ai: false
   approved: true
@@ -1259,7 +1259,7 @@ posts:
 - id: candle-night-4-v2
   date: '2026-12-07'
   time: '16:00'
-  media: incoming/2026-12-07_candle-night-4-v2.mp4
+  media: incoming/2026-12-07_candle-night-4-v2-m2.mp4
   caption: 'חג אורים שמח 🕎 נר רביעי – ארבעה אורות מהמופע בהילוך הכי איטי שיש, וכל אחד מדליק עוד נר. איזה רגע הייתם רוצים לראות שוב בהילוך איטי? 👇 (צילום אמיתי מהמופע) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נררביעי #חנוכה2026'
   ai: false
   approved: true
@@ -1282,7 +1282,7 @@ posts:
 - id: candle-night-8-v2
   date: '2026-12-11'
   time: '15:15'
-  media: incoming/2026-12-11_candle-night-8.mp4
+  media: incoming/2026-12-11_candle-night-8-m2.mp4
   caption: 'חג אורים שמח ושבת שלום 🕎 נר שמיני – החנוכייה מלאה, ובכל להבה רגע מהמופע. איזה רגע מהחנוכה הזה תיקחו איתכם? 👇 (הנר בפתיחה – AI, הרגעים – צילום אמיתי) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרשמיני #חנוכה2026'
   ai: true
   approved: true
@@ -1305,7 +1305,7 @@ posts:
 - id: candle-night-6-v2
   date: '2026-12-09'
   time: '16:00'
-  media: incoming/2026-12-09_candle-night-6.mp4
+  media: incoming/2026-12-09_candle-night-6-m2.mp4
   caption: 'חג אורים שמח 🕎 נר שישי – נכנסים לאור ויוצאים ממנו, עד הלהבה של הנר השישי. איזה אור הכי מרגיש לכם חנוכה? 👇 (החנוכייה – תלת מימד, השאר צילום אמיתי מהבמה) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרשישי #חנוכה2026'
   ai: false
   approved: false
@@ -1316,7 +1316,7 @@ posts:
 - id: candle-night-7-v2
   date: '2026-12-10'
   time: '16:00'
-  media: incoming/2026-12-10_candle-night-7.mp4
+  media: incoming/2026-12-10_candle-night-7-m2.mp4
   caption: 'חג אורים שמח 🕎 נר שביעי – עצרנו את הזמן שבע פעמים, ומכל רגע נשאר אור. איזה רגע הייתם עוצרים באוויר? 👇 (צילום אמיתי מהמופע, שובלי האור – אנימציה) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרשביעי #חנוכה2026'
   ai: false
   approved: false
@@ -1373,7 +1373,7 @@ posts:
 - id: tt-ten-of-ten-circus
   date: '2026-12-08'
   time: '10:30'
-  media: incoming/2026-12-03_tt-ten-of-ten.mp4
+  media: incoming/2026-12-03_tt-ten-of-ten-m2.mp4
   caption: 'הרגע הזה? 10/10 ✨ צילום אמיתי מהמופע. ואיזה רגע אתם הייתם נותנים 10/10 בחנוכה הזה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #קרקסבראבו #1010'
   ai: false
   approved: true
@@ -1384,7 +1384,7 @@ posts:
 - id: only-humans
   date: '2026-12-08'
   time: '18:30'
-  media: incoming/2026-12-05_only-humans.mp4
+  media: incoming/2026-12-05_only-humans-m2.mp4
   caption: 'לעוף, להכין כל כדור ביד, להחזיק חזק – את זה עושים רק בני אדם 💛 צילום אמיתי מהמופע, בלי AI. ומה אתם הכי מחכים לראות בלייב – מעופפים או ג׳אגלינג? 👇 #קרקס #חנוכה #קרקסהחלומות #מאחוריהקלעים #חנוכה2026'
   ai: false
   approved: true
@@ -1394,7 +1394,7 @@ posts:
 - id: gift-hints-v2
   date: '2026-12-07'
   time: '11:00'
-  media: incoming/2026-12-06_gift-hints-v2.mp4
+  media: incoming/2026-12-06_gift-hints-v2-m2.mp4
   caption: 'רמז, רמז, רמז… 🎁 צילום אמיתי מהמופע. ואם הייתם צריכים לבחור מתנה אחת לחנוכה – חוויה או צעצוע? 👇 #קרקס #חנוכה #קרקסהחלומות #מתנהלחנוכה #חנוכה2026'
   ai: false
   approved: true
