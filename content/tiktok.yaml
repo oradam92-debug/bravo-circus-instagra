@@ -1391,3 +1391,13 @@ posts:
   buffer_id: null
   status: pending
   note: הפקה יומית 5.12 – טרנד
+- id: gift-hints-v2
+  date: '2026-12-07'
+  time: '11:00'
+  media: incoming/2026-12-06_gift-hints-v2.mp4
+  caption: 'רמז, רמז, רמז… 🎁 צילום אמיתי מהמופע. ואם הייתם צריכים לבחור מתנה אחת לחנוכה – חוויה או צעצוע? 👇 #קרקס #חנוכה #קרקסהחלומות #מתנהלחנוכה #חנוכה2026'
+  ai: false
+  approved: true
+  buffer_id: null
+  status: pending
+  note: הפקה יומית 6.12 – טרנד Christmas list (שקד ⭐), אושר ע"י אורן. מחליף את tt-gift-hints (7.04 ש׳) – לא לתזמן את שניהם
