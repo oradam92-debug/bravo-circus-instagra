@@ -1398,6 +1398,7 @@ posts:
   caption: 'רמז, רמז, רמז… 🎁 צילום אמיתי מהמופע. ואם הייתם צריכים לבחור מתנה אחת לחנוכה – חוויה או צעצוע? 👇 #קרקס #חנוכה #קרקסהחלומות #מתנהלחנוכה #חנוכה2026'
   ai: false
   approved: true
-  buffer_id: null
-  status: pending
+  buffer_id: 6b15363b917a597febae459a
+  status: scheduled
   note: הפקה יומית 6.12 – טרנד Christmas list (שקד ⭐), אושר ע"י אורן. מחליף את tt-gift-hints (7.04 ש׳) – לא לתזמן את שניהם
+  scheduled_for: 2026-12-07 11:00
