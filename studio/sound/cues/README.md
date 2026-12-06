@@ -26,3 +26,41 @@
 ## רישיון
 **כל 8 הקטעים הם יצירה מקורית של צוות קרקס החלומות – בראבו (6.12.2026).** מותר שימוש חופשי בכל הרשתות ובמודעות, בלי קרדיט. הצליל המרונדר מ-FluidR3_GM (MIT) לא מטיל שום חובה. המנגינה של מעוז צור בנחלת הכלל.
 **כלל:** כל קטע נכנס פעם אחת ל-`music-log.md`. כשצריך עוד, מלחינים וריאציה (C0xb).
+
+## C09–C41 – וריאציות m2 (6.12, החלפת מוזיקה בכל התור)
+33 יצירות מקוריות נוספות, כל אחת לסרטון אחד בלבד. כולן נוצרו ב-`studio/sound/src/gen.py` (מלחין פרוצדורלי: סגנון × מפתח × seed – מהלך אקורדים, מוטיב מנגינה ומקצב שונים) עם `item.py`. הטמפו והפאזה נלקחו מהגריד של הסרטון המקורי, כך שהחיתוכים נשארים על הביט. המכה המרכזית (השתחוות/לוגו/חשיפה) נוחתת באותו מקום כמו המכה המקורית. האפקטים מהמקור נשמרו: בנרות 4–8 נבנו מחדש מה-timeline, ב-three-jumps ההיטים סונתזו מחדש באותה נוסחה, ובשאר הופחתה המוזיקה הישנה ונשאר רק מה שמעליה. הקבצים עצמם נמצאים רק בתוך ה-m2 (אין m4a נפרד). רישיון: שלנו, כמו C01–C08.
+| קטע | שם | סגנון | מפתח | BPM | אורך | מכה | קובץ |
+|---|---|---|---|---|---|---|---|
+| C09 | קליופה – ואלס קרקס | calliope | D מז׳ור | 140 | 6.00 |  | `media/incoming/2026-12-06-19-story-v3-m2.mp4` |
+| C10 | נבל ומיתרים – רשת באוויר | harp6 | Eb מז׳ור | 144 | 15.74 | 11.75 | `media/incoming/2026-12-02_meet-cast-net-m2.mp4` |
+| C11 | מרימבה בוקר | marimba | F מז׳ור | 140 | 6.00 |  | `media/incoming/2026-12-07-09-story-v2-m2.mp4` |
+| C12 | פיציקטו רמזים | pizz | C מז׳ור | 140 | 8.08 |  | `media/incoming/2026-12-06_gift-hints-v2-m2.mp4` |
+| C13 | מיתרים דוהרים | strings16 | D מינור | 140 | 7.20 |  | `media/incoming/guess-socks-m2.mp4` |
+| C14 | צ׳לסטה – פוסטר איטי | celesta | A מז׳ור | 110 | 15.06 | 10.48 | `media/incoming/2026-12-07_candle-night-4-v2-m2.mp4` |
+| C15 | גיטרה ומחיאות | guitar | G מז׳ור | 140 | 6.00 |  | `media/incoming/2026-12-07-19-story-1-v3-m2.mp4` |
+| C16 | פאנק קלאבינט | funk | E מינור | 140 | 6.00 |  | `media/incoming/2026-12-07-19-story-2-v3-m2.mp4` |
+| C17 | פסנתר פופ – פרטים קטנים | piano_pop | Eb מז׳ור | 136 | 15.72 |  | `media/incoming/2026-12-01_one-frame-3-details-m2.mp4` |
+| C18 | מארש שלוש קפיצות | march | Bb מז׳ור | 148 | 8.12 | 5.59 | `media/incoming/2026-12-03_three-jumps-split-m2.mp4` |
+| C19 | צ׳יפטיון 8-ביט | chip | C מז׳ור | 140 | 6.00 |  | `media/incoming/2026-12-08-09-story-v2-m2.mp4` |
+| C20 | פנפרה 10/10 | fanfare | F מז׳ור | 128 | 4.36 | 1.94 | `media/incoming/2026-12-03_tt-ten-of-ten-m2.mp4` |
+| C21 | ויברפון – שאלה ותשובה | vibes | Bb מז׳ור | 136 | 7.84 |  | `media/incoming/2026-12-01_reply-age-m2.mp4` |
+| C22 | בנג׳ו סטופ-מושן | banjo | G מז׳ור | 148 | 17.12 | 13.26 | `media/incoming/2026-12-08_candle-night-5-m2.mp4` |
+| C23 | סינת׳-פופ – רק בני אדם | synthpop | A מינור | 140 | 8.24 |  | `media/incoming/2026-12-05_only-humans-m2.mp4` |
+| C24 | תופי פלדה | steel | Ab מז׳ור | 140 | 6.00 |  | `media/incoming/2026-12-08-19-story-v3-m2.mp4` |
+| C25 | מקהלה ופעמונים – רצועות | choir | C מז׳ור | 128 | 15.92 | 11.78 | `media/incoming/2026-12-02_meet-cast-straps-m2.mp4` |
+| C26 | קופסת נגינה 4/4 – אחינומי | musicbox4 | E מז׳ור | 134 | 17.30 | 13.20 | `media/incoming/2026-12-02_meet-cast-ahinoam-m2.mp4` |
+| C27 | טנגו | tango | D מינור | 140 | 6.00 |  | `media/incoming/2026-12-09-08-story-v3-m2.mp4` |
+| C28 | פסנתר פופ – פרלקסה | piano_pop | A מז׳ור | 140 | 10.28 |  | `media/incoming/parallax-m2.mp4` |
+| C29 | ניצוצות חלומיים – נר 6 | shimmer | D מז׳ור | 123 | 15.40 | 10.80 | `media/incoming/2026-12-09_candle-night-6-m2.mp4` |
+| C30 | מוזט – אקורדיון | musette | C מז׳ור | 140 | 6.00 |  | `media/incoming/2026-12-10-09-story-v2-m2.mp4` |
+| C31 | כליזמר חנוכה | klezmer | D פריגיש | 136 | 15.04 |  | `media/incoming/2026-12-01_spot-the-difference-2-m2.mp4` |
+| C32 | מרימבה – גלריה | marimba | Bb מז׳ור | 136 | 8.40 |  | `media/incoming/2026-12-01_phone-gallery-m2.mp4` |
+| C33 | אפי – שבעה רגעי שיא | epic | D מינור | 140 | 19.32 | 12.52 | `media/incoming/2026-12-10_candle-night-7-m2.mp4` |
+| C34 | פיציקטו ערב | pizz | G מז׳ור | 140 | 6.00 |  | `media/incoming/2026-12-10-19-story-v2-m2.mp4` |
+| C35 | חיג׳אז – מאחורי הקלעים | hijaz | D מז׳ור | 136 | 13.32 |  | `media/incoming/2026-12-01_backstage-imagined-m2.mp4` |
+| C36 | ויברפון בוקר | vibes | F מז׳ור | 140 | 6.00 |  | `media/incoming/2026-12-11-08-story-v3-m2.mp4` |
+| C37 | גיטרה – כמה זמן המופע | guitar | D מז׳ור | 140 | 8.92 |  | `media/incoming/2026-12-01_reply-length-m2.mp4` |
+| C38 | קליופה – מצאו הבדלים | calliope | G מז׳ור | 136 | 15.04 |  | `media/incoming/2026-12-01_spot-the-difference-1-m2.mp4` |
+| C39 | מיתרים חגיגיים – נר 8 | strings16 | G מז׳ור | 140 | 15.24 | 10.44 | `media/incoming/2026-12-11_candle-night-8-m2.mp4` |
+| C40 | מרימבה שבת | marimba | D מז׳ור | 140 | 6.00 |  | `media/incoming/2026-12-12-08-story-v3-m2.mp4` |
+| C41 | פאנק סיכום | funk | A מז׳ור | 140 | 21.12 | 17.12 | `media/incoming/2026-12-12-0830-recap-m2.mp4` |
