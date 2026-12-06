@@ -1158,8 +1158,9 @@ posts:
   caption: 'נוצה אחת, אלומת אור אחת, ומי שמובילה אותנו לאורך כל המופע 🤍 הכירו את אחינועם, מנחת קרקס החלומות. מה הרגע הכי שקט ויפה שזכור לכם מהופעה כלשהי? 👇 תמונה: Alena Circus Photo · כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #הכירואתהלהקה #חנוכה2026'
   ai: false
   approved: true
-  buffer_id: null
-  status: pending
+  buffer_id: 6b15a6f0d2f760b733922011
+  status: scheduled
+  scheduled_for: 2026-12-08 21:30
 - id: first-candle-backstage
   date: '2026-12-04'
   time: '10:00'
@@ -1388,9 +1389,10 @@ posts:
   caption: 'לעוף, להכין כל כדור ביד, להחזיק חזק – את זה עושים רק בני אדם 💛 צילום אמיתי מהמופע, בלי AI. ומה אתם הכי מחכים לראות בלייב – מעופפים או ג׳אגלינג? 👇 #קרקס #חנוכה #קרקסהחלומות #מאחוריהקלעים #חנוכה2026'
   ai: false
   approved: true
-  buffer_id: null
-  status: pending
+  buffer_id: 6b15a6ef53f3e69d92db72e1
+  status: scheduled
   note: הפקה יומית 5.12 – טרנד
+  scheduled_for: 2026-12-08 18:30
 - id: gift-hints-v2
   date: '2026-12-07'
   time: '11:00'
