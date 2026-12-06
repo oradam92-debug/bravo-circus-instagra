@@ -776,10 +776,12 @@ posts:
   cover_group: parallax
   caption: 'כשהחלום יוצא מהתמונה 🎪 איזה אמן הכי הרשים אתכם? 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
   ai: false
-  approved: true
+  approved: false
   status: pending
   source: תמונות סטילס מהמופע (Alena Circus Photo) – הפרדת רקע
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - id: guess-wings
   date: '2026-12-05'
   time: '13:00'
@@ -1069,46 +1071,56 @@ posts:
   media: incoming/2026-12-01_reply-age-m2.mp4
   caption: 'לאיזה גיל קרקס החלומות מתאים? 🎪 המופע מומלץ לגילאי 3-12 ומתאים לכל המשפחה. חשוב לדעת: כל גיל צריך כרטיס, גם תינוקות. כרטיסים לכל הערים באתר circusbravo.co.il. יש לכם עוד שאלה לפני שאתם מגיעים? כתבו לנו 👇 #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
-  approved: true
+  approved: false
   buffer_id: 6b1457611835e1e9e9d3f8bb
-  status: scheduled
+  status: bank_draft_in_buffer
   scheduled_for: 2026-12-08 13:00
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - id: r23-reply-length
   date: '2026-12-12'
   time: '17:00'
   media: incoming/2026-12-01_reply-length-m2.mp4
   caption: 'כמה זמן המופע? שעה ורבע, בלי הפסקה 🎪 אקרובטיקה, הומור, מוזיקה, תפאורה ואפקטים – בהנחיית אחינומי, באולמות מקורים עם מקומות מסומנים. כרטיסים לכל הערים באתר circusbravo.co.il. מה עוד תרצו לדעת לפני שאתם מגיעים? 👇 #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
-  approved: true
+  approved: false
   status: pending
   cover_group: r23-reply-length
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - id: r23-phone-gallery
   date: '2026-12-10'
   time: '13:00'
   media: incoming/2026-12-01_phone-gallery-m2.mp4
   caption: 'בזמן האחרון בגלריה שלי 📱 12 רגעים מקרקס החלומות (צילום אמיתי מהמופע). כרטיסים לכל הערים באתר circusbravo.co.il. עצרו את הסרטון: איזה רגע הייתם שומרים לעצמכם? #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
-  approved: true
+  approved: false
   status: pending
   cover_group: r23-phone-gallery
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - id: r23-spot-the-difference-1
   date: '2026-12-11'
   time: '13:00'
   media: incoming/2026-12-01_spot-the-difference-1-m2.mp4
   caption: 'מצאו 3 הבדלים 🔍 התמונה אמיתית מהמופע – ובאחת משתיהן שינינו 3 פרטים בעריכה. משחק קטן לכל המשפחה לפני חנוכה. כרטיסים לכל הערים באתר circusbravo.co.il. מי בבית מצא ראשון – ההורים או הילדים? #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
-  approved: true
+  approved: false
   status: pending
   cover_group: r23-spot-the-difference-1
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - id: r23-one-frame-3-details
   date: '2026-12-12'
   time: 08:00
   media: incoming/2026-12-01_one-frame-3-details-m3.mp4
   caption: 'פריים אחד מהמופע – ו-3 פרטים שקל לפספס 👀 (צילום אמיתי מהמופע). שמרו את הסרטון ובדקו בעצמכם כשאתם מגיעים. כרטיסים לכל הערים באתר circusbravo.co.il. איזה מהשלושה ראיתם בפעם הראשונה? #קרקס #חנוכה #קרקסהחלומות #מהלכילדים'
   ai: false
-  approved: true
+  approved: false
   status: pending
   cover_group: r23-one-frame-3-details
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - id: trend-hanukkah-table
   date: '2026-12-04'
   time: '11:00'
@@ -1157,10 +1169,12 @@ posts:
   media: incoming/2026-12-02_meet-cast-ahinoam-m2.mp4
   caption: 'נוצה אחת, אלומת אור אחת, ומי שמובילה אותנו לאורך כל המופע 🤍 הכירו את אחינועם, מנחת קרקס החלומות. מה הרגע הכי שקט ויפה שזכור לכם מהופעה כלשהי? 👇 תמונה: Alena Circus Photo · כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #הכירואתהלהקה #חנוכה2026'
   ai: false
-  approved: true
+  approved: false
   buffer_id: 6b15a6f0d2f760b733922011
-  status: scheduled
+  status: bank_draft_in_buffer
   scheduled_for: 2026-12-08 21:30
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - id: first-candle-backstage
   date: '2026-12-04'
   time: '10:00'
@@ -1377,22 +1391,26 @@ posts:
   media: incoming/2026-12-03_tt-ten-of-ten-m2.mp4
   caption: 'הרגע הזה? 10/10 ✨ צילום אמיתי מהמופע. ואיזה רגע אתם הייתם נותנים 10/10 בחנוכה הזה? 👇 כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #קרקסבראבו #1010'
   ai: false
-  approved: true
+  approved: false
   buffer_id: 6b1457606f7991d6c5ce9ae4
-  status: scheduled
+  status: bank_draft_in_buffer
   note: פרסום מחדש ב-@circusbravo אחרי שעלה בטעות ב-wipark_isr (אישור ישראל 4.12 17:37)
   scheduled_for: 2026-12-08 10:30
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - id: only-humans
   date: '2026-12-08'
   time: '18:30'
   media: incoming/2026-12-05_only-humans-m2.mp4
   caption: 'לעוף, להכין כל כדור ביד, להחזיק חזק – את זה עושים רק בני אדם 💛 צילום אמיתי מהמופע, בלי AI. ומה אתם הכי מחכים לראות בלייב – מעופפים או ג׳אגלינג? 👇 #קרקס #חנוכה #קרקסהחלומות #מאחוריהקלעים #חנוכה2026'
   ai: false
-  approved: true
+  approved: false
   buffer_id: 6b15a6ef53f3e69d92db72e1
-  status: scheduled
+  status: bank_draft_in_buffer
   note: הפקה יומית 5.12 – טרנד
   scheduled_for: 2026-12-08 18:30
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - id: gift-hints-v2
   date: '2026-12-07'
   time: '11:00'

@@ -1416,9 +1416,11 @@ posts:
   - incoming/2026-12-08-09-story-v2-m2.mp4
   caption: ''
   idea: סטורי בוקר – יגור היום
-  approved: true
+  approved: false
   status: scheduled
   story_only: true
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-08'
   time: '16:00'
   media:
@@ -1485,9 +1487,11 @@ posts:
   - incoming/2026-12-08-19-story-v3-m2.mp4
   caption: ''
   idea: סטורי ערב – באר שבע, טקסט צרוב
-  approved: true
+  approved: false
   status: scheduled
   story_only: true
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-08'
   time: '20:00'
   media:
@@ -1497,17 +1501,21 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים #הכירואתהלהקה'
   idea: 'סדרה מרגשת: meet-cast-straps (במקום phone-gallery, החלטת ישראל 2.12)'
-  approved: true
+  approved: false
   status: scheduled
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-09'
   time: 09:00
   media:
   - incoming/2026-12-09-08-story-v3-m2.mp4
   caption: ''
   idea: סטורי בוקר באר שבע – היום, טקסט צרוב
-  approved: true
+  approved: false
   status: scheduled
   story_only: true
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-09'
   time: '16:00'
   media:
@@ -1611,18 +1619,22 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים #הכירואתהלהקה'
   idea: 'סדרה מרגשת: meet-cast-ahinoam (במקום guess-what, החלטת ישראל 2.12)'
-  approved: true
+  approved: false
   user_tags:
   - ahinoamporat
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-10'
   time: 09:00
   media:
   - incoming/2026-12-10-09-story-v2-m2.mp4
   caption: ''
   idea: סטורי בוקר – ראשון לציון היום
-  approved: true
+  approved: false
   status: scheduled
   story_only: true
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-10'
   time: '13:00'
   media:
@@ -1632,8 +1644,10 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
   idea: 'סבב רענון 3: spot-the-difference-2 (במקום dont-try-4)'
-  approved: true
+  approved: false
   status: scheduled
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-10'
   time: '16:00'
   media:
@@ -1730,9 +1744,11 @@ posts:
   - incoming/2026-12-10-19-story-v2-m2.mp4
   caption: ''
   idea: סטורי ערב – נתניה, טקסט צרוב
-  approved: true
+  approved: false
   status: scheduled
   story_only: true
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-10'
   time: '20:30'
   media:
@@ -1742,17 +1758,21 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
   idea: 'סבב רענון 1: backstage-imagined'
-  approved: true
+  approved: false
   ai_generated: true
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-11'
   time: 08:30
   media:
   - incoming/2026-12-11-08-story-v3-m2.mp4
   caption: ''
   idea: סטורי בוקר – נתניה היום (S47)
-  approved: true
+  approved: false
   status: scheduled
   story_only: true
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-11'
   time: '12:00'
   media:
@@ -1762,7 +1782,9 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #בילוילדים'
   idea: 'סבב רענון 2: reply-length'
-  approved: true
+  approved: false
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-11'
   time: '15:15'
   media:
@@ -1846,17 +1868,21 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #תודה'
   idea: קרוסלה "תודה לכל התחנות" – צילום אמיתי
-  approved: true
+  approved: false
   status: scheduled
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-12'
   time: 08:00
   media:
   - incoming/2026-12-12-08-story-v3-m2.mp4
   caption: ''
   idea: סטורי בוקר – היום ההופעות האחרונות, ת״א (BOW)
-  approved: true
+  approved: false
   status: scheduled
   story_only: true
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-12'
   time: 08:30
   media:
@@ -1879,8 +1905,10 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #תלאביב'
   idea: רילס סיכום – 14 תחנות
-  approved: true
+  approved: false
   status: scheduled
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - date: '2026-12-05'
   time: '12:30'
   media:
@@ -1936,6 +1964,8 @@ posts:
   media:
   - incoming/2026-12-06_gift-hints-v2-m2.mp4
   idea: 'סטורי: לא יודעים מה להביא לילדים בחנוכה? – 3 רמזים (טרנד שקד 6.12 #1 Christmas list, הפקה יומית – אושר ע"י אורן)'
-  approved: true
+  approved: false
   ai_generated: false
   story_only: true
+  bank: true
+  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
