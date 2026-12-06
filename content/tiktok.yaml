@@ -1408,7 +1408,8 @@ posts:
   media: incoming/2026-12-06_grid-9-moments-vertical.mp4
   caption: '9 רגעים מתוך קרקס החלומות ✨ כנפיים של אור, חבלים באוויר וכדור זוהר על רצפת המצפן. איזה ריבוע הייתם רוצים לראות מקרוב – 1 עד 9? 👇 צילום: Alena Circus Photo + צילום אמיתי מהמופע. כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #קרקסבראבו #חנוכה2026'
   ai: false
-  approved: true
+  approved: false
   buffer_id: 6b1562b6b4760ec00e81f427
-  status: scheduled
+  status: held_draft_in_buffer
   scheduled_for: 2026-12-06 18:00
+  hold_reason: 'ישראל 6.12 17:40: המוזיקה לא מתאימה – להחליף מוזיקה (נדב) לפני פרסום'
