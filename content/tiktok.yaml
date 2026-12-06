@@ -1402,3 +1402,12 @@ posts:
   status: scheduled
   note: הפקה יומית 6.12 – טרנד Christmas list (שקד ⭐), אושר ע"י אורן. מחליף את tt-gift-hints (7.04 ש׳) – לא לתזמן את שניהם
   scheduled_for: 2026-12-07 11:00
+- id: grid-9-moments
+  date: '2026-12-09'
+  time: '19:00'
+  media: incoming/2026-12-06_grid-9-moments-vertical.mp4
+  caption: '9 רגעים מתוך קרקס החלומות ✨ כנפיים של אור, חבלים באוויר וכדור זוהר על רצפת המצפן. איזה ריבוע הייתם רוצים לראות מקרוב – 1 עד 9? 👇 צילום: Alena Circus Photo + צילום אמיתי מהמופע. כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #קרקסבראבו #חנוכה2026'
+  ai: false
+  approved: true
+  buffer_id: null
+  status: pending
