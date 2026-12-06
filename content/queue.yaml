@@ -1202,8 +1202,10 @@ posts:
   caption: ''
   idea: סטורי ערב – קריית מוצקין יום שני 7.12, טקסט צרוב
   approved: true
-  status: scheduled
+  status: published
   story_only: true
+  story_id: '18104235476676274'
+  published_at: 2026-12-06T19:31+02:00
 - date: '2026-12-06'
   time: '19:05'
   media:
@@ -1221,6 +1223,11 @@ posts:
     #קרקסבראבו #קרקסהחלומות #חנוכה'
   idea: 'סבב רענון 1: קרוסלת מי אתם בקרקס'
   approved: true
+  status: published
+  ig_id: '18082563293429371'
+  published_at: 2026-12-06T19:31+02:00
+  story_id: '17926162587451371'
+  fb_id: '320386741480987_1789909956478171'
 - date: '2026-12-06'
   time: '20:30'
   media:
