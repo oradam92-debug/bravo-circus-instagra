@@ -1250,7 +1250,11 @@ posts:
   idea: רשת 9 רגעים – פוסטר חי 3×3 (בקשת ישראל 6.12, במקום spot-the-difference-1; QA רוני עבר, MD5 a3a9a6b01001455f79cae940f4887028)
   approved: true
   ai_generated: false
-  status: scheduled
+  status: published
+  ig_id: '18406791430205609'
+  published_at: 2026-12-06T17:31+02:00
+  story_id: '18655714207035329'
+  fb_id: '1813378113281921'
 - date: '2026-12-07'
   time: 09:00
   media:
