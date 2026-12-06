@@ -1252,9 +1252,10 @@ posts:
   caption: 'חג אורים שמח 🕎 נר חמישי – פתחנו את האלבום של המופע, וכל תמונה מתעוררת. איזו תמונה הייתם תולים אצלכם בבית? 👇 (צילום: Alena Circus Photo · החנוכייה – תלת מימד) כרטיסים בקופת תל אביב #קרקס #חנוכה #קרקסהחלומות #נרחמישי #חנוכה2026'
   ai: false
   approved: true
-  buffer_id: null
-  status: pending
+  buffer_id: 6b14ade98f3fff7d72a3cca0
+  status: scheduled
   source: 'נר חמישי סבב 2 (3.12) – "אלבום שמתעורר": תמונות Alena בסטופ-מושן + חנוכייה תלת מימד בכרטיס האחרון. רילס + סטורי + פייסבוק. MD5 4b40bfe5ec2487f18b601352023ddf09'
+  scheduled_for: 2026-12-08 16:00
 - id: candle-night-4-v2
   date: '2026-12-07'
   time: '16:00'
