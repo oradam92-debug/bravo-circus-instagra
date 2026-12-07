@@ -1992,15 +1992,15 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #באר_שבע #מופעלילדים #בילוילדים #קרקס'
   idea: רילס עיר – באר שבע יום לפני המופע (ישיבת בוקר 7.12, QA 8.4). פיד בלבד – בלי פייסבוק
-  approved: false
+  approved: true
   ai_generated: false
-  hold: ממתין לאישור ישראל
+  approved_by: ישראל 7.12 13:21
 - date: '2026-12-08'
   time: '19:30'
   media:
   - incoming/2026-12-08_beersheva-city-story.mp4
   idea: 'סטורי: רילס עיר באר שבע 9:16 (אותו פרסום כמו הפיד 19:00, ישיבת בוקר 7.12)'
-  approved: false
+  approved: true
   ai_generated: false
   story_only: true
-  hold: ממתין לאישור ישראל
+  approved_by: ישראל 7.12 13:21
