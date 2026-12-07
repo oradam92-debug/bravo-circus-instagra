@@ -804,13 +804,14 @@ posts:
   cover_group: guess-socks
   caption: 'מה זה? 👀 ניחשתם נכון? כתבו בתגובות 👇 כרטיסים לכל הערים באתר circusbravo.co.il #קרקס #חנוכה #קרקסהחלומות #מהלכילדים #חנוכה2026'
   ai: false
-  approved: true
-  status: scheduled
+  approved: false
+  status: held_draft_in_buffer
   source: צילום אמיתי – פורמט "מה זה?"
   review: אושר ע״י המשתמש 1.12 22:13 (חדר עריכה סבב 5)
   buffer_id: 6b12ddb9545495889722107c
   wrong_channel_draft: 6b129e97dfbb1593cdd18e6e
   scheduled_for: 2026-12-07 13:00
+  hold: 'ישראל 7.12 02:23: שום דבר לא מתפרסם בלי אישורו – ממתין לאישור התוכנית'
 - id: candle-1
   date: '2026-12-04'
   time: '17:30'
@@ -1244,10 +1245,11 @@ posts:
   media: incoming/2026-12-03_three-jumps-split-m2.mp4
   caption: 'כשאומרים לאמני קרקס ״רק קפיצה קטנה״ 😅 שלושה אמנים, שלוש קפיצות – צילום אמיתי מהמופע. כרטיסים בקופת תל אביב. איזו קפיצה הכי הפתיעה אתכם – ימין, אמצע או שמאל? 👇 #קרקס #חנוכה #קרקסהחלומות #קרקסבראבו #קפיצות'
   ai: false
-  approved: true
+  approved: false
   buffer_id: 6b1457601c202fc1dc101b36
-  status: scheduled
+  status: held_draft_in_buffer
   scheduled_for: 2026-12-07 21:00
+  hold: 'ישראל 7.12 02:23: שום דבר לא מתפרסם בלי אישורו – ממתין לאישור התוכנית'
 - id: candle-night-2-v2
   date: '2026-12-05'
   time: '17:45'
@@ -1417,11 +1419,12 @@ posts:
   media: incoming/2026-12-06_gift-hints-v2-m2.mp4
   caption: 'רמז, רמז, רמז… 🎁 צילום אמיתי מהמופע. ואם הייתם צריכים לבחור מתנה אחת לחנוכה – חוויה או צעצוע? 👇 #קרקס #חנוכה #קרקסהחלומות #מתנהלחנוכה #חנוכה2026'
   ai: false
-  approved: true
+  approved: false
   buffer_id: 6b15363b917a597febae459a
-  status: scheduled
+  status: held_draft_in_buffer
   note: הפקה יומית 6.12 – טרנד Christmas list (שקד ⭐), אושר ע"י אורן. מחליף את tt-gift-hints (7.04 ש׳) – לא לתזמן את שניהם
   scheduled_for: 2026-12-07 11:00
+  hold: 'ישראל 7.12 02:23: שום דבר לא מתפרסם בלי אישורו – ממתין לאישור התוכנית'
 - id: grid-9-moments
   date: '2026-12-06'
   time: '19:30'

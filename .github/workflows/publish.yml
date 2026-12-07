@@ -20,7 +20,7 @@ jobs:
       IG_USER_TAGS: ${{ vars.IG_USER_TAGS || 'ahinoamporat' }}
       IG_STORY_TAGS: ${{ vars.IG_STORY_TAGS || 'ahinoamporat,or_adam' }}
       ALSO_STORY: ${{ vars.ALSO_STORY || 'true' }}
-      CROSSPOST_FACEBOOK: ${{ vars.CROSSPOST_FACEBOOK || 'true' }}
+      CROSSPOST_FACEBOOK: ${{ vars.CROSSPOST_FACEBOOK || 'false' }}  # ישראל 7.12: לא לפרסם בפייסבוק עד שיבדוק את הדף
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
