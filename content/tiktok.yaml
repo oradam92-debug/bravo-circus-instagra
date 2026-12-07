@@ -1444,3 +1444,6 @@ posts:
   approved: true
   note: 'הפקה יומית 7.12 (סקאוט #3 POV micro-skit), QA רוני עבר (MD5 437f999f). ישיבת בוקר 7.12: מוצע ל-8.12 13:30'
   approved_by: ישראל 7.12 13:21
+  buffer_id: 6b1698877efd394917f857bf
+  status: scheduled
+  scheduled_for: 2026-12-08 13:30
