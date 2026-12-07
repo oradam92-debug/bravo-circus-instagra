@@ -2019,4 +2019,7 @@ posts:
   approved: true
   ai_generated: false
   approved_by: ישראל 7.12 15:08
-  last_error: 'POST 17841453120285016/media_publish: {''message'': ''An unexpected error has occurred. Please retry your request later.'', ''code'': 2, ''type'': ''OAuthException'', ''is_transient'': True, ''fbtrace_id'': ''AfnY7hGHuQRxZbR7dNLGKg-''}'
+  status: published
+  ig_id: '17928301572446223'
+  published_at: 2026-12-07T17:32+02:00
+  story_id: '18350989315268833'
