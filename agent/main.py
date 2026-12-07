@@ -350,6 +350,28 @@ def cmd_reply(cfg: Config, _args) -> None:
                         f"fb:{a.get('id', '')}", a.get("name", "?"), "פייסבוק", lambda t: ig.private_reply(cid, t)),
                     post_caption=post.get("message", ""), link=post.get("permalink_url", ""))
 
+    # TikTok comments – public reply only (TikTok has no private message to commenters)
+    from .tiktok_comments import TikTokComments, TikTokCommentsError, already_answered, is_ours
+    tt = TikTokComments.from_env(cfg.dry_run)
+    if tt:
+        try:
+            for v in tt.recent_videos():
+                vid = v.get("item_id")
+                cs = tt.comments(vid)
+                for c in cs:
+                    cid = c.get("comment_id")
+                    key = f"tt:{cid}"
+                    if not cid or key in seen or is_ours(c) or c.get("parent_comment_id") or already_answered(c, cs):
+                        continue
+                    act(key, "תגובה בטיקטוק", c.get("text", ""), c.get("username") or c.get("display_name") or "?",
+                        lambda txt, vid=vid, cid=cid: tt.reply(vid, cid, txt),
+                        post_caption=(v.get("caption") or "") +
+                        "\n[טיקטוק: אין הודעה פרטית – אם מתעניינים בכרטיסים כתבו שהקישור בביו]",
+                        link=v.get("share_url", ""))
+        except TikTokCommentsError as e:
+            log.warning("tiktok comments skipped: %s", e)
+            activity.append(f"⚠️ תגובות טיקטוק לא נבדקו: {e}")
+
     # direct messages (only inside Instagram's 24h reply window)
     if cfg.enable_dms:
         cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=23)
