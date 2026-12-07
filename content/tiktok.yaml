@@ -1407,18 +1407,17 @@ posts:
   bank: true
   bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
 - id: only-humans
-  date: '2026-12-08'
-  time: '18:30'
+  date: '2026-12-07'
+  time: '16:00'
   media: incoming/2026-12-05_only-humans-m2.mp4
   caption: 'לעוף, להכין כל כדור ביד, להחזיק חזק – את זה עושים רק בני אדם 💛 צילום אמיתי מהמופע, בלי AI. ומה אתם הכי מחכים לראות בלייב – מעופפים או ג׳אגלינג? 👇 #קרקס #חנוכה #קרקסהחלומות #מאחוריהקלעים #חנוכה2026'
   ai: false
-  approved: false
+  approved: true
   buffer_id: 6b15a6ef53f3e69d92db72e1
-  status: bank_draft_in_buffer
+  status: scheduled
   note: הפקה יומית 5.12 – טרנד
   scheduled_for: 2026-12-08 18:30
-  bank: true
-  bank_note: 'ישראל 6.12 21:17: עבודת צוות יומית – חוזר לבנק הרעיונות, החדר בוחן מחדש כל בוקר'
+  approved_by: ישראל 7.12 15:08
 - id: gift-hints-v2
   date: '2026-12-07'
   time: '11:00'
