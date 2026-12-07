@@ -267,7 +267,7 @@ def cmd_reply(cfg: Config, _args) -> None:
         return ("היי! תודה שהגבתם לקרקס החלומות 🎪✨\n"
                 "רצינו לשלוח לכם ישר את הקישור לכל המועדים והכרטיסים:\n"
                 "https://www.kupat.co.il/bravo_circus" + shows +
-                "\n\nיש שאלה? פשוט עונים כאן ונשמח לעזור 💛")
+                "\n\nיש שאלה? פשוט עונים כאן ונשמח לעזור 💛\n(הודעה אוטומטית מצוות הקרקס)")
 
     def sales_dm(user_key: str, user: str, platform: str, send) -> None:
         if not sales_on or not user_key:
