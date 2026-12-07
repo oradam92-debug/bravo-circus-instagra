@@ -1245,11 +1245,11 @@ posts:
   media: incoming/2026-12-03_three-jumps-split-m2.mp4
   caption: 'כשאומרים לאמני קרקס ״רק קפיצה קטנה״ 😅 שלושה אמנים, שלוש קפיצות – צילום אמיתי מהמופע. כרטיסים בקופת תל אביב. איזו קפיצה הכי הפתיעה אתכם – ימין, אמצע או שמאל? 👇 #קרקס #חנוכה #קרקסהחלומות #קרקסבראבו #קפיצות'
   ai: false
-  approved: false
+  approved: true
   buffer_id: 6b1457601c202fc1dc101b36
-  status: held_draft_in_buffer
+  status: scheduled
   scheduled_for: 2026-12-07 21:00
-  hold: 'ישראל 7.12 02:23: שום דבר לא מתפרסם בלי אישורו – ממתין לאישור התוכנית'
+  approved_by: ישראל 7.12 02:56
 - id: candle-night-2-v2
   date: '2026-12-05'
   time: '17:45'

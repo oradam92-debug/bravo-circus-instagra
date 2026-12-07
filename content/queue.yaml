@@ -1268,10 +1268,10 @@ posts:
   - incoming/2026-12-07-09-story-v2-m2.mp4
   caption: ''
   idea: סטורי בוקר – קריית מוצקין היום
-  approved: false
+  approved: true
   status: scheduled
   story_only: true
-  hold: 'ישראל 7.12 02:23: שום דבר לא מתפרסם בלי אישורו – ממתין לאישור התוכנית'
+  approved_by: ישראל 7.12 02:56
 - date: '2026-12-07'
   time: '16:00'
   media:
@@ -1380,29 +1380,29 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #בילוילדים'
   idea: קרוסלה – התחנות האחרונות
-  approved: false
+  approved: true
   status: scheduled
-  hold: 'ישראל 7.12 02:23: שום דבר לא מתפרסם בלי אישורו – ממתין לאישור התוכנית'
+  approved_by: ישראל 7.12 02:56
 - date: '2026-12-07'
   time: '19:00'
   media:
   - incoming/2026-12-07-19-story-1-v3-m2.mp4
   caption: ''
   idea: סטורי ערב – הגמר בתל אביב שבת 12.12
-  approved: false
+  approved: true
   status: scheduled
   story_only: true
-  hold: 'ישראל 7.12 02:23: שום דבר לא מתפרסם בלי אישורו – ממתין לאישור התוכנית'
+  approved_by: ישראל 7.12 02:56
 - date: '2026-12-07'
   time: '19:01'
   media:
   - incoming/2026-12-07-19-story-2-v3-m2.mp4
   caption: ''
   idea: סטורי ערב – יגור, טקסט צרוב
-  approved: false
+  approved: true
   status: scheduled
   story_only: true
-  hold: 'ישראל 7.12 02:23: שום דבר לא מתפרסם בלי אישורו – ממתין לאישור התוכנית'
+  approved_by: ישראל 7.12 02:56
 - date: '2026-12-07'
   time: '20:30'
   media:
