@@ -813,7 +813,7 @@ const HOME_EN = [
   ['פעולות מהירות', 'Quick actions'],
   ['באינסטגרם', 'on Instagram'], ['בפייסבוק', 'on Facebook'], ['בטיקטוק', 'on TikTok'],
   ['כרטיסים', 'Tickets'], ['בקרוב', 'Soon'], ['מאז ', 'Since '],
-  [encodeURIComponent('היי WIPARK, אשמח לשמוע על הפארק הבא'), encodeURIComponent('Hi WIPARK, I would love to hear about the next park')]
+  [encodeURIComponent('היי WIPARK, אשמח לשמוע על הפארק הבא'), encodeURIComponent('Hi WIPARK, I would love to hear about the next park')],
   ['כבר <span class="ltr">14</span> שנים', '<span class="ltr">14</span> years'],
   ['כבר 14 שנים', '14 years'],
   ['<span class="ltr">14</span> שנים', '<span class="ltr">14</span> years'],
