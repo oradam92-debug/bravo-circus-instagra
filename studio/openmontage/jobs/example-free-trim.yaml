@@ -1,0 +1,12 @@
+# דוגמה – עבודה חינמית (לא עולה כסף). להפעלה: Actions → "OpenMontage job" → job=studio/openmontage/jobs/example-free-trim.yaml
+tool: video_trimmer
+inputs:
+  operation: cut
+  input_path: media/incoming/2026-12-07_israel-show-montage-hd.mp4
+  output_path: out/openmontage/example-free-trim.mp4
+  start_seconds: 0
+  end_seconds: 4
+outputs: [out/openmontage/example-free-trim.mp4]
+max_usd: 0
+approved_by: ""
+note: "בדיקת מערכת – חיתוך 4 שניות ראשונות, חינם"

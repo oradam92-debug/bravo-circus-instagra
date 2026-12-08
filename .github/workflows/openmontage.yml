@@ -1,0 +1,81 @@
+name: OpenMontage job
+# Runs one OpenMontage tool job (studio/openmontage/jobs/*.yaml) with API keys from repo secrets.
+# Paid calls are blocked unless the repo variable OPENMONTAGE_MAX_USD > 0 AND the job has approved_by (Israel).
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "job file, e.g. studio/openmontage/jobs/2026-12-09_trim.yaml"
+        required: true
+      needs_remotion:
+        description: "install Remotion (video_compose / caption burn)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: openmontage
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OPENMONTAGE_DIR: ${{ github.workspace }}/.openmontage
+      OPENMONTAGE_REF: 4b5c6d96a37d0e271737e51ba7e1ec4627eb5957
+      OPENMONTAGE_MAX_USD: ${{ vars.OPENMONTAGE_MAX_USD || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        if: ${{ inputs.needs_remotion }}
+        with: { node-version: "20" }
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
+      - name: Install OpenMontage (pinned)
+        run: |
+          git clone -q https://github.com/calesthio/OpenMontage.git "$OPENMONTAGE_DIR"
+          git -C "$OPENMONTAGE_DIR" checkout -q "$OPENMONTAGE_REF"
+          pip install -q -r "$OPENMONTAGE_DIR/requirements.txt" pyyaml
+          if [ "${{ inputs.needs_remotion }}" = "true" ]; then (cd "$OPENMONTAGE_DIR/remotion-composer" && npm ci --no-audit --no-fund); fi
+      - name: Write .env from secrets (only keys that exist)
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          KLING_API_KEY: ${{ secrets.KLING_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SUNO_API_KEY: ${{ secrets.SUNO_API_KEY }}
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API_KEY }}
+          PIKA_API_KEY: ${{ secrets.PIKA_API_KEY }}
+          LTX_API_KEY: ${{ secrets.LTX_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          IDEOGRAM_API_KEY: ${{ secrets.IDEOGRAM_API_KEY }}
+          BFL_API_KEY: ${{ secrets.BFL_API_KEY }}
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          : > "$OPENMONTAGE_DIR/.env"
+          for k in FAL_KEY REPLICATE_API_TOKEN KLING_API_KEY GOOGLE_API_KEY ELEVENLABS_API_KEY OPENAI_API_KEY SUNO_API_KEY HEYGEN_API_KEY RUNWAY_API_KEY PIKA_API_KEY LTX_API_KEY MINIMAX_API_KEY IDEOGRAM_API_KEY BFL_API_KEY CARTESIA_API_KEY AZURE_SPEECH_KEY AZURE_SPEECH_REGION PEXELS_API_KEY PIXABAY_API_KEY UNSPLASH_ACCESS_KEY HF_TOKEN; do
+            v="${!k}"; if [ -n "$v" ]; then printf '%s=%s\n' "$k" "$v" >> "$OPENMONTAGE_DIR/.env"; echo "key set: $k"; fi
+          done
+          sed -i 's/^  mode: warn/  mode: cap/; s/^  total_usd: .*/  total_usd: '"$OPENMONTAGE_MAX_USD"'/' "$OPENMONTAGE_DIR/config.yaml"
+      - name: Run job
+        run: python studio/openmontage/run_job.py "${{ inputs.job }}"
+      - name: Commit outputs
+        if: always()
+        run: |
+          git config user.name "bravo-openmontage[bot]"; git config user.email "bot@users.noreply.github.com"
+          git add -A media/incoming studio/openmontage/jobs || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "incoming: OpenMontage $(basename '${{ inputs.job }}' .yaml)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
