@@ -1480,3 +1480,6 @@ posts:
   approved: true
   note: 'ישיבת בוקר 8.12 (מוקדמת), מהמונטאז׳ של ישראל 7.12, QA 8.0 (MD5 8a64bc32). חלש: איכות ההגדלה'
   approved_by: ישראל 8.12 10:33
+  buffer_id: 6b17e7aa2ad9763be738921e
+  status: scheduled
+  scheduled_for: 2026-12-09 18:00
