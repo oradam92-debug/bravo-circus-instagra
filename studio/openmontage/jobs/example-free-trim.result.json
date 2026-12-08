@@ -1,0 +1,37 @@
+{
+  "job": "studio/openmontage/jobs/example-free-trim.yaml",
+  "tool": "video_trimmer",
+  "dry_run": {
+    "tool": "video_trimmer",
+    "estimated_cost_usd": 0.0,
+    "cost_status": "estimated",
+    "quote_reason": null,
+    "estimated_runtime_seconds": 0.0,
+    "status": "available",
+    "would_execute": true
+  },
+  "tool_result": {
+    "success": true,
+    "data": {
+      "operation": "cut",
+      "input": "/home/runner/work/bravo-circus-instagra/bravo-circus-instagra/media/incoming/2026-12-07_israel-show-montage-hd.mp4",
+      "output": "/home/runner/work/bravo-circus-instagra/bravo-circus-instagra/out/openmontage/example-free-trim.mp4",
+      "start_seconds": 0,
+      "end_seconds": 4
+    },
+    "artifacts": [
+      "/home/runner/work/bravo-circus-instagra/bravo-circus-instagra/out/openmontage/example-free-trim.mp4"
+    ],
+    "error": null,
+    "cost_usd": 0.0,
+    "duration_seconds": 0.5,
+    "seed": null,
+    "model": null,
+    "from_cache": false
+  },
+  "copied": [
+    "media/incoming/example-free-trim.mp4"
+  ],
+  "status": "ok",
+  "reason": null
+}
