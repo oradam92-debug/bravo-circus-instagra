@@ -2007,6 +2007,10 @@ posts:
   approved: true
   ai_generated: false
   approved_by: ישראל 7.12 13:21
+  status: published
+  ig_id: '18118535234123547'
+  published_at: 2026-12-08T19:32+02:00
+  story_id: '18069047807628568'
 - date: '2026-12-08'
   time: '19:30'
   media:
@@ -2016,6 +2020,9 @@ posts:
   ai_generated: false
   story_only: true
   approved_by: ישראל 7.12 13:21
+  story_id: '17913653034349545'
+  status: published
+  published_at: 2026-12-08T19:32+02:00
 - date: '2026-12-07'
   time: '16:00'
   idea: רק בני אדם – רגעים אמיתיים מהמופע (במקום נר 4)
