@@ -124,3 +124,10 @@
 - **know-me** + **memory-bridge** – מסמך "Claude – זיכרון עבודה" בדרייב: קוראים בהתחלה, מעדכנים יומן/החלטות/משימות בסוף. כל תיקון של ישראל = כלל קבוע.
 
 - **סדרת הנרות בוטלה (ישראל 7.12 14:16):** "תוריד את הנרות – זה לא עובד" (0.4%–1.8% צפייה עד הסוף, 66–156 חשיפות). לא מייצרים ולא מציעים יותר סרטוני נר/חנוכייה.
+
+## OpenMontage בחדר העריכה (ישראל 9.12)
+מערכת קוד פתוח להפקת וידאו (github.com/calesthio/OpenMontage, רישיון AGPLv3). דניאל, מיכל ורוני משתמשים בה בעריכה; כל תוצר עדיין עובר creative-qa ואישור ישראל.
+- התקנה בסשן (משימות מתוזמנות מתחילות נקי): `git clone --depth 1 https://github.com/calesthio/OpenMontage.git ~/tools/OpenMontage && cd ~/tools/OpenMontage && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt && (cd remotion-composer && npm install --no-audit --no-fund)` (~600MB – לבדוק מקום בדיסק קודם). לקרוא AGENT_GUIDE.md לפני שימוש.
+- זמין בלי מפתחות: video_trimmer, video_stitch, video_compose (Remotion), auto_reframe, silence_cutter, color_grade (אחידות צבע בין שוטים!), face_enhance, subtitle_gen + remotion_caption_burn (כתוביות), audio_mixer, audio_enhance, scene_detect, frame_sampler, visual_qa, composition_validator.
+- **לא מחברים מפתחות API** (יצירת וידאו/תמונה/קול/מוזיקה בתשלום – OpenAI/Veo/HeyGen וכו') בלי אישור מפורש של ישראל. מוזיקה – רק לפי נדב וכלל "אף פעם לא אותה מוזיקה".
+- עברית: לבדוק RTL בכל כתובית/כרטיס של Remotion לפני שליחה (פריים-פריים).
