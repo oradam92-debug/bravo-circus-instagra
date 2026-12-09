@@ -813,7 +813,7 @@ const ICON = {
 const HOME_EN = [
   ['<span>מה מחכה</span><em>לכם בפארק.</em>', '<span>What\'s waiting</span><em>for you.</em>'],
   ['<b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span>', '<b>Giant rides</b><span>More than <span class="ltr">20</span> giant rides: obstacle courses, slides and ninja.</span>'],
-  ['<b>קיר טיפוס בגובה <span class="ltr">7</span> מטר</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span>', '<b>A <span class="ltr">7</span>-metre climbing wall</b><span>For big kids who want to see the whole park from the top.</span>'],
+  ['<b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span>', '<b>A <span class="ltr">7</span>-metre climbing wall</b><span>For big kids who want to see the whole park from the top.</span>'],
   ['<b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span>', '<b>A toddler zone</b><span>Their own area, with a Lego arena and a soft play zone.</span>'],
   ['<span>איפה</span><em>כבר היינו.</em>', '<span>Where</span><em>we\'ve been.</em>'],
   ['בפארקים עירוניים, בהיכלים ובאצטדיונים בכל הארץ.', 'City parks, arenas and stadiums all over Israel.'],
@@ -893,7 +893,7 @@ function homeHtml(A, U, TIX) {
   <h2 class="d" id="hR"><span>מה מחכה</span><em>לכם בפארק.</em></h2>
   <div class="hr-grid">
    <figure class="hr-card"><img src="${A}assets/web/meah-meter-ninja-drone.jpg" alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span></figcaption></figure>
-   <figure class="hr-card"><img src="${A}assets/web/climbing-wall.jpg" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטר</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
+   <figure class="hr-card"><img src="${A}assets/web/climbing-wall.jpg" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
    <figure class="hr-card tod"><img src="${A}assets/web/lego-toddlers-drone.jpg" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span></figcaption></figure>
   </div>
  </div>
