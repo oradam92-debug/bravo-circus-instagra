@@ -1470,6 +1470,9 @@ posts:
   approved: true
   approved_by: ישראל 9.12 10:35
   note: 'סבב אחה"צ 8.12 (שקד סבב 2 #1 "This is your sign"), QA 8.1 (MD5 6f74abad). ישיבת בוקר 8.12: מוצע ל-10.12 18:00 (9.12 18:00 עבר ל-hall-seat לבקשת ישראל)'
+  buffer_id: 6b19376e8518de05f27deb39
+  status: scheduled
+  scheduled_for: 2026-12-10 18:00
 - id: tt-hall-seat
   date: '2026-12-09'
   time: '18:00'
@@ -1492,3 +1495,6 @@ posts:
   approved: true
   approved_by: ישראל 9.12 10:35
   note: 'סבב אחה"צ 9.12 (קליפהנגר), QA 8.1 (MD5 be61aee8). ישיבת בוקר 9.12: מוצע ל-10.12 13:30. תשובה מוכנה לתגובה ראשונה: "כולם נחתו בשלום 🙂"'
+  buffer_id: 6b19376d9ed241940f4e9d07
+  status: scheduled
+  scheduled_for: 2026-12-10 13:30
