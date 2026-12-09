@@ -2076,3 +2076,34 @@ posts:
   ai_generated: false
   ai_upscaled: true
   approved_by: ישראל 8.12 10:33
+- date: '2026-12-10'
+  time: '19:00'
+  media:
+  - incoming/2026-12-10_tlv-carousel-1.jpg
+  - incoming/2026-12-10_tlv-carousel-2.jpg
+  - incoming/2026-12-10_tlv-carousel-3.jpg
+  - incoming/2026-12-10_tlv-carousel-4.jpg
+  - incoming/2026-12-10_tlv-carousel-5.jpg
+  - incoming/2026-12-10_tlv-carousel-6.jpg
+  caption: 'מה מחכה לכם בשבת בתל אביב? 🎪 אקרובטיות באוויר, קפיצות שעוצרות את הנשימה, קסם של אור – והסיפור של הילדה והפיה, בהנחיית אחינומי.
+
+    שבת 12.12 · 10:00 | 12:30 · אולם סמולרש – ההופעות האחרונות של קרקס החלומות.
+
+    כתבו ''תל אביב'' ונשלח לכם קישור בפרטי 👇
+
+    צילום: Alena Circus Photo
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #תלאביב #מופעלילדים'
+  idea: 'קרוסלה "מה מחכה לכם בשבת?" – גרסת תל אביב (משימת ישראל 8.12 #1, ישיבת בוקר 9.12). 6 שקפים 1080×1350, Alena בלבד, QA 8.7. בלי פייסבוק'
+  approved: false
+  hold: ממתין לאישור ישראל
+  ai_generated: false
+- date: '2026-12-10'
+  time: '19:30'
+  media:
+  - incoming/2026-12-10_netanya-city-story.mp4
+  idea: 'סטורי עיר נתניה יום לפני המופע (11.12 12:00, היכל התרבות נתניה) – ישיבת בוקר 9.12, QA 8.1. מחליף את סטורי הבנק 2026-12-10-19-story-v2-m2'
+  approved: false
+  hold: ממתין לאישור ישראל
+  ai_generated: false
+  story_only: true
