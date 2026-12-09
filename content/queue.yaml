@@ -2052,16 +2052,16 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה #ראשון_לציון #מופעלילדים #בילוילדים #קרקס'
   idea: רילס עיר – ראשון לציון יום לפני המופע (ישיבת בוקר 8.12, QA 8.4, MD5 bb5796c6). פיד בלבד – בלי פייסבוק. מחליף את real/2026-12-09-16-rishon-v2 (בבנק) אם ישראל מאשר
-  approved: false
-  hold: ממתין לאישור ישראל
+  approved: true
+  approved_by: ישראל 9.12 15:34
   ai_generated: false
 - date: '2026-12-09'
   time: '19:30'
   media:
   - incoming/2026-12-09_rishon-city-story.mp4
   idea: 'סטורי: רילס עיר ראשון לציון 9:16 (אותו פרסום כמו הפיד 19:00, ישיבת בוקר 8.12, MD5 8e444b7b)'
-  approved: false
-  hold: ממתין לאישור ישראל
+  approved: true
+  approved_by: ישראל 9.12 15:34
   ai_generated: false
   story_only: true
 - date: '2026-12-10'
