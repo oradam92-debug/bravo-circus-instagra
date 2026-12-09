@@ -2055,6 +2055,10 @@ posts:
   approved: true
   approved_by: ישראל 9.12 15:34
   ai_generated: false
+  status: published
+  ig_id: '18003874302043065'
+  published_at: 2026-12-09T15:45+02:00
+  story_id: '18041566256851240'
 - date: '2026-12-09'
   time: '15:50'
   media:
