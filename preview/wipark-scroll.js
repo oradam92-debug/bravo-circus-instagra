@@ -760,7 +760,7 @@ const HCSS = LOGO_CSS + `
 .hr-card figcaption{padding:20px 22px 26px;display:flex;flex-direction:column;gap:8px}
 .hr-card b{font:700 clamp(30px,2.6vw,40px)/1 var(--fd);color:var(--navy)}
 .hr-card span{font:400 17px/1.45 var(--ft);color:var(--mute)}
-.hr-card b .ltr,.hr-card span .ltr{display:inline;font:inherit;color:inherit}
+.hr-card span .ltr{display:inline;font:inherit;color:inherit}.hr-card b .ltr{display:inline;font-family:var(--ft);font-weight:800;font-size:.82em;color:inherit}
 /* 3c. where we've been */
 .hven{background:var(--deep);color:#fff;padding:clamp(90px,14vh,150px) 0}
 .hv-sub{font:400 clamp(17px,1.4vw,20px)/1.5 var(--ft);color:var(--soft);margin:-18px 0 clamp(28px,4vh,44px)}

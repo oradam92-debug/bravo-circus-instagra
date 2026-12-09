@@ -686,7 +686,7 @@ const HCSS = LOGO_CSS + `
 .h-act{position:relative}
 .h-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
-.hh-shade{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 60% 50% at 50% 45%,rgba(236,19,50,.22),rgba(236,19,50,0) 70%),radial-gradient(ellipse 90% 80% at 50% 40%,#1A2A6A,#101A44 55%,#070B22)}
+.hh-shade{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 60% 45% at 50% 45%,rgba(7,11,34,.62),rgba(7,11,34,.2) 75%),linear-gradient(rgba(7,11,34,.55),rgba(7,11,34,.15) 35%,rgba(7,11,34,.35) 70%,#070B22)}
 .hh-c{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,26px);padding:70px 20px 40px;will-change:transform,opacity}
 .hh-logo{width:min(820px,82vw,calc(62vh * 2.6))}
 .hh-logo img{filter:drop-shadow(0 18px 40px rgba(3,6,24,.6))}
@@ -749,6 +749,28 @@ const HCSS = LOGO_CSS + `
 .hft-soc a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);color:#fff;transition:background .2s}.hft-soc a:hover{background:rgba(255,255,255,.12)}
 .hft-soc svg{width:22px;height:22px}
 .hft-by{grid-column:1/-1;font-size:15px;color:var(--soft)}
+/* 3b. what awaits you: three real photos */
+.hrides{background:#F4F6FC;color:var(--navy);padding:0 0 clamp(90px,14vh,150px)}
+.hrides h2,.hven h2{font-size:clamp(56px,6.6vw,112px);line-height:.9;margin:0 0 clamp(28px,4vh,48px)}
+.hrides h2 span,.hven h2 span{display:block}.hrides h2 em,.hven h2 em{display:block;font-style:normal;color:var(--red)}
+.hr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.hr-card{margin:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(16,26,68,.14)}
+.hr-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hr-card.tod img{object-position:50% 55%}
+.hr-card figcaption{padding:20px 22px 26px;display:flex;flex-direction:column;gap:8px}
+.hr-card b{font:700 clamp(30px,2.6vw,40px)/1 var(--fd);color:var(--navy)}
+.hr-card span{font:400 17px/1.45 var(--ft);color:var(--mute)}
+.hr-card span .ltr{display:inline;font:inherit;color:inherit}.hr-card b .ltr{display:inline;font-family:var(--ft);font-weight:800;font-size:.82em;color:inherit}
+/* 3c. where we've been */
+.hven{background:var(--deep);color:#fff;padding:clamp(90px,14vh,150px) 0}
+.hv-sub{font:400 clamp(17px,1.4vw,20px)/1.5 var(--ft);color:var(--soft);margin:-18px 0 clamp(28px,4vh,44px)}
+.hv-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hv-grid li{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--navy)}
+.hv-grid li.wide{grid-column:span 2;aspect-ratio:auto}
+.hv-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv-grid li::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,11,34,0) 45%,rgba(7,11,34,.85))}
+.hv-grid b{position:absolute;z-index:1;inset-inline:16px;bottom:14px;font:800 clamp(15px,1.2vw,18px)/1.25 var(--ft);color:#fff}
+@media (max-width:820px){.hr-grid{grid-template-columns:1fr;gap:14px}.hr-card{display:grid;grid-template-columns:42% 1fr;align-items:center;border-radius:22px}.hr-card img{aspect-ratio:1/1;height:100%}.hr-card figcaption{padding:14px 16px;gap:6px}.hr-card b{font-size:26px}.hr-card span{font-size:15px;line-height:1.4}.hv-grid{grid-template-columns:1fr 1fr}.hv-grid li.wide{grid-column:span 2;aspect-ratio:16/9}}
 /* phone: fixed bottom bar with both buttons */
 .hmb{display:none}
 @media (max-width:820px){
@@ -789,6 +811,15 @@ const ICON = {
 
 /* English home: same page, translated strings, left-to-right */
 const HOME_EN = [
+  ['<span>מה מחכה</span><em>לכם בפארק.</em>', '<span>What\'s waiting</span><em>for you.</em>'],
+  ['<b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span>', '<b>Giant rides</b><span>More than <span class="ltr">20</span> giant rides: obstacle courses, slides and ninja.</span>'],
+  ['<b>קיר טיפוס בגובה <span class="ltr">7</span> מטר</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span>', '<b>A <span class="ltr">7</span>-metre climbing wall</b><span>For big kids who want to see the whole park from the top.</span>'],
+  ['<b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span>', '<b>A toddler zone</b><span>Their own area, with a Lego arena and a soft play zone.</span>'],
+  ['<span>איפה</span><em>כבר היינו.</em>', '<span>Where</span><em>we\'ve been.</em>'],
+  ['בפארקים עירוניים, בהיכלים ובאצטדיונים בכל הארץ.', 'City parks, arenas and stadiums all over Israel.'],
+  ['<b>פארק אוחיון, פתח תקווה</b>', '<b>Ohayon Park, Petah Tikva</b>'], ['<b>אצטדיון רמת גן</b>', '<b>Ramat Gan Stadium</b>'],
+  ['<b>היכל קבוצת שלמה, תל אביב</b>', '<b>Shlomo Group Arena, Tel Aviv</b>'], ['<b>היכל בית מכבי, ראשון לציון</b>', '<b>Beit Maccabi Arena, Rishon LeZion</b>'],
+  ['<b>האנגר 11, נמל תל אביב</b>', '<b>Hangar 11, Tel Aviv Port</b>'], ['<b>היכל הטוטו, חולון</b>', '<b>Toto Arena, Holon</b>'], ['<b>טרמינל פארק, אילת</b>', '<b>Terminal Park, Eilat</b>'],
   ['כבר 14 שנים · מעל 2 מיליון מבקרים · בכל חג פארק במקום אחר בארץ', '14 years · Over 2 million visitors · A new location every holiday'],
   ['מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה', 'WIPARK giant red and white double obstacle course, from above'],
   ['WIPARK – פארק האקסטרים הגדול בישראל', 'WIPARK – Israel&#39;s biggest extreme park'],
@@ -834,6 +865,7 @@ function homeHtml(A, U, TIX) {
 <main>
 <section class="h-act" id="hHero" aria-labelledby="hH1">
  <div class="h-stage" id="hStage">
+  <video class="hh-bg" id="hhBg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
   <div class="hh-shade" id="hhShade"></div>
   <div class="hh-c" id="hhC">
   <span class="wp-logo hh-logo"><img id="hhLogo" src="${logo}" alt="WIPARK" width="900" height="345" fetchpriority="high"></span>
@@ -854,6 +886,31 @@ function homeHtml(A, U, TIX) {
  <div class="wrap hw-grid">
   <h2 class="d" id="hW"><span>מתקני ענק לגדולים,</span><span>מתחם לקטנטנים.</span><em>בכל חג – במקום אחר בארץ.</em></h2>
   <figure class="hw-win" id="hwWin"><img src="${H}double-course.jpg" alt="מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה" width="1280" height="720" loading="lazy" decoding="async"></figure>
+ </div>
+</section>
+<section class="hrides" aria-labelledby="hR">
+ <div class="wrap">
+  <h2 class="d" id="hR"><span>מה מחכה</span><em>לכם בפארק.</em></h2>
+  <div class="hr-grid">
+   <figure class="hr-card"><img src="${A}assets/web/meah-meter-ninja-drone.jpg" alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span></figcaption></figure>
+   <figure class="hr-card"><img src="${A}assets/web/climbing-wall.jpg" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטר</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
+   <figure class="hr-card tod"><img src="${A}assets/web/lego-toddlers-drone.jpg" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+<section class="hven" aria-labelledby="hV">
+ <div class="wrap">
+  <h2 class="d" id="hV"><span>איפה</span><em>כבר היינו.</em></h2>
+  <p class="hv-sub">בפארקים עירוניים, בהיכלים ובאצטדיונים בכל הארץ.</p>
+  <ul class="hv-grid">
+   <li><img src="${A}assets/web/hero-ohayon-park.jpg" alt="" loading="lazy" decoding="async"><b>פארק אוחיון, פתח תקווה</b></li>
+   <li><img src="${A}assets/web/venue-ramat-gan-stadium.jpg" alt="" loading="lazy" decoding="async"><b>אצטדיון רמת גן</b></li>
+   <li><img src="${A}assets/web/venue-tlv-heichal-shlomo.jpg" alt="" loading="lazy" decoding="async"><b>היכל קבוצת שלמה, תל אביב</b></li>
+   <li><img src="${A}assets/web/venue-rishon-beit-maccabi-crop.jpg" alt="" loading="lazy" decoding="async"><b>היכל בית מכבי, ראשון לציון</b></li>
+   <li><img src="${A}assets/web/venue-tlv-hangar-11.jpg" alt="" loading="lazy" decoding="async"><b>האנגר 11, נמל תל אביב</b></li>
+   <li><img src="${A}assets/web/venue-holon-toto.jpg" alt="" loading="lazy" decoding="async"><b>היכל הטוטו, חולון</b></li>
+   <li class="wide"><img src="${A}assets/web/venue-eilat-terminal-park.jpg" alt="" loading="lazy" decoding="async"><b>טרמינל פארק, אילת</b></li>
+  </ul>
  </div>
 </section>
 <section class="hvid" id="hVideo" aria-label="סרטון WIPARK">
@@ -900,16 +957,18 @@ function setupHome(host) {
   let hmode = '';
   const pickHero = () => {
     const m = innerWidth / innerHeight < .9 ? '9x16' : '16x9'; if (m === hmode) return; hmode = m;
+    const bg = $('#hhBg'); bg.poster = HB + 'hero-' + m + '.jpg';
+    if (!RM) { bg.src = HB + 'hero-' + m + '.mp4'; bg.play().catch(() => {}); }
 
   };
   const place = () => {};
-  animateLogo($('#hhLogo'), { delay: 150 });
+  pickHero(); animateLogo($('#hhLogo'), { delay: 150 });
   let lastW = 0, lastH = 0;
   const size = () => {
     /* touch: ignore height-only changes from the address bar */
     if (touch && innerWidth === lastW && Math.abs(innerHeight - lastH) < 150) return;
     lastW = innerWidth; lastH = innerHeight;
-    hero.style.height = (RM ? 1 : 2.2) * innerHeight + 'px';
+    hero.style.height = (RM ? 1 : 1.7) * innerHeight + 'px';
   };
   const prog = el => { const r = el.getBoundingClientRect(), H = el.offsetHeight - innerHeight; return H > 0 ? clamp(-r.top / H, 0, 1) : 0; };
 
@@ -963,7 +1022,7 @@ function setupHome(host) {
       const e = ease(seg(a, 0, .5));
       hhC.style.transform = 'translateY(' + (-14 * e).toFixed(2) + 'vh) scale(' + (1 - .3 * e).toFixed(3) + ')';
       const c = seg(a, .3, .5); hhC.style.opacity = 1 - c; hhC.style.visibility = c >= 1 ? 'hidden' : '';
-      hhShade.style.opacity = .85 + .15 * seg(a, .3, .7);
+      hhShade.style.opacity = .9 + .1 * seg(a, .3, .7);
       const tI = ease(seg(a, .45, .75));
       ttl.style.opacity = tI; ttl.style.transform = 'translateY(calc(-50% + ' + (34 * (1 - tI)).toFixed(1) + 'px))';
     }
@@ -982,7 +1041,7 @@ function setupHome(host) {
     }
   };
   let raf = 0; const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
-  let rt = 0; const onR = () => { size(); render(); clearTimeout(rt); rt = setTimeout(() => { if (near) pickLoop(); }, 200); };
+  let rt = 0; const onR = () => { size(); render(); clearTimeout(rt); rt = setTimeout(() => { pickHero(); if (near) pickLoop(); }, 200); };
   size(); render();
   on(window, 'scroll', onS, { passive: true }); on(window, 'resize', onR);
   host._off = () => { offs.forEach(f => f()); ioNear.disconnect(); ioView.disconnect(); ioActs.disconnect(); };
