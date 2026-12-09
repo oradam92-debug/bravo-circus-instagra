@@ -49,5 +49,9 @@ jobs:
           git add content state media
           git diff --cached --quiet && exit 0
           git commit -m "agent: content plan"
-          git pull --rebase
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*7))
+          done
+          echo "::error::שמירת המצב נכשלה אחרי 5 ניסיונות"; exit 1
