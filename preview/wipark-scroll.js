@@ -8,6 +8,7 @@
 if (customElements.get('wipark-scroll')) return;
 
 const LEAD_EMAIL = 'bravo@bravo-group.co.il';
+const W3F_KEY = '98db2cf3-f572-4fec-94e0-1de9d41a7d80'; /* Web3Forms public access key, mail goes to LEAD_EMAIL */
 const TICKETS_URL = ''; /* קישור למכירת הכרטיסים. ריק = המכירה סגורה: הכפתור מוצג אבל לא לחיץ */
 const PHONE_INTL = '972502668089';
 const SCRIPT_BASE = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
@@ -27,8 +28,9 @@ function injectFonts(A) {
   const s = document.createElement('style'); s.id = 'wipark-fonts'; s.textContent = css; document.head.appendChild(s);
 }
 
-const CSS = `
-:host{display:block;position:relative;direction:rtl;text-align:right;--navy:#101A44;--navy-2:#0A1030;--deep:#070B22;--red:#EC1332;--red-2:#C40E28;--coral:#F5576B;--blue:#1C5EA2;--yel:#FFD21F;--ice:#EEF2F9;--ink:#F4F6FC;--soft:#C3CAE6;--mute:#4E5878;--split:50%;
+const CSS = `[aria-invalid=true]{border-color:#DE0E2C!important;box-shadow:0 0 0 3px rgba(236,19,50,.18)!important}
+
+:host{display:block;position:relative;direction:rtl;text-align:right;--navy:#101A44;--navy-2:#0A1030;--deep:#070B22;--red:#DE0E2C;--red-2:#C40E28;--coral:#F5576B;--blue:#1C5EA2;--yel:#FFD21F;--ice:#EEF2F9;--ink:#F4F6FC;--soft:#C3CAE6;--mute:#4E5878;--split:50%;
   --fd:"WP Karantina","Karantina","WP Heebo",system-ui,sans-serif;--ft:"WP Heebo","Heebo",system-ui,sans-serif;
   background:var(--deep);color:var(--ink);font-family:var(--ft);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 *,*::before,*::after{box-sizing:border-box}
@@ -383,19 +385,19 @@ function html(A, page, U) {
   const NAV = HOME
     ? `<a class="navlink" href="#park" data-jump>הפארק</a><a class="navlink" href="#venues" data-jump>איפה היינו</a><a class="navlink" href="${U.kaytana}">קייטנות וקבוצות</a><a class="navlink" href="${U.tarbut}">למנהלי תרבות</a>${TIX('btn-red', 'לכרטיסים')}`
     : `<a class="navlink" href="${U.home}">WIPARK</a><a class="navlink" href="${U.kaytana}">הרשמה לקייטנות</a><a class="btn btn-red" href="#contact" data-jump>קבלו הצעה</a>`;
-  const KICK = HOME ? 'WIPARK · מאז 2016 · מעל מיליון מבקרים' : 'WIPARK למנהלי תרבות · מאז 2016';
+  const KICK = HOME ? 'WIPARK · כבר 14 שנים · מעל 2 מיליון מבקרים' : 'WIPARK למנהלי תרבות · כבר 14 שנים';
   const H1 = HOME ? '<span>פארק האקסטרים</span><span>הגדול בישראל.</span>' : '<span>פארק אקסטרים שלם.</span><span>מגיע לעיר שלכם.</span>';
   const PANEL = HOME
-    ? `<p>מאז <span class="ltr">2016</span>, בכל שנה ובכל חג, פארק WIPARK במקום אחר בארץ: באצטדיונים, בהיכלים ובפארקים עירוניים. מעל מיליון מבקרים עד היום.</p>
+    ? `<p>כבר <span class="ltr">14</span> שנים, בכל שנה ובכל חג, פארק WIPARK במקום אחר בארץ: באצטדיונים, בהיכלים ובפארקים עירוניים. מעל 2 מיליון מבקרים עד היום.</p>
    <div class="acts">${TIX('btn-red', 'לרכישת כרטיסים')}<a class="btn btn-ghost" href="#park" data-jump>מה מחכה בפארק</a></div>`
     : `<p>עד <span class="ltr">5,000</span> מ״ר של מתקני ענק לאירועי החגים והקיץ ברשות שלכם. אתם נותנים שטח, ואנחנו מביאים, מקימים, מפעילים ומפרקים.</p>
    <div class="acts"><a class="btn btn-red" href="#contact" data-jump>קבלו הצעה ותוכנית העמדה</a><a class="btn btn-ghost" href="#venues" data-jump>איפה כבר היינו</a></div>`;
   const SCALE_H = HOME ? 'עשר שנים.<br>פארק אחד גדול.' : 'זה לא עוד מתנפח.<br>זה פארק.';
   const SCALE_P = HOME
-    ? 'WIPARK פועל מאז <span class="ltr">2016</span>, ובכל שנה ובכל חג מקים פארק אקסטרים במקום אחר בארץ. מסלולי נינג׳ה, קירות טיפוס בגובה <span class="ltr">7</span> מטרים, מסלולי מכשולים ענקיים ומתחם נפרד לקטנטנים, הכול בשטח אחד ועם צוות שמפעיל את הכול.'
-    : 'WIPARK הוא פארק האקסטרים המתנפח הגדול בישראל, ופועל מאז <span class="ltr">2016</span>: מסלולי נינג׳ה, קירות טיפוס בגובה <span class="ltr">7</span> מטרים, מסלולי מכשולים ענקיים ומתחם נפרד לקטנטנים. הכול בשטח אחד, עם צוות שמפעיל את הכול.';
+    ? 'WIPARK פועל כבר <span class="ltr">14</span> שנים, ובכל שנה ובכל חג מקים פארק אקסטרים במקום אחר בארץ. מסלולי נינג׳ה, קירות טיפוס בגובה <span class="ltr">7</span> מטרים, מסלולי מכשולים ענקיים ומתחם נפרד לקטנטנים, הכול בשטח אחד ועם צוות שמפעיל את הכול.'
+    : 'WIPARK הוא פארק האקסטרים המתנפח הגדול בישראל, ופועל כבר <span class="ltr">14</span> שנים: מסלולי נינג׳ה, קירות טיפוס בגובה <span class="ltr">7</span> מטרים, מסלולי מכשולים ענקיים ומתחם נפרד לקטנטנים. הכול בשטח אחד, עם צוות שמפעיל את הכול.';
   const M1 = HOME
-    ? '<div class="m in"><div class="bl"></div><div class="v ltr">2016</div><div class="k">השנה שבה הכול התחיל. מאז, פארק בכל שנה ובכל חג.</div></div>'
+    ? '<div class="m in"><div class="bl"></div><div class="v ltr">14</div><div class="k">שנים של אקסטרים, ופארק בכל שנה ובכל חג.</div></div>'
     : '<div class="m in"><div class="bl"></div><div class="v ltr" data-count="5000">5,000</div><div class="k">מ״ר בפארק הגדול שלנו. הקטן ביותר: <span class="ltr">1,000</span> מ״ר.</div></div>';
   return `
 <header class="bar" id="bar">
@@ -421,7 +423,7 @@ function html(A, page, U) {
  </div>
 </section>
 
-<div class="ticker" aria-label="WIPARK מאז 2016 בכל הארץ: תל אביב, פתח תקווה, אילת, ראשון לציון, חולון, רמת גן"><div class="tk-row" aria-hidden="true"><span>תל אביב</span><i>✦</i><span>פתח תקווה</span><i>✦</i><span>אילת</span><i>✦</i><span>ראשון לציון</span><i>✦</i><span>חולון</span><i>✦</i><span>רמת גן</span><i>✦</i><span>מאז 2016</span><i>✦</i><span>מעל מיליון מבקרים</span><i>✦</i><span>פארק האקסטרים הגדול בישראל</span><i>✦</i><span>תל אביב</span><i>✦</i><span>פתח תקווה</span><i>✦</i><span>אילת</span><i>✦</i><span>ראשון לציון</span><i>✦</i><span>חולון</span><i>✦</i><span>רמת גן</span><i>✦</i><span>מאז 2016</span><i>✦</i><span>מעל מיליון מבקרים</span><i>✦</i><span>פארק האקסטרים הגדול בישראל</span><i>✦</i></div></div>
+<div class="ticker" aria-label="WIPARK כבר 14 שנים בכל הארץ: תל אביב, פתח תקווה, אילת, ראשון לציון, חולון, רמת גן"><div class="tk-row" aria-hidden="true"><span>תל אביב</span><i>✦</i><span>פתח תקווה</span><i>✦</i><span>אילת</span><i>✦</i><span>ראשון לציון</span><i>✦</i><span>חולון</span><i>✦</i><span>רמת גן</span><i>✦</i><span>כבר 14 שנים</span><i>✦</i><span>מעל 2 מיליון מבקרים</span><i>✦</i><span>פארק האקסטרים הגדול בישראל</span><i>✦</i><span>תל אביב</span><i>✦</i><span>פתח תקווה</span><i>✦</i><span>אילת</span><i>✦</i><span>ראשון לציון</span><i>✦</i><span>חולון</span><i>✦</i><span>רמת גן</span><i>✦</i><span>כבר 14 שנים</span><i>✦</i><span>מעל 2 מיליון מבקרים</span><i>✦</i><span>פארק האקסטרים הגדול בישראל</span><i>✦</i></div></div>
 
 <section class="scale sheet" aria-labelledby="hScale">
  <img class="vposter" id="loopPoster" src="${img('loop-16x9.jpg')}" alt="" aria-hidden="true">
@@ -436,7 +438,7 @@ function html(A, page, U) {
    ${M1}
    <div class="m in"><div class="bl"></div><div class="v ltr" data-count="3000">3,000</div><div class="k">משתתפים בו־זמנית</div></div>
    <div class="m in"><div class="bl"></div><div class="v"><span class="ltr"><span data-count="20">20</span>+</span></div><div class="k">מתקני ענק שמהם מרכיבים את הפארק שלכם</div></div>
-   <div class="m in"><div class="bl"></div><div class="v">מיליון+</div><div class="k">מבקרים בפארקים שלנו עד היום</div></div>
+   <div class="m in"><div class="bl"></div><div class="v">2 מיליון+</div><div class="k">מבקרים בפארקים שלנו עד היום</div></div>
   </div>
  </div>
 </section>
@@ -483,8 +485,8 @@ function html(A, page, U) {
     <p>מסלולי נינג׳ה, קירות טיפוס בגובה <span class="ltr">7</span> מטרים, מסלולי מכשולים ענקיים ומתחם נפרד לקטנטנים. יותר מ־<span class="ltr">20</span> מתקני ענק, ומהם מרכיבים את הפארק לשטח שלכם.</p>
     <div class="fit">
      <div><b class="ltr">20+</b><span>מתקני ענק מתנפחים ומסלולי אקסטרים</span></div>
-     <div><b class="ltr">2016</b><span>השנה שבה הכול התחיל</span></div>
-     <div><b>מיליון+</b><span>מבקרים בפארקים שלנו עד היום</span></div>
+     <div><b class="ltr">14</b><span>שנים של אקסטרים</span></div>
+     <div><b>2 מיליון+</b><span>מבקרים בפארקים שלנו עד היום</span></div>
     </div>
    </div>
    <div class="colr" id="colA">
@@ -584,12 +586,12 @@ ${HOME ? `<section class="aud sheet" id="park" aria-labelledby="hAud">
   <h2 class="d" id="hFin">הפארק הבא בדרך.</h2>
   <p>מכירת הכרטיסים תיפתח בקרוב.</p>
   <div class="acts">${TIX('btn-red', 'לרכישת כרטיסים')}<a class="btn btn-wa wa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener">דברו איתנו בוואטסאפ</a></div>
-  <nav class="fin-tabs"><a href="${U.kaytana}">קייטנות וקבוצות</a><a href="${U.tarbut}">למנהלי תרבות ורשויות</a><a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></nav>
+  <nav class="fin-tabs"><a href="${U.kaytana}">קייטנות וקבוצות</a><a href="${U.tarbut}">למנהלי תרבות ורשויות</a><a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a><a href="/negishut/">הצהרת נגישות</a></nav>
  </div>
 </section>
 </main>
 <footer>
- <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></span></div>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
 </footer>
 <nav class="mbar" aria-label="פעולות מהירות">${HOME ? TIX('btn-red', 'כרטיסים') : '<a class="btn btn-red" href="#contact" data-jump>קבלו הצעה</a>'}<a class="btn btn-wa wa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener">וואטסאפ</a></nav>`;
 }
@@ -684,7 +686,7 @@ const HCSS = LOGO_CSS + `
 .h-act{position:relative}
 .h-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
-.hh-shade{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 60% 50% at 50% 45%,rgba(236,19,50,.22),rgba(236,19,50,0) 70%),radial-gradient(ellipse 90% 80% at 50% 40%,#1A2A6A,#101A44 55%,#070B22)}
+.hh-shade{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 60% 45% at 50% 45%,rgba(7,11,34,.62),rgba(7,11,34,.2) 75%),linear-gradient(rgba(7,11,34,.55),rgba(7,11,34,.15) 35%,rgba(7,11,34,.35) 70%,#070B22)}
 .hh-c{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,26px);padding:70px 20px 40px;will-change:transform,opacity}
 .hh-logo{width:min(820px,82vw,calc(62vh * 2.6))}
 .hh-logo img{filter:drop-shadow(0 18px 40px rgba(3,6,24,.6))}
@@ -747,6 +749,28 @@ const HCSS = LOGO_CSS + `
 .hft-soc a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);color:#fff;transition:background .2s}.hft-soc a:hover{background:rgba(255,255,255,.12)}
 .hft-soc svg{width:22px;height:22px}
 .hft-by{grid-column:1/-1;font-size:15px;color:var(--soft)}
+/* 3b. what awaits you: three real photos */
+.hrides{background:#F4F6FC;color:var(--navy);padding:0 0 clamp(90px,14vh,150px)}
+.hrides h2,.hven h2{font-size:clamp(56px,6.6vw,112px);line-height:.9;margin:0 0 clamp(28px,4vh,48px)}
+.hrides h2 span,.hven h2 span{display:block}.hrides h2 em,.hven h2 em{display:block;font-style:normal;color:var(--red)}
+.hr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.hr-card{margin:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(16,26,68,.14)}
+.hr-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hr-card.tod img{object-position:50% 55%}
+.hr-card figcaption{padding:20px 22px 26px;display:flex;flex-direction:column;gap:8px}
+.hr-card b{font:700 clamp(30px,2.6vw,40px)/1 var(--fd);color:var(--navy)}
+.hr-card span{font:400 17px/1.45 var(--ft);color:var(--mute)}
+.hr-card b .ltr,.hr-card span .ltr{display:inline;font:inherit;color:inherit}
+/* 3c. where we've been */
+.hven{background:var(--deep);color:#fff;padding:clamp(90px,14vh,150px) 0}
+.hv-sub{font:400 clamp(17px,1.4vw,20px)/1.5 var(--ft);color:var(--soft);margin:-18px 0 clamp(28px,4vh,44px)}
+.hv-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hv-grid li{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--navy)}
+.hv-grid li.wide{grid-column:span 2;aspect-ratio:auto}
+.hv-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv-grid li::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,11,34,0) 45%,rgba(7,11,34,.85))}
+.hv-grid b{position:absolute;z-index:1;inset-inline:16px;bottom:14px;font:800 clamp(15px,1.2vw,18px)/1.25 var(--ft);color:#fff}
+@media (max-width:820px){.hr-grid{grid-template-columns:1fr;gap:14px}.hr-card{display:grid;grid-template-columns:42% 1fr;align-items:center;border-radius:22px}.hr-card img{aspect-ratio:1/1;height:100%}.hr-card figcaption{padding:14px 16px;gap:6px}.hr-card b{font-size:26px}.hr-card span{font-size:15px;line-height:1.4}.hv-grid{grid-template-columns:1fr 1fr}.hv-grid li.wide{grid-column:span 2;aspect-ratio:16/9}}
 /* phone: fixed bottom bar with both buttons */
 .hmb{display:none}
 @media (max-width:820px){
@@ -784,11 +808,55 @@ const ICON = {
   play: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l13.2-8.5a1 1 0 0 0 0-1.7L7.5 2.6A1 1 0 0 0 6 3.5z"/></svg>',
   snd: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>'
 };
+
+/* English home: same page, translated strings, left-to-right */
+const HOME_EN = [
+  ['<span>מה מחכה</span><em>לכם בפארק.</em>', '<span>What\'s waiting</span><em>for you.</em>'],
+  ['<b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span>', '<b>Giant rides</b><span>More than <span class="ltr">20</span> giant rides: obstacle courses, slides and ninja.</span>'],
+  ['<b>קיר טיפוס בגובה <span class="ltr">7</span> מטר</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span>', '<b>A <span class="ltr">7</span>-metre climbing wall</b><span>For big kids who want to see the whole park from the top.</span>'],
+  ['<b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span>', '<b>A toddler zone</b><span>Their own area, with a Lego arena and a soft play zone.</span>'],
+  ['<span>איפה</span><em>כבר היינו.</em>', '<span>Where</span><em>we\'ve been.</em>'],
+  ['בפארקים עירוניים, בהיכלים ובאצטדיונים בכל הארץ.', 'City parks, arenas and stadiums all over Israel.'],
+  ['<b>פארק אוחיון, פתח תקווה</b>', '<b>Ohayon Park, Petah Tikva</b>'], ['<b>אצטדיון רמת גן</b>', '<b>Ramat Gan Stadium</b>'],
+  ['<b>היכל קבוצת שלמה, תל אביב</b>', '<b>Shlomo Group Arena, Tel Aviv</b>'], ['<b>היכל בית מכבי, ראשון לציון</b>', '<b>Beit Maccabi Arena, Rishon LeZion</b>'],
+  ['<b>האנגר 11, נמל תל אביב</b>', '<b>Hangar 11, Tel Aviv Port</b>'], ['<b>היכל הטוטו, חולון</b>', '<b>Toto Arena, Holon</b>'], ['<b>טרמינל פארק, אילת</b>', '<b>Terminal Park, Eilat</b>'],
+  ['כבר 14 שנים · מעל 2 מיליון מבקרים · בכל חג פארק במקום אחר בארץ', '14 years · Over 2 million visitors · A new location every holiday'],
+  ['מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה', 'WIPARK giant red and white double obstacle course, from above'],
+  ['WIPARK – פארק האקסטרים הגדול בישראל', 'WIPARK – Israel&#39;s biggest extreme park'],
+  ['פארק האקסטרים המתנפח הגדול בישראל', 'Israel&#39;s biggest inflatable extreme park'],
+  ['מכירת הכרטיסים נפתחת בקרוב', 'Ticket sales open soon'],
+  ['מכירת הכרטיסים תיפתח בקרוב', 'Ticket sales open soon'],
+  ['בכל חג פארק במקום אחר בארץ', 'A new location every holiday'],
+  ['בכל חג – במקום אחר בארץ.', 'Every holiday – somewhere new in Israel.'],
+  ['<span>פארק האקסטרים</span><em>הגדול בישראל.</em>', '<span>Israel&#39;s biggest</span><em>extreme park.</em>'],
+  ['<span>מתקני ענק לגדולים,</span><span>מתחם לקטנטנים.</span>', '<span>Giant rides for big kids,</span><span>a zone for little ones.</span>'],
+  ['<span>הפארק הבא</span><em>בדרך.</em>', '<span>The next park</span><em>is on its way.</em>'],
+  [' שנים</p>', ' years</p>'],
+  ['מעל 2 מיליון מבקרים', 'Over 2 million visitors'],
+  ['דברו איתנו בוואטסאפ', 'Talk to us on WhatsApp'],
+  ['קייטנות וקבוצות', 'Camps &amp; groups'],
+  ['הצהרת נגישות', 'Accessibility statement'],
+  ['למנהלי תרבות', 'For municipalities'],
+  ['לראש העמוד', 'back to top'],
+  ['סרטון WIPARK', 'WIPARK video'],
+  ['צפו בסרטון', 'Watch the video'],
+  ['עוד באתר', 'More'],
+  ['פעולות מהירות', 'Quick actions'],
+  ['באינסטגרם', 'on Instagram'], ['בפייסבוק', 'on Facebook'], ['בטיקטוק', 'on TikTok'],
+  ['כרטיסים', 'Tickets'], ['בקרוב', 'Soon'], ['מאז ', 'Since '],
+  [encodeURIComponent('היי WIPARK, אשמח לשמוע על הפארק הבא'), encodeURIComponent('Hi WIPARK, I would love to hear about the next park')],
+  ['כבר <span class="ltr">14</span> שנים', '<span class="ltr">14</span> years'],
+  ['כבר 14 שנים', '14 years'],
+  ['<span class="ltr">14</span> שנים', '<span class="ltr">14</span> years'],
+  ['שנים של אקסטרים', 'years of extreme'],
+];
+function toEnglish(h) { HOME_EN.forEach(([a, b]) => { h = h.split(a).join(b); }); return h; }
+
 function homeHtml(A, U, TIX) {
   const logo = A + 'assets/web/wipark-logo.webp', H = A + 'assets/home/';
   const wa = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(HOME_WA);
   const WA = `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${ICON.wa}דברו איתנו בוואטסאפ</a>`;
-  const band = '<div class="hb-run"><span>מאז <span class="ltr">2016</span></span><i></i><span>מעל מיליון מבקרים</span><i></i><span>בכל חג פארק במקום אחר בארץ</span><i></i></div>';
+  const band = '<div class="hb-run"><span>כבר <span class="ltr">14</span> שנים</span><i></i><span>מעל 2 מיליון מבקרים</span><i></i><span>בכל חג פארק במקום אחר בארץ</span><i></i></div>';
   return `<div class="hm" id="top">
 <header class="hbar" id="hbar">
  <a href="#top" data-top aria-label="WIPARK, לראש העמוד"><img class="lg" src="${logo}" alt="WIPARK" width="900" height="345"></a>
@@ -797,12 +865,13 @@ function homeHtml(A, U, TIX) {
 <main>
 <section class="h-act" id="hHero" aria-labelledby="hH1">
  <div class="h-stage" id="hStage">
+  <video class="hh-bg" id="hhBg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
   <div class="hh-shade" id="hhShade"></div>
   <div class="hh-c" id="hhC">
   <span class="wp-logo hh-logo"><img id="hhLogo" src="${logo}" alt="WIPARK" width="900" height="345" fetchpriority="high"></span>
   <div class="h-cap" id="hCap">
    <span class="sr">WIPARK – פארק האקסטרים המתנפח הגדול בישראל</span>
-   <p class="h-kick">מאז <span class="ltr">2016</span> · מעל מיליון מבקרים</p>
+   <p class="h-kick">כבר <span class="ltr">14</span> שנים · מעל 2 מיליון מבקרים</p>
    <p class="h-soon"><i aria-hidden="true"></i>מכירת הכרטיסים נפתחת בקרוב</p>
    <a class="h-watch" href="#hVideo" data-to="hVideo"><b aria-hidden="true">▶</b>צפו בסרטון</a>
   </div>
@@ -810,13 +879,38 @@ function homeHtml(A, U, TIX) {
   <div class="h-title" id="hT"><h1 class="d" id="hH1"><span>פארק האקסטרים</span><em>הגדול בישראל.</em></h1></div>
  </div>
 </section>
-<section class="hband" aria-label="מאז 2016 · מעל מיליון מבקרים · בכל חג פארק במקום אחר בארץ">
+<section class="hband" aria-label="כבר 14 שנים · מעל 2 מיליון מבקרים · בכל חג פארק במקום אחר בארץ">
  <div class="hb-strip"><div class="hb-track" aria-hidden="true">${band}${band}${band}${band}</div></div>
 </section>
 <section class="hwhat" aria-labelledby="hW">
  <div class="wrap hw-grid">
   <h2 class="d" id="hW"><span>מתקני ענק לגדולים,</span><span>מתחם לקטנטנים.</span><em>בכל חג – במקום אחר בארץ.</em></h2>
   <figure class="hw-win" id="hwWin"><img src="${H}double-course.jpg" alt="מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה" width="1280" height="720" loading="lazy" decoding="async"></figure>
+ </div>
+</section>
+<section class="hrides" aria-labelledby="hR">
+ <div class="wrap">
+  <h2 class="d" id="hR"><span>מה מחכה</span><em>לכם בפארק.</em></h2>
+  <div class="hr-grid">
+   <figure class="hr-card"><img src="${A}assets/web/meah-meter-ninja-drone.jpg" alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span></figcaption></figure>
+   <figure class="hr-card"><img src="${A}assets/web/climbing-wall.jpg" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטר</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
+   <figure class="hr-card tod"><img src="${A}assets/web/lego-toddlers-drone.jpg" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+<section class="hven" aria-labelledby="hV">
+ <div class="wrap">
+  <h2 class="d" id="hV"><span>איפה</span><em>כבר היינו.</em></h2>
+  <p class="hv-sub">בפארקים עירוניים, בהיכלים ובאצטדיונים בכל הארץ.</p>
+  <ul class="hv-grid">
+   <li><img src="${A}assets/web/hero-ohayon-park.jpg" alt="" loading="lazy" decoding="async"><b>פארק אוחיון, פתח תקווה</b></li>
+   <li><img src="${A}assets/web/venue-ramat-gan-stadium.jpg" alt="" loading="lazy" decoding="async"><b>אצטדיון רמת גן</b></li>
+   <li><img src="${A}assets/web/venue-tlv-heichal-shlomo.jpg" alt="" loading="lazy" decoding="async"><b>היכל קבוצת שלמה, תל אביב</b></li>
+   <li><img src="${A}assets/web/venue-rishon-beit-maccabi-crop.jpg" alt="" loading="lazy" decoding="async"><b>היכל בית מכבי, ראשון לציון</b></li>
+   <li><img src="${A}assets/web/venue-tlv-hangar-11.jpg" alt="" loading="lazy" decoding="async"><b>האנגר 11, נמל תל אביב</b></li>
+   <li><img src="${A}assets/web/venue-holon-toto.jpg" alt="" loading="lazy" decoding="async"><b>היכל הטוטו, חולון</b></li>
+   <li class="wide"><img src="${A}assets/web/venue-eilat-terminal-park.jpg" alt="" loading="lazy" decoding="async"><b>טרמינל פארק, אילת</b></li>
+  </ul>
  </div>
 </section>
 <section class="hvid" id="hVideo" aria-label="סרטון WIPARK">
@@ -836,13 +930,13 @@ function homeHtml(A, U, TIX) {
 <footer class="hfoot">
  <div class="wrap">
   <img src="${logo}" alt="WIPARK" width="900" height="345" loading="lazy">
-  <nav class="hft-links" aria-label="עוד באתר"><a href="${U.kaytana}">קייטנות וקבוצות</a><a href="${U.tarbut}">למנהלי תרבות</a><a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></nav>
+  <nav class="hft-links" aria-label="עוד באתר"><a href="${U.kaytana}">קייטנות וקבוצות</a><a href="${U.tarbut}">למנהלי תרבות</a><a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a><a href="/negishut/">הצהרת נגישות</a></nav>
   <div class="hft-soc">
    <a href="https://www.instagram.com/wipark_isr/" target="_blank" rel="noopener" aria-label="WIPARK באינסטגרם">${ICON.ig}</a>
    <a href="https://www.facebook.com/wipark.israel/" target="_blank" rel="noopener" aria-label="WIPARK בפייסבוק">${ICON.fb}</a>
    <a href="https://www.tiktok.com/@wipark_isr" target="_blank" rel="noopener" aria-label="WIPARK בטיקטוק">${ICON.tt}</a>
   </div>
-  <p class="hft-by">WIPARK מבית בראבו · מאז <span class="ltr">2016</span></p>
+  <p class="hft-by">WIPARK · <span class="ltr">14</span> שנים</p>
  </div>
 </footer>
 <nav class="hmb" id="hmb" aria-label="פעולות מהירות">${TIX('btn-red', 'כרטיסים')}${WA}</nav>
@@ -863,16 +957,18 @@ function setupHome(host) {
   let hmode = '';
   const pickHero = () => {
     const m = innerWidth / innerHeight < .9 ? '9x16' : '16x9'; if (m === hmode) return; hmode = m;
+    const bg = $('#hhBg'); bg.poster = HB + 'hero-' + m + '.jpg';
+    if (!RM) { bg.src = HB + 'hero-' + m + '.mp4'; bg.play().catch(() => {}); }
 
   };
   const place = () => {};
-  animateLogo($('#hhLogo'), { delay: 150 });
+  pickHero(); animateLogo($('#hhLogo'), { delay: 150 });
   let lastW = 0, lastH = 0;
   const size = () => {
     /* touch: ignore height-only changes from the address bar */
     if (touch && innerWidth === lastW && Math.abs(innerHeight - lastH) < 150) return;
     lastW = innerWidth; lastH = innerHeight;
-    hero.style.height = (RM ? 1 : 2.2) * innerHeight + 'px';
+    hero.style.height = (RM ? 1 : 1.7) * innerHeight + 'px';
   };
   const prog = el => { const r = el.getBoundingClientRect(), H = el.offsetHeight - innerHeight; return H > 0 ? clamp(-r.top / H, 0, 1) : 0; };
 
@@ -926,7 +1022,7 @@ function setupHome(host) {
       const e = ease(seg(a, 0, .5));
       hhC.style.transform = 'translateY(' + (-14 * e).toFixed(2) + 'vh) scale(' + (1 - .3 * e).toFixed(3) + ')';
       const c = seg(a, .3, .5); hhC.style.opacity = 1 - c; hhC.style.visibility = c >= 1 ? 'hidden' : '';
-      hhShade.style.opacity = .85 + .15 * seg(a, .3, .7);
+      hhShade.style.opacity = .9 + .1 * seg(a, .3, .7);
       const tI = ease(seg(a, .45, .75));
       ttl.style.opacity = tI; ttl.style.transform = 'translateY(calc(-50% + ' + (34 * (1 - tI)).toFixed(1) + 'px))';
     }
@@ -945,7 +1041,7 @@ function setupHome(host) {
     }
   };
   let raf = 0; const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
-  let rt = 0; const onR = () => { size(); render(); clearTimeout(rt); rt = setTimeout(() => { if (near) pickLoop(); }, 200); };
+  let rt = 0; const onR = () => { size(); render(); clearTimeout(rt); rt = setTimeout(() => { pickHero(); if (near) pickLoop(); }, 200); };
   size(); render();
   on(window, 'scroll', onS, { passive: true }); on(window, 'resize', onR);
   host._off = () => { offs.forEach(f => f()); ioNear.disconnect(); ioView.disconnect(); ioActs.disconnect(); };
@@ -979,7 +1075,7 @@ function kayHtml(A, HOME_URL) {
      <a class="tel" href="tel:+${PHONE_INTL}">או התקשרו: <b class="ltr">050-266-8089</b></a>
     </div>
    </div>
-   <form id="form" novalidate action="#" method="post">
+   <form id="form" novalidate action="#" method="post"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <label>שם פרטי<input name="first" type="text" autocomplete="given-name" required></label>
     <label>שם משפחה<input name="last" type="text" autocomplete="family-name" required></label>
     <label>מספר טלפון לחזרה<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
@@ -996,7 +1092,7 @@ function kayHtml(A, HOME_URL) {
  </section>
 </main>
 <footer>
- <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK מבית בראבו · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></span></div>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
 </footer>`;
 }
 
@@ -1013,22 +1109,31 @@ function setupKaytana(host) {
   form.addEventListener('submit', async ev => {
     ev.preventDefault();
     const f = form, err = $('#err');
-    const need = ['first', 'last', 'tel', 'camp', 'count'].filter(n => !String(f[n].value).trim());
-    if (need.length) { err.textContent = 'כדי שנחזור אליכם, מלאו שם פרטי ושם משפחה, טלפון, שם הקייטנה וכמות משתתפים.'; f[need[0]].focus(); return; }
+    const req = ['first', 'last', 'tel', 'camp', 'count'];
+    req.forEach(n => f[n].removeAttribute('aria-invalid'));
+    const need = req.filter(n => !String(f[n].value).trim());
+    if (need.length) {
+      need.forEach(n => f[n].setAttribute('aria-invalid', 'true'));
+      err.textContent = 'חסרים פרטים בשדות שמסומנים באדום: שם פרטי, שם משפחה, טלפון, שם הקייטנה וכמות משתתפים.';
+      f[need[0]].focus(); return;
+    }
     err.textContent = '';
     const d = { first: f.first.value.trim(), last: f.last.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), camp: f.camp.value.trim(), count: f.count.value.trim(), details: f.details.value.trim() };
     const btn = $('#send'); btn.disabled = true;
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(LEAD_EMAIL), {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'הרשמת קייטנה מאתר WIPARK: ' + d.camp, _template: 'table', _captcha: 'false',
-          'שם פרטי': d.first, 'שם משפחה': d.last, 'טלפון': d.tel, 'אימייל': d.email || '-', 'שם הקייטנה': d.camp, 'כמות משתתפים מוערכת': d.count, 'פרטי הפנייה': d.details || '-', _replyto: d.email || undefined })
+        body: JSON.stringify({ access_key: W3F_KEY, botcheck: !!(f.botcheck && f.botcheck.checked), from_name: 'אתר WIPARK', subject: 'הרשמת קייטנה מאתר WIPARK: ' + d.camp,
+          'שם פרטי': d.first, 'שם משפחה': d.last, 'טלפון': d.tel, 'אימייל': d.email || '-', 'שם הקייטנה': d.camp, 'כמות משתתפים מוערכת': d.count, 'פרטי הפנייה': d.details || '-', replyto: d.email || undefined })
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       $('#ok').hidden = false; f.reset();
     } catch (x) {
-      err.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב, לכתוב לנו בוואטסאפ או להתקשר: 050-266-8089.';
+      const msg = ['הרשמת קייטנה – WIPARK', 'שם: ' + d.first + ' ' + d.last, 'טלפון: ' + d.tel, d.email ? 'אימייל: ' + d.email : '', 'קייטנה: ' + d.camp, 'משתתפים: ' + d.count, d.details ? 'פרטים: ' + d.details : ''].filter(Boolean).join('\n');
+      err.textContent = 'השליחה במייל לא הצליחה כרגע. אפשר לשלוח את אותם פרטים בוואטסאפ בלחיצה אחת: ';
+      const a = document.createElement('a'); a.href = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'שליחה בוואטסאפ'; a.style.cssText = 'font-weight:800;color:inherit;text-decoration:underline';
+      err.appendChild(a);
     }
     btn.disabled = false;
   });
@@ -1062,19 +1167,22 @@ class WiparkScroll extends HTMLElement {
     const page = this.getAttribute('page') || 'home';
     this.A = A; this.root = root;
     if (page === 'kaytana') {
-      root.innerHTML = '<style>' + CSS + '</style>' + kayHtml(A, this.getAttribute('home-url') || '../');
+      root.innerHTML = '<style>' + CSS + '.bar,.hbar{padding-right:66px!important}' + '</style>' + kayHtml(A, this.getAttribute('home-url') || '../');
       setupKaytana(this);
     } else {
       const top = page === 'home';
-      const U = { home: top ? '#top' : '../', tarbut: top ? 'tarbut/' : '#top', kaytana: top ? 'kaytana/' : '../kaytana/' };
+      const EN = top && (this.getAttribute('lang') || '').toLowerCase() === 'en';
+      const U = EN ? { home: '#top', tarbut: '../tarbut/', kaytana: '../kaytana/' } : { home: top ? '#top' : '../', tarbut: top ? 'tarbut/' : '#top', kaytana: top ? 'kaytana/' : '../kaytana/' };
       if (top) {
         const TIX = (cls, label) => TICKETS_URL
           ? `<a class="btn ${cls}" href="${TICKETS_URL}" target="_blank" rel="noopener">${label}</a>`
           : `<span class="btn ${cls} off" role="link" aria-disabled="true" title="מכירת הכרטיסים תיפתח בקרוב">${label}<i>בקרוב</i></span>`;
-        root.innerHTML = '<style>' + CSS + HCSS + '</style>' + homeHtml(A, U, TIX);
+        let H = homeHtml(A, U, TIX);
+        if (EN) { H = toEnglish(H).replace('<div class="hm" id="top">', '<div class="hm" id="top" dir="ltr" lang="en">'); this.setAttribute('dir', 'ltr'); }
+        root.innerHTML = '<style>' + CSS + '.bar,.hbar{padding-right:66px!important}' + HCSS + (EN ? ':host{direction:ltr;text-align:left}' : '') + '</style>' + H;
         setupHome(this);
       } else {
-        root.innerHTML = '<style>' + CSS + '</style>' + html(A, page, U);
+        root.innerHTML = '<style>' + CSS + '.bar,.hbar{padding-right:66px!important}' + '</style>' + html(A, page, U);
         this.setup();
       }
     }
@@ -1275,10 +1383,10 @@ class WiparkScroll extends HTMLElement {
       if (!LEAD_EMAIL) { if (!win) go.focus(); return; }
       const btn = $('#send'); btn.disabled = true;
       try {
-        const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(LEAD_EMAIL), {
+        const r = await fetch('https://api.web3forms.com/submit', {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: 'פנייה חדשה מאתר WIPARK: ' + data.org, _template: 'table', _captcha: 'false',
-            'שם מלא': data.name, 'רשות / ארגון': data.org, 'טלפון': data.tel, 'אימייל': data.email || '-', 'מועד': data.when || '-', 'שטח': data.area || '-', _replyto: data.email || undefined })
+          body: JSON.stringify({ access_key: W3F_KEY, botcheck: !!(f.botcheck && f.botcheck.checked), from_name: 'אתר WIPARK', subject: 'פנייה חדשה מאתר WIPARK: ' + data.org,
+            'שם מלא': data.name, 'רשות / ארגון': data.org, 'טלפון': data.tel, 'אימייל': data.email || '-', 'מועד': data.when || '-', 'שטח': data.area || '-', replyto: data.email || undefined })
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
