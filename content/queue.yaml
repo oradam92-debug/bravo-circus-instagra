@@ -2109,6 +2109,10 @@ posts:
   approved: true
   approved_by: ישראל 9.12 10:35
   ai_generated: false
+  status: published
+  ig_id: '17999830083116459'
+  published_at: 2026-12-10T19:37+02:00
+  story_id: '18122788252956111'
 - date: '2026-12-10'
   time: '19:30'
   media:
@@ -2118,6 +2122,9 @@ posts:
   approved_by: ישראל 9.12 10:35
   ai_generated: false
   story_only: true
+  story_id: '18126139387822095'
+  status: published
+  published_at: 2026-12-10T19:37+02:00
 - date: '2026-12-11'
   time: '13:00'
   media:
