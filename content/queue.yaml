@@ -2083,6 +2083,10 @@ posts:
   ai_generated: false
   ai_upscaled: true
   approved_by: ישראל 8.12 10:33
+  status: published
+  ig_id: '18123687002062008'
+  published_at: 2026-12-10T13:33+02:00
+  story_id: '18110626937360724'
 - date: '2026-12-10'
   time: '19:00'
   media:
