@@ -2155,6 +2155,10 @@ posts:
   approved: true
   approved_by: ישראל 11.12 10:20
   ai_generated: false
+  status: published
+  ig_id: '18119943101126826'
+  published_at: 2026-12-11T19:32+02:00
+  story_id: '17960288685335533'
 - date: '2026-12-11'
   time: '19:30'
   media:
@@ -2164,6 +2168,9 @@ posts:
   approved_by: ישראל 11.12 10:20
   ai_generated: false
   story_only: true
+  story_id: '17922362220467280'
+  status: published
+  published_at: 2026-12-11T19:32+02:00
 - date: '2026-12-12'
   time: 08:00
   media:
