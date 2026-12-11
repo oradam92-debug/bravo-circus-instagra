@@ -793,10 +793,32 @@ const HCSS = LOGO_CSS + `
   .hvid.on .hv-sale{top:50px;height:calc(100% - 50px)}
   .hfoot{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 }
+/* numbers */
+.hstats{background:var(--red);color:#fff;padding:clamp(56px,9vh,96px) 0;overflow:hidden}
+.hs-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.hs-item{display:flex;flex-direction:column;gap:8px;border-inline-start:3px solid rgba(255,255,255,.45);padding-inline-start:18px}
+.hs-item b{font:700 clamp(58px,6vw,104px)/.9 var(--fd);letter-spacing:.01em}
+.hs-item span{font:700 clamp(15px,1.25vw,19px)/1.35 var(--ft);color:rgba(255,255,255,.92)}
+/* motion: things arrive as you scroll */
+.rv{opacity:0;transform:translateY(46px);transition:opacity .7s ease-out,transform .9s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+.hv-grid li.rv img{transform:scale(1.18);transition:transform 1.8s cubic-bezier(.2,.8,.3,1)}.hv-grid li.rv.in img{transform:none}
+@media (max-width:820px){
+  .hwhat{padding:64px 0 52px}
+  .hr-grid{display:block}
+  .hr-card{display:block;position:sticky;top:calc(72px + var(--i,0) * 18px);margin:0 0 22px;border-radius:26px;transform-origin:50% 0;box-shadow:0 -8px 40px rgba(16,26,68,.2);will-change:transform}
+  .hr-card img{aspect-ratio:4/3;height:auto}
+  .hr-card figcaption{padding:18px 20px 24px;gap:8px}.hr-card b{font-size:30px}.hr-card span{font-size:16px}
+  .hrides{padding-bottom:70px}
+  .hs-grid{grid-template-columns:1fr 1fr;gap:34px 18px}
+  .hs-item b{font-size:64px}
+  .hven{padding:80px 0}
+}
 @media (max-height:500px) and (min-aspect-ratio:1/1){.h-cap{gap:6px}.h-cap::before{inset:-10px 15% -14px}.h-soon{padding:5px 14px}.h-watch{padding:6px}}
 @media (prefers-reduced-motion:reduce){
   .h-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:1}
   .hb-track{animation:none}.hb-strip{transform:none;width:auto;margin:0}
+  .hr-card{position:static}
   .hbar,.hbar .lg,.hmb,.hv-circle{transition:none}
 }
 `;
@@ -811,6 +833,11 @@ const ICON = {
 
 /* English home: same page, translated strings, left-to-right */
 const HOME_EN = [
+  ['<h2 class="sr" id="hS">WIPARK במספרים</h2>','<h2 class="sr" id="hS">WIPARK in numbers</h2>'],
+  ['<span>מבקרים ביום הראשון בפארק אוחיון</span>','<span>visitors on day one at Ohayon Park</span>'],
+  ['<span>מ״ר בפארק הגדול שלנו</span>','<span>m² in our biggest park</span>'],
+  ['<span>מתקני ענק</span></li>','<span>giant rides</span></li>'],
+  ['<span>מטרים: גובה קיר הטיפוס</span>','<span>meters: the climbing wall</span>'],
   ['<span>מה מחכה</span><em>לכם בפארק.</em>', '<span>What\'s waiting</span><em>for you.</em>'],
   ['<b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span>', '<b>Giant rides</b><span>More than <span class="ltr">20</span> giant rides: obstacle courses, slides and ninja.</span>'],
   ['<b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span>', '<b>A <span class="ltr">7</span>-metre climbing wall</b><span>For big kids who want to see the whole park from the top.</span>'],
@@ -892,10 +919,21 @@ function homeHtml(A, U, TIX) {
  <div class="wrap">
   <h2 class="d" id="hR"><span>מה מחכה</span><em>לכם בפארק.</em></h2>
   <div class="hr-grid">
-   <figure class="hr-card"><img src="${A}assets/web/meah-meter-ninja-drone.jpg" alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span></figcaption></figure>
-   <figure class="hr-card"><img src="${A}assets/web/climbing-wall.jpg" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
-   <figure class="hr-card tod"><img src="${A}assets/web/lego-toddlers-drone.jpg" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span></figcaption></figure>
+   <figure class="hr-card" style="--i:0"><img src="${A}assets/web/meah-meter-ninja-drone.jpg" alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span></figcaption></figure>
+   <figure class="hr-card" style="--i:1"><img src="${A}assets/web/climbing-wall.jpg" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
+   <figure class="hr-card tod" style="--i:2"><img src="${A}assets/web/lego-toddlers-drone.jpg" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span></figcaption></figure>
   </div>
+ </div>
+</section>
+<section class="hstats" aria-labelledby="hS">
+ <div class="wrap">
+  <h2 class="sr" id="hS">WIPARK במספרים</h2>
+  <ul class="hs-grid">
+   <li class="hs-item"><b class="ltr" data-n="4600">4,600</b><span>מבקרים ביום הראשון בפארק אוחיון</span></li>
+   <li class="hs-item"><b class="ltr" data-n="5000">5,000</b><span>מ״ר בפארק הגדול שלנו</span></li>
+   <li class="hs-item"><b class="ltr" data-n="20" data-s="+">20+</b><span>מתקני ענק</span></li>
+   <li class="hs-item"><b class="ltr" data-n="7">7</b><span>מטרים: גובה קיר הטיפוס</span></li>
+  </ul>
  </div>
 </section>
 <section class="hven" aria-labelledby="hV">
@@ -957,8 +995,8 @@ function setupHome(host) {
   let hmode = '';
   const pickHero = () => {
     const m = innerWidth / innerHeight < .9 ? '9x16' : '16x9'; if (m === hmode) return; hmode = m;
-    const bg = $('#hhBg'); bg.poster = HB + 'hero-' + m + '.jpg';
-    if (!RM) { bg.src = HB + 'hero-' + m + '.mp4'; bg.play().catch(() => {}); }
+    const bg = $('#hhBg'), base = m === '9x16' ? A + 'assets/web/loop-9x16' : HB + 'hero-' + m; bg.poster = base + '.jpg';
+    if (!RM) { bg.src = base + '.mp4'; bg.play().catch(() => {}); }
 
   };
   const place = () => {};
@@ -1015,8 +1053,41 @@ function setupHome(host) {
   const ioActs = new IntersectionObserver(es => { finOn = es[es.length - 1].isIntersecting; render(); }, { threshold: 0 });
   ioActs.observe($('#hfActs'));
 
+  /* things arrive as you scroll; the numbers count up */
+  const mob = matchMedia('(max-width:820px)');
+  const cards = [...R.querySelectorAll('.hr-card')];
+  if (!RM && 'IntersectionObserver' in window) {
+    const rvs = [...R.querySelectorAll('.hrides h2,.hven h2,.hv-sub,.hv-grid li,.hs-item,.hfin h2,.hf-acts')];
+    if (!mob.matches) rvs.push(...cards);
+    R.querySelectorAll('.hv-grid li').forEach((li, i) => { li.style.transitionDelay = (i % 2) * 90 + 'ms'; });
+    R.querySelectorAll('.hs-item').forEach((li, i) => { li.style.transitionDelay = (i % (mob.matches ? 2 : 4)) * 110 + 'ms'; });
+    cards.forEach((c, i) => { if (!mob.matches) c.style.transitionDelay = i * 110 + 'ms'; });
+    rvs.forEach(el => el.classList.add('rv'));
+    const count = b => {
+      const n = +b.dataset.n, suf = b.dataset.s || '', t0 = performance.now(), d = n > 100 ? 1400 : 900;
+      const f = t => { const k = ease((t - t0) / d), v = Math.round(n * k); b.textContent = v.toLocaleString('en-US') + (k >= 1 ? suf : ''); if (k < 1) requestAnimationFrame(f); };
+      b.textContent = '0'; requestAnimationFrame(f);
+    };
+    const ioRv = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; ioRv.unobserve(e.target); e.target.classList.add('in');
+      const b = e.target.querySelector && e.target.querySelector('b[data-n]'); if (b) count(b);
+    }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+    rvs.forEach(el => ioRv.observe(el)); offs.push(() => ioRv.disconnect());
+  }
+  /* phone: the ride cards stack as you scroll; the one underneath steps back */
+  const stack = () => {
+    if (RM || !mob.matches) { cards.forEach(c => { c.style.transform = ''; c.style.filter = ''; }); return; }
+    for (let i = 0; i < cards.length - 1; i++) {
+      const a = cards[i].getBoundingClientRect(), b = cards[i + 1].getBoundingClientRect();
+      const k = clamp(1 - (b.top - a.top) / a.height, 0, 1);
+      cards[i].style.transform = k ? 'scale(' + (1 - .07 * k).toFixed(3) + ')' : '';
+      cards[i].style.filter = k ? 'brightness(' + (1 - .3 * k).toFixed(3) + ')' : '';
+    }
+  };
+
   let winIn = false;
   const render = () => {
+    stack();
     const a = RM ? 0 : prog(hero);
     if (!RM) {
       const e = ease(seg(a, 0, .5));
