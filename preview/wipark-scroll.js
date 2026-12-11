@@ -670,12 +670,13 @@ const W_LAYOUT = {
 };
 const SALE_VIDEO = 'assets/home/sale-16x9.mp4', SALE_POSTER = 'assets/home/sale-16x9.jpg';
 const HOME_WA = 'היי WIPARK, אשמח לשמוע על הפארק הבא';
+const HOME_NTF = 'היי WIPARK, אשמח לעדכון כשמכירת הכרטיסים לפארק הבא נפתחת';
 const HCSS = LOGO_CSS + `
 .hm{background:var(--deep);color:#fff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hm :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hm .btn.off{opacity:1;cursor:default;pointer-events:none;background:rgba(236,19,50,.16);color:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:none}
 .hm .btn.off i{background:#fff;color:var(--navy);font-weight:800}
-.hm .btn-wa svg{width:22px;height:22px;flex:none}
+.hm .btn-wa svg,.hm .btn-ntf svg{width:22px;height:22px;flex:none}
 /* bar: small logo (after the big one is gone) + tickets */
 .hbar{position:fixed;top:0;inset-inline:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,40px);background:linear-gradient(rgba(7,11,34,.6),rgba(7,11,34,0));transition:background-color .3s}
 .hbar.solid{background:rgba(7,11,34,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -823,6 +824,7 @@ const HCSS = LOGO_CSS + `
 }
 `;
 const ICON = {
+  bell: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
   ig: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
   fb: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.6 22v-8.1h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.5 1.6-1.5h1.7V4.3a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V22z"/></svg>',
@@ -833,6 +835,7 @@ const ICON = {
 
 /* English home: same page, translated strings, left-to-right */
 const HOME_EN = [
+  ['עדכנו אותי כשהמכירה נפתחת', 'Tell me when tickets go on sale'],
   ['<h2 class="sr" id="hS">WIPARK במספרים</h2>','<h2 class="sr" id="hS">WIPARK in numbers</h2>'],
   ['<span>מבקרים ביום הראשון בפארק אוחיון</span>','<span>visitors on day one at Ohayon Park</span>'],
   ['<span>מ״ר בפארק הגדול שלנו</span>','<span>m² in our biggest park</span>'],
@@ -871,6 +874,7 @@ const HOME_EN = [
   ['פעולות מהירות', 'Quick actions'],
   ['באינסטגרם', 'on Instagram'], ['בפייסבוק', 'on Facebook'], ['בטיקטוק', 'on TikTok'],
   ['כרטיסים', 'Tickets'], ['בקרוב', 'Soon'], ['מאז ', 'Since '],
+  [encodeURIComponent('היי WIPARK, אשמח לעדכון כשמכירת הכרטיסים לפארק הבא נפתחת'), encodeURIComponent('Hi WIPARK, please let me know when tickets for the next park go on sale')],
   [encodeURIComponent('היי WIPARK, אשמח לשמוע על הפארק הבא'), encodeURIComponent('Hi WIPARK, I would love to hear about the next park')],
   ['כבר <span class="ltr">14</span> שנים', '<span class="ltr">14</span> years'],
   ['כבר 14 שנים', '14 years'],
@@ -883,6 +887,8 @@ function homeHtml(A, U, TIX) {
   const logo = A + 'assets/web/wipark-logo.webp', H = A + 'assets/home/';
   const wa = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(HOME_WA);
   const WA = `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${ICON.wa}דברו איתנו בוואטסאפ</a>`;
+  const ntf = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(HOME_NTF);
+  const FIN = TICKETS_URL ? TIX('btn-red', 'כרטיסים') : `<a class="btn btn-red btn-ntf" href="${ntf}" target="_blank" rel="noopener">${ICON.bell}עדכנו אותי כשהמכירה נפתחת</a>`;
   const band = '<div class="hb-run"><span>כבר <span class="ltr">14</span> שנים</span><i></i><span>מעל 2 מיליון מבקרים</span><i></i><span>בכל חג פארק במקום אחר בארץ</span><i></i></div>';
   return `<div class="hm" id="top">
 <header class="hbar" id="hbar">
@@ -961,7 +967,7 @@ function homeHtml(A, U, TIX) {
  <div class="wrap">
   <span class="wp-logo hf-logo"><img id="hfLogo" src="${logo}" alt="WIPARK – פארק האקסטרים הגדול בישראל" width="900" height="345" loading="lazy"></span>
   <h2 class="d" id="hF"><span>הפארק הבא</span><em>בדרך.</em></h2>
-  <div class="hf-acts" id="hfActs">${TIX('btn-red', 'כרטיסים')}${WA}</div>
+  <div class="hf-acts" id="hfActs">${FIN}${WA}</div>
  </div>
 </section>
 </main>
