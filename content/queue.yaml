@@ -2176,8 +2176,8 @@ posts:
 
     #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים #תלאביב'
   idea: 'רילס "איזה מהם אתם?" – 4 תוויות, 4 רגעים (ישיבת בוקר 11.12, QA 8.5, MD5 5d2ebdb2, C45)'
-  approved: false
-  hold: ממתין לאישור ישראל
+  approved: true
+  approved_by: ישראל 11.12
   ai_generated: false
 - date: '2026-12-12'
   time: 08:05
@@ -2185,7 +2185,7 @@ posts:
   - incoming/2026-12-12_which-are-you.mp4
   caption: ''
   idea: 'סטורי: "איזה מהם אתם?" 9:16 + מדבקת סקר 1/2/3/4 באפליקציה (ישיבת בוקר 11.12)'
-  approved: false
-  hold: ממתין לאישור ישראל
+  approved: true
+  approved_by: ישראל 11.12
   story_only: true
   ai_generated: false
