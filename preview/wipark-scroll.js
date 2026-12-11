@@ -671,6 +671,8 @@ const W_LAYOUT = {
 const SALE_VIDEO = 'assets/home/sale-16x9.mp4', SALE_POSTER = 'assets/home/sale-16x9.jpg';
 const HOME_WA = 'היי WIPARK, אשמח לשמוע על הפארק הבא';
 const HOME_NTF = 'היי WIPARK, אשמח לעדכון כשמכירת הכרטיסים לפארק הבא נפתחת';
+const HOME_GOV = 'היי WIPARK, אני מרשות מקומית ורוצה לשמוע על פארק אצלנו.';
+const HOME_KAY = 'היי, אני מנהל/ת קייטנה ורוצה לתאם ביקור ב־WIPARK.';
 const HCSS = LOGO_CSS + `
 .hm{background:var(--deep);color:#fff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hm :focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -683,6 +685,9 @@ const HCSS = LOGO_CSS + `
 .hbar a[data-top]{display:flex;align-items:center;min-height:44px}
 .hbar .lg{display:block;height:42px;width:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.hbar.solid .lg{opacity:1;visibility:visible}
 .hbar .btn{min-height:44px;padding:0 20px;font-size:16px}
+.hb-aud{display:flex;align-items:center;gap:6px 26px;white-space:nowrap}
+.hb-aud a:not(.btn){display:inline-flex;align-items:center;min-height:44px;color:#fff;font:800 16px/1 var(--ft);text-decoration:none;border-bottom:2px solid transparent;text-shadow:0 1px 8px rgba(3,6,24,.8)}
+.hb-aud a:not(.btn):hover{border-bottom-color:var(--red)}
 /* 1. the dive */
 .h-act{position:relative}
 .h-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -691,20 +696,30 @@ const HCSS = LOGO_CSS + `
 .hh-c{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,26px);padding:70px 20px 40px;will-change:transform,opacity}
 .hh-logo{width:min(820px,82vw,calc(62vh * 2.6))}
 .hh-logo img{filter:drop-shadow(0 18px 40px rgba(3,6,24,.6))}
-.hh-c .h-cap{position:static;top:auto}.hh-c .h-cap::before{display:none}
+.hh-c .h-cap{position:static;top:auto;visibility:visible}/* the H1 stays in the accessibility tree after the opening fades; the chooser and logo are hidden with it */.hh-c .h-cap::before{display:none}
 .h-cap{position:absolute;z-index:5;left:0;right:0;top:62%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px;text-align:center;will-change:opacity,transform}
 .h-cap::before{content:"";position:absolute;z-index:-1;inset:-30px 8% -36px;background:radial-gradient(closest-side,rgba(7,11,34,.72),rgba(7,11,34,0));pointer-events:none}
 .h-kick{font:800 clamp(17px,1.5vw,22px)/1.2 var(--ft);color:#fff;text-shadow:0 2px 14px rgba(3,6,24,.9)}
 .h-kick .ltr{display:inline}
-.h-soon{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1.5px solid rgba(255,255,255,.75);border-radius:99px;background:rgba(7,11,34,.55);font:700 clamp(14px,1.2vw,17px)/1.3 var(--ft);color:#fff;text-wrap:balance}
-.h-soon i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--red)}
-.h-watch{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font:800 clamp(15px,1.3vw,18px)/1 var(--ft);text-decoration:none;padding:10px 6px;border-bottom:2px solid var(--red);text-shadow:0 2px 12px rgba(3,6,24,.9)}
-.h-watch:hover{border-bottom-color:#fff}
-.h-watch b{color:var(--red);font-size:.8em}
+.h-val{margin:0;font:800 clamp(22px,min(3.4vw,4.6vh),44px)/1.18 var(--ft);color:#fff;text-align:center;text-wrap:balance;text-shadow:0 2px 18px rgba(3,6,24,.95),0 1px 3px rgba(3,6,24,.8)}
+.h-val span{display:block}
+.h-sub span{display:inline-block}
+.h-sub{margin:0;font:600 clamp(15px,1.25vw,19px)/1.4 var(--ft);color:#fff;text-align:center;text-wrap:balance;text-shadow:0 2px 12px rgba(3,6,24,.95)}
+.h-who{width:min(1000px,100%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.h-who-l{margin:0;font:800 clamp(16px,1.3vw,19px)/1.2 var(--ft);color:#fff;text-shadow:0 2px 12px rgba(3,6,24,.95)}
+.h-auds{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.h-aud{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-height:64px;padding:9px 44px 9px 16px;padding-inline:18px 44px;border-radius:16px;background:rgba(7,11,34,.78);border:1.5px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;text-align:start;box-shadow:0 10px 30px rgba(3,6,24,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .15s,border-color .15s}
+.h-aud::after{content:"";position:absolute;inset-inline-end:18px;top:50%;width:10px;height:10px;border-top:2.5px solid currentColor;border-left:2.5px solid currentColor;transform:translateY(-50%) rotate(-45deg)}
+:host([dir=ltr]) .h-aud::after{transform:translateY(-50%) rotate(135deg)}
+.h-aud:hover{background:rgba(16,26,68,.92);border-color:#fff}
+.h-aud b{font:800 clamp(17px,1.35vw,20px)/1.2 var(--ft)}
+.h-aud-s{font:600 clamp(14px,1.05vw,16px)/1.25 var(--ft);color:#E6EAF7}
+.h-aud .hp{display:inline-block;vertical-align:1px;font:700 11px/1 var(--ft);font-style:normal;color:var(--navy);background:#fff;border-radius:99px;padding:3px 7px;margin-inline-start:4px;white-space:nowrap}
+:host([dir=ltr]) .h-val{font-size:clamp(20px,min(3vw,4.2vh),40px)}
 .h-title{position:absolute;z-index:6;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 20px;opacity:0;pointer-events:none}
 .h-title::before{content:"";position:absolute;z-index:-1;inset:-14% 12%;background:radial-gradient(closest-side,rgba(7,11,34,.7),rgba(7,11,34,0));pointer-events:none}
-.h-title h1{font-size:clamp(52px,min(8vw,13vh),136px);line-height:.86;color:#fff;text-shadow:0 8px 40px rgba(7,11,34,.85),0 2px 6px rgba(7,11,34,.6)}
-.h-title h1 span{display:block}.h-title h1 em{display:block;font-style:normal;color:var(--red);text-shadow:0 8px 40px rgba(7,11,34,.9),0 0 2px rgba(7,11,34,.9)}
+.h-title .d{margin:0;font-size:clamp(52px,min(8vw,13vh),136px);line-height:.86;color:#fff;text-shadow:0 8px 40px rgba(7,11,34,.85),0 2px 6px rgba(7,11,34,.6)}
+.h-title .d span{display:block}.h-title .d em{display:block;font-style:normal;color:var(--red);text-shadow:0 8px 40px rgba(7,11,34,.9),0 0 2px rgba(7,11,34,.9)}
 /* 2. one running band */
 .hband{position:relative;overflow:hidden;background:var(--deep);padding:clamp(56px,9vh,96px) 0}
 .hb-strip{position:relative;width:110%;margin-inline:-5%;transform:rotate(-2.2deg);background:var(--red);box-shadow:0 18px 50px rgba(236,19,50,.25);overflow:hidden}
@@ -776,10 +791,18 @@ const HCSS = LOGO_CSS + `
 .hmb{display:none}
 @media (max-width:820px){
   .hvid.on .hv-sale{top:56px;height:calc(100% - 56px)}
-  .hbar{padding:10px 14px}.hbar .lg{height:36px}.hbar .btn.off,.hbar .btn-red{display:none}
+  .hbar{padding:10px 14px}.hbar .lg{height:36px}.hbar .btn.off,.hbar .btn-red,.hbar .hb-aud{display:none}
   .hmb{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(7,11,34,.95);border-top:1px solid rgba(255,255,255,.1);transform:translateY(110%);transition:transform .3s ease-out}
   .hmb.show{transform:none}
   .hmb .btn{flex:1;min-height:50px;padding:0 12px;font-size:16px}
+  .hh-c{padding:64px 16px 18px;gap:clamp(8px,1.6vh,16px)}
+  .hh-logo{width:min(82vw,calc(17vh * 2.6))}
+  .h-cap{gap:6px}
+  .h-val{font-size:clamp(21px,6vw,26px);line-height:1.2}
+  .h-sub{font-size:15px}
+  .h-auds{grid-template-columns:1fr;grid-auto-rows:1fr;gap:8px;max-width:440px}
+  :host([dir=ltr]) .h-val{font-size:clamp(19px,5.3vw,23px)}
+  .h-aud{min-height:58px;padding-block:7px}
   .hw-grid{grid-template-columns:1fr;gap:34px}
   .hw-win{order:-1;aspect-ratio:16/10;border-radius:999px;margin-inline:-4px}
   .hw-win img{top:-4%;height:108%}
@@ -788,18 +811,61 @@ const HCSS = LOGO_CSS + `
   .hfoot .wrap{grid-template-columns:1fr;justify-items:start}
 }
 @media (max-height:500px) and (pointer:coarse){
-  .hbar{padding:8px 14px}.hbar .lg{height:34px}.hbar .btn.off,.hbar .btn-red{display:none}
+  .hbar{padding:8px 14px}.hbar .lg{height:34px}.hbar .btn.off,.hbar .btn-red,.hbar .hb-aud{display:none}
   .hmb{display:flex;justify-content:center;position:fixed;left:0;right:0;bottom:0;z-index:95;gap:10px;padding:6px max(12px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(7,11,34,.95);border-top:1px solid rgba(255,255,255,.1);transform:translateY(110%);transition:transform .3s ease-out}
-  .hmb.show{transform:none}.hmb .btn{flex:0 1 300px;min-height:44px;font-size:15px}
+  .hmb.show{transform:none}.hmb-g{flex:0 1 720px}.hmb .btn{min-height:44px;font-size:15px}
   .hvid.on .hv-sale{top:50px;height:calc(100% - 50px)}
   .hfoot{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+/* three audiences, the safety line, the venues call */
+.hm [hidden]{display:none!important}
+.hmb-g{display:flex;flex:1;gap:8px;align-items:center}
+.hmb .hmb-cta{flex:1 1 auto;white-space:normal;text-align:center;line-height:1.15;padding:4px 12px}
+.hmb .hmb-cta svg{display:none}
+.hmb .hmb-cta{font-size:15px}
+.hmb .hmb-wa{flex:0 0 auto;padding:0 12px;gap:5px;font-size:15px}
+.hmb .hmb-wa svg{width:20px;height:20px}
+.hmb .hmb-a{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:0 8px}
+.hmb .hmb-a:hover{background:rgba(255,255,255,.16)}
+.hmb-sw{flex:none;min-height:44px;min-width:44px;padding:0 4px;background:none;border:0;color:#fff;font:700 14px/1 var(--ft);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.haud{background:var(--deep);color:#fff;padding:clamp(70px,11vh,120px) 0}
+.haud h2{font-size:clamp(56px,6.6vw,112px);line-height:.9;margin:0 0 clamp(28px,4vh,48px)}
+.ha-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.ha-card{display:flex;flex-direction:column;background:#fff;color:var(--navy);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.ha-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.ha-b{flex:1;display:flex;flex-direction:column;gap:12px;padding:22px 22px 26px}
+.ha-b h3{margin:0;font:700 clamp(30px,2.6vw,40px)/1 var(--fd);color:var(--navy)}
+.ha-b ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ha-b li{position:relative;padding-inline-start:18px;font:400 17px/1.45 var(--ft);color:var(--mute)}
+.ha-b li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.ha-b .ltr{display:inline}
+.ha-btn{margin-top:auto;align-self:stretch;white-space:normal;text-align:center;line-height:1.15;padding:8px 20px}
+.ha-btn svg,.hf-btn svg{width:22px;height:22px;flex:none}
+.hr-cta{display:flex;justify-content:center;margin-top:clamp(28px,4vh,44px)}
+.hr-cta .btn svg{width:22px;height:22px}
+.hsafe{background:var(--navy);color:#fff;padding:clamp(56px,9vh,96px) 0}
+.hsafe h2{font-size:clamp(48px,5.4vw,88px);line-height:.9;margin:0 0 clamp(22px,3vh,36px)}
+.hsf-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px}
+.hsf-list li{display:flex;align-items:center;gap:12px;font:700 clamp(17px,1.4vw,21px)/1.35 var(--ft)}
+.hsf-list svg{flex:none;width:34px;height:34px;padding:6px;border-radius:50%;background:var(--red);color:#fff}
+.hsf-list .ltr{display:inline}
+.hv-cta{margin:clamp(24px,3.5vh,36px) 0 0;font:800 clamp(18px,1.5vw,22px)/1.4 var(--ft)}
+.hv-cta a{display:inline-block;padding:10px 0 6px;color:#fff;text-decoration:none;border-bottom:2px solid var(--red)}
+.hv-cta a:hover{border-bottom-color:#fff}
+.hv-cta a::after{content:" ←";color:var(--red)}
+:host([dir=ltr]) .hv-cta a::after{content:" →"}
+.hf-acts .hf-btn{flex:1 1 0;max-width:340px;white-space:normal;text-align:center;line-height:1.15;padding:8px 22px}
+@media (max-width:820px){
+  .ha-grid,.hsf-list{grid-template-columns:1fr}
+  .ha-b{padding:18px 20px 22px}.ha-b h3{font-size:30px}.ha-b li{font-size:16px}
+  .hf-acts .hf-btn{max-width:none;flex:none}
 }
 /* numbers */
 .hstats{background:var(--red);color:#fff;padding:clamp(56px,9vh,96px) 0;overflow:hidden}
 .hs-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .hs-item{display:flex;flex-direction:column;gap:8px;border-inline-start:3px solid rgba(255,255,255,.45);padding-inline-start:18px}
 .hs-item b{font:700 clamp(58px,6vw,104px)/.9 var(--fd);letter-spacing:.01em}
-.hs-item span{font:700 clamp(15px,1.25vw,19px)/1.35 var(--ft);color:rgba(255,255,255,.92)}
+.hs-item span{font:700 clamp(15px,1.25vw,19px)/1.35 var(--ft);color:#fff}
 /* motion: things arrive as you scroll */
 .rv{opacity:0;transform:translateY(46px);transition:opacity .7s ease-out,transform .9s cubic-bezier(.2,.8,.3,1)}
 .rv.in{opacity:1;transform:none}
@@ -818,7 +884,15 @@ const HCSS = LOGO_CSS + `
   .hs-item b{font-size:64px}
   .hven{padding:80px 0}
 }
-@media (max-height:500px) and (min-aspect-ratio:1/1){.h-cap{gap:6px}.h-cap::before{inset:-10px 15% -14px}.h-soon{padding:5px 14px}.h-watch{padding:6px}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  .hh-c{padding:52px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left));gap:6px}
+  .hh-logo{width:min(280px,calc(17vh * 2.6))}
+  .h-cap{gap:4px}.h-cap::before{inset:-10px 15% -14px}
+  .h-kick{font-size:15px}.h-val{font-size:20px}.h-val span{display:inline}.h-sub{font-size:14px}
+  .h-who{gap:4px}.h-who-l{font-size:15px}.h-auds{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:8px;max-width:none}
+  .h-aud{padding-inline:12px 30px}.h-aud::after{inset-inline-end:12px;width:8px;height:8px}
+  .h-aud{min-height:52px;padding-block:6px}.h-aud b{font-size:16px}.h-aud-s{font-size:13px}
+}
 @media (prefers-reduced-motion:reduce){
   .h-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:1}
   .hb-track{animation:none}.hb-strip{transform:none;width:auto;margin:0}
@@ -838,6 +912,48 @@ const ICON = {
 
 /* English home: same page, translated strings, left-to-right */
 const HOME_EN = [
+  /* three audiences (longest first: toEnglish replaces in order) */
+  [encodeURIComponent('היי WIPARK, אני מרשות מקומית ורוצה לשמוע על פארק אצלנו.'), encodeURIComponent("Hi WIPARK, I'm with a municipality and would like to hear about a park in our city.")],
+  [encodeURIComponent('היי, אני מנהל/ת קייטנה ורוצה לתאם ביקור ב־WIPARK.'), encodeURIComponent('Hi, I run a summer camp and would like to arrange a visit to WIPARK.')],
+  ['<span>פארק אקסטרים מתנפח שלם,</span> <span>למשפחות, לרשויות ולקייטנות.</span>', '<span>A whole inflatable extreme park,</span> <span>for families, municipalities and summer camps.</span>'],
+  ['<span>מתקני ענק לגדולים, מתחם לקטנטנים.</span> <span>בכל שנה במקום אחר.</span>', '<span>Giant rides for big kids, a zone for little ones.</span> <span>Somewhere new every year.</span>'],
+  ['aria-label="בחרו מי אתם"', 'aria-label="Choose who you are"'],
+  ['>אני…</p>', '>I&#39;m a…</p>'],
+  ['<b>משפחה</b><span class="h-aud-s">כרטיסים בקרוב · עדכון בוואטסאפ</span>', '<b>Family</b><span class="h-aud-s">Tickets soon · Get a WhatsApp update</span>'],
+  ['<b>משפחה</b><span class="h-aud-s">כרטיסים</span>', '<b>Family</b><span class="h-aud-s">Tickets</span>'],
+  ['<b>רשות או <span aria-hidden="true">מנהל/ת</span><span class="sr">מנהל או מנהלת</span> תרבות</b><span class="h-aud-s">פארק שלם בשטח שלכם</span>', '<b>Municipality or culture manager</b><span class="h-aud-s">A whole park on your site <i class="hp">Hebrew page</i></span>'],
+  ['<b>קייטנה או קבוצה</b><span class="h-aud-s">שריינו מקומות מראש</span>', '<b>Summer camp or group</b><span class="h-aud-s">Book your spots early <i class="hp">Hebrew page</i></span>'],
+  ['aria-label="למי זה מתאים"', 'aria-label="Who it&#39;s for"'],
+  ['data-k="nav">למשפחות<', 'data-k="nav">Families<'], ['data-k="nav">לרשויות<', 'data-k="nav">Municipalities<'], ['data-k="nav">לקייטנות<', 'data-k="nav">Camps<'],
+  ['WIPARK בשבילכם.', 'WIPARK, for you.'],
+  ['<h3>למשפחות</h3>', '<h3>For families</h3>'],
+  ['<li>מתקני ענק, מסלולי מכשולים, מגלשות ונינג׳ה.</li>', '<li>Giant rides, obstacle courses, slides and ninja.</li>'],
+  ['<li>מתחם לקטנטנים עם זירת לגו וג׳ימבורי.</li>', '<li>A toddler zone with a Lego arena and soft play.</li>'],
+  ['<li>הפארק הבא בדרך. מכירת הכרטיסים נפתחת בקרוב.</li>', '<li>The next park is on its way. Ticket sales open soon.</li>'],
+  ['<h3>לרשויות ולמנהלי תרבות</h3>', '<h3>For municipalities</h3>'],
+  ['<li>עד <span class="ltr">5,000</span> מ״ר של מתקני ענק, עד <span class="ltr">3,000</span> משתתפים בו־זמנית.</li>', '<li>Up to <span class="ltr">5,000</span> m² of giant rides, up to <span class="ltr">3,000</span> people at once.</li>'],
+  ['<li>אתם נותנים שטח. אנחנו מביאים, מקימים, מפעילים ומפרקים.</li>', '<li>You bring the space. We bring, build, run and take it down.</li>'],
+  ['<li>סדרן צמוד לכל מתקן, ביטוח ואישורים.</li>', '<li>A dedicated attendant at every ride, insurance and permits.</li>'],
+  ['<h3>לקייטנות ולקבוצות</h3>', '<h3>For camps and groups</h3>'],
+  ['<li>לקבוצות של מעל <span class="ltr">15</span> משתתפים.</li>', '<li>For groups of more than <span class="ltr">15</span>.</li>'],
+  ['<li>צוות מפעילים וסדרן צמוד לכל מתקן.</li>', '<li>Operators on site and an attendant at every ride.</li>'],
+  ['<li>שריינו מקומות מראש, ונחזור אליכם עם כל הפרטים.</li>', '<li>Book your spots early, and we&#39;ll get back to you with all the details.</li>'],
+  ['data-k="card">קבלו הצעה לרשות<', 'data-k="card">Get a proposal (Hebrew page)<'],
+  ['data-k="card">שריינו מקום לקבוצה<', 'data-k="card">Book a group visit (Hebrew page)<'],
+  ['data-k="fin">קבלו הצעה לרשות<', 'data-k="fin">Get a proposal for your city<'],
+  ['data-k="fin">שריינו מקום לקבוצה<', 'data-k="fin">Book a group visit<'],
+  ['data-k="bar">קבלו הצעה לרשות<', 'data-k="bar">Get a proposal<'],
+  ['data-k="bar">שריינו מקום לקבוצה<', 'data-k="bar">Book a group visit<'],
+  ['data-k="bar">משפחות<', 'data-k="bar">Families<'], ['data-k="bar">רשויות<', 'data-k="bar">Cities<'], ['data-k="bar">קייטנות<', 'data-k="bar">Camps<'],
+  ['aria-label="החלפה: בחירת מסלול אחר">החלפה<', 'aria-label="Switch: choose another audience">Switch<'],
+  ['רוצים פארק כזה אצלכם? קבלו הצעה', 'Want a park like this in your city? Get a proposal'],
+  ['בטיחות לפני הכול.', 'Safety first.'],
+  ['<span><span class="ltr">2</span> מטרים לפחות בין מתקן למתקן</span>', '<span>At least <span class="ltr">2</span> metres between rides</span>'],
+  ['<span>סדרן צמוד לכל מתקן</span>', '<span>A dedicated attendant at every ride</span>'],
+  ['<span>ביטוח ואישורים לכל אירוע</span>', '<span>Insurance and permits for every event</span>'],
+  ['alt="פארק WIPARK בפארק אוחיון בפתח תקווה, צילום רחפן"', 'alt="A WIPARK park at Ohayon Park, Petah Tikva, from a drone"'],
+  ['alt="המסלולים הצהובים של WIPARK מלמעלה"', 'alt="The yellow WIPARK courses from above"'],
+  ['</svg>וואטסאפ</a>', '</svg>WhatsApp</a>'],
   ['alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה"','alt="A giant red-and-black inflatable WIPARK ninja course from above"'],
   ['alt="קיר טיפוס מתנפח של WIPARK"','alt="A WIPARK inflatable climbing wall"'],
   ['alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה"','alt="The WIPARK toddler zone with a Lego arena and soft play, from above"'],
@@ -857,14 +973,14 @@ const HOME_EN = [
   ['<b>פארק אוחיון, פתח תקווה</b>', '<b>Ohayon Park, Petah Tikva</b>'], ['<b>אצטדיון רמת גן</b>', '<b>Ramat Gan Stadium</b>'],
   ['<b>היכל קבוצת שלמה, תל אביב</b>', '<b>Shlomo Group Arena, Tel Aviv</b>'], ['<b>היכל בית מכבי, ראשון לציון</b>', '<b>Beit Maccabi Arena, Rishon LeZion</b>'],
   ['<b>האנגר 11, נמל תל אביב</b>', '<b>Hangar 11, Tel Aviv Port</b>'], ['<b>היכל הטוטו, חולון</b>', '<b>Toto Arena, Holon</b>'], ['<b>טרמינל פארק, אילת</b>', '<b>Terminal Park, Eilat</b>'],
-  ['כבר 14 שנים · מעל 2 מיליון מבקרים · בכל חג פארק במקום אחר בארץ', '14 years · Over 2 million visitors · A new location every holiday'],
+  ['כבר 14 שנים · מעל 2 מיליון מבקרים · בכל שנה במקום אחר', '14 years · Over 2 million visitors · Somewhere new every year'],
   ['מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה', 'WIPARK giant red and white double obstacle course, from above'],
   ['WIPARK – פארק האקסטרים הגדול בישראל', 'WIPARK – Israel&#39;s biggest extreme park'],
   ['פארק האקסטרים המתנפח הגדול בישראל', 'Israel&#39;s biggest inflatable extreme park'],
   ['מכירת הכרטיסים נפתחת בקרוב', 'Ticket sales open soon'],
   ['מכירת הכרטיסים תיפתח בקרוב', 'Ticket sales open soon'],
-  ['בכל חג פארק במקום אחר בארץ', 'A new location every holiday'],
-  ['בכל חג – במקום אחר בארץ.', 'Every holiday – somewhere new in Israel.'],
+  ['בכל שנה – במקום אחר בארץ.', 'Every year – somewhere new in Israel.'],
+  ['בכל שנה במקום אחר', 'Somewhere new every year'],
   ['<span>פארק האקסטרים</span><em>הגדול בישראל.</em>', '<span>Israel&#39;s biggest</span><em>extreme park.</em>'],
   ['<span>מתקני ענק לגדולים,</span><span>מתחם לקטנטנים.</span>', '<span>Giant rides for big kids,</span><span>a zone for little ones.</span>'],
   ['<span>הפארק הבא</span><em>בדרך.</em>', '<span>The next park</span><em>is on its way.</em>'],
@@ -891,16 +1007,22 @@ const HOME_EN = [
 function toEnglish(h) { HOME_EN.forEach(([a, b]) => { h = h.split(a).join(b); }); return h; }
 
 function homeHtml(A, U, TIX) {
-  const logo = A + 'assets/web/wipark-logo.webp', H = A + 'assets/home/';
-  const wa = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(HOME_WA);
-  const WA = `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${ICON.wa}דברו איתנו בוואטסאפ</a>`;
-  const ntf = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(HOME_NTF);
-  const FIN = TICKETS_URL ? TIX('btn-red', 'כרטיסים') : `<a class="btn btn-red btn-ntf" href="${ntf}" target="_blank" rel="noopener">${ICON.bell}עדכנו אותי כשהמכירה נפתחת</a>`;
-  const band = '<div class="hb-run"><span>כבר <span class="ltr">14</span> שנים</span><i></i><span>מעל 2 מיליון מבקרים</span><i></i><span>בכל חג פארק במקום אחר בארץ</span><i></i></div>';
+  const logo = A + 'assets/web/wipark-logo.webp', H = A + 'assets/home/', W = A + 'assets/web/';
+  const waUrl = t => 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(t);
+  const wa = waUrl(HOME_WA), ntf = waUrl(HOME_NTF);
+  /* three audiences: where each one goes */
+  const GOV = A + 'tarbut/', KAY = A + 'kaytana/', GOV_CTA = GOV + '#contact', KAY_CTA = KAY + '#kform';
+  const NTF = (cls, k) => TICKETS_URL ? `<a class="btn ${cls}" href="${TICKETS_URL}" target="_blank" rel="noopener" data-aud="fam"${k ? ' data-k="' + k + '"' : ''}>כרטיסים</a>` : `<a class="btn ${cls} btn-ntf" href="${ntf}" target="_blank" rel="noopener" data-aud="fam"${k ? ' data-k="' + k + '"' : ''}>${ICON.bell}עדכנו אותי כשהמכירה נפתחת</a>`;
+  const famHero = TICKETS_URL
+    ? `<a class="h-aud" href="${TICKETS_URL}" target="_blank" rel="noopener" data-aud="fam"><b>משפחה</b><span class="h-aud-s">כרטיסים</span></a>`
+    : `<a class="h-aud" href="#hFam" data-to="hFam" data-aud="fam"><b>משפחה</b><span class="h-aud-s">כרטיסים בקרוב · עדכון בוואטסאפ</span></a>`;
+  const band = '<div class="hb-run"><span>כבר <span class="ltr">14</span> שנים</span><i></i><span>מעל 2 מיליון מבקרים</span><i></i><span>בכל שנה במקום אחר</span><i></i></div>';
+  const srcset = (f, ws) => ws.map(w => `${W}${f}-${w}.webp ${w}w`).join(', ');
+  const check = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   return `<div class="hm" id="top">
 <header class="hbar" id="hbar">
  <a href="#top" data-top aria-label="WIPARK, לראש העמוד"><img class="lg" src="${logo}" alt="WIPARK" width="900" height="345"></a>
- ${TIX('btn-red', 'כרטיסים')}
+ <nav class="hb-aud" aria-label="למי זה מתאים"><a href="#hFam" data-to="hFam" data-aud="fam" data-k="nav">למשפחות</a><a href="${GOV}" hreflang="he" data-aud="gov" data-k="nav">לרשויות</a><a href="${KAY}" hreflang="he" data-aud="kay" data-k="nav">לקייטנות</a>${TICKETS_URL ? TIX('btn-red', 'כרטיסים') : ''}</nav>
 </header>
 <main>
 <section class="h-act" id="hHero" aria-labelledby="hH1">
@@ -912,19 +1034,40 @@ function homeHtml(A, U, TIX) {
   <div class="h-cap" id="hCap">
    <span class="sr">WIPARK – פארק האקסטרים המתנפח הגדול בישראל</span>
    <p class="h-kick">כבר <span class="ltr">14</span> שנים · מעל 2 מיליון מבקרים</p>
-   <p class="h-soon"><i aria-hidden="true"></i>מכירת הכרטיסים נפתחת בקרוב</p>
-   <a class="h-watch" href="#hVideo" data-to="hVideo"><b aria-hidden="true">▶</b>צפו בסרטון</a>
+   <h1 class="h-val" id="hH1"><span>פארק אקסטרים מתנפח שלם,</span> <span>למשפחות, לרשויות ולקייטנות.</span></h1>
+   <p class="h-sub"><span>מתקני ענק לגדולים, מתחם לקטנטנים.</span> <span>בכל שנה במקום אחר.</span></p>
   </div>
+  <nav class="h-who" aria-label="בחרו מי אתם">
+   <p class="h-who-l" aria-hidden="true">אני…</p>
+   <div class="h-auds">
+    ${famHero}
+    <a class="h-aud" href="${GOV}" hreflang="he" data-aud="gov"><b>רשות או <span aria-hidden="true">מנהל/ת</span><span class="sr">מנהל או מנהלת</span> תרבות</b><span class="h-aud-s">פארק שלם בשטח שלכם</span></a>
+    <a class="h-aud" href="${KAY}" hreflang="he" data-aud="kay"><b>קייטנה או קבוצה</b><span class="h-aud-s">שריינו מקומות מראש</span></a>
+   </div>
+  </nav>
   </div>
-  <div class="h-title" id="hT"><h1 class="d" id="hH1"><span>פארק האקסטרים</span><em>הגדול בישראל.</em></h1></div>
+  <div class="h-title" id="hT"><p class="d"><span>פארק האקסטרים</span><em>הגדול בישראל.</em></p></div>
  </div>
 </section>
-<section class="hband" aria-label="כבר 14 שנים · מעל 2 מיליון מבקרים · בכל חג פארק במקום אחר בארץ">
+<section class="hband" aria-label="כבר 14 שנים · מעל 2 מיליון מבקרים · בכל שנה במקום אחר">
  <div class="hb-strip"><div class="hb-track" aria-hidden="true">${band}${band}${band}${band}</div></div>
 </section>
-<section class="hwhat" aria-labelledby="hW">
+<section class="haud" id="hAud" aria-labelledby="hA">
+ <div class="wrap">
+  <h2 class="d" id="hA">WIPARK בשבילכם.</h2>
+  <ul class="ha-grid">
+   <li class="ha-card"><img src="${W}lego-toddlers-drone.jpg" srcset="${srcset('lego-toddlers-drone', [480, 800, 1200])}" sizes="(max-width:820px) 92vw, 31vw" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async">
+    <div class="ha-b"><h3>למשפחות</h3><ul><li>מתקני ענק, מסלולי מכשולים, מגלשות ונינג׳ה.</li><li>מתחם לקטנטנים עם זירת לגו וג׳ימבורי.</li><li>הפארק הבא בדרך. מכירת הכרטיסים נפתחת בקרוב.</li></ul>${NTF('btn-red ha-btn', 'card')}</div></li>
+   <li class="ha-card"><img src="${W}hero-ohayon-park.jpg" srcset="${srcset('hero-ohayon-park', [480, 800, 1200])}" sizes="(max-width:820px) 92vw, 31vw" alt="פארק WIPARK בפארק אוחיון בפתח תקווה, צילום רחפן" width="1600" height="893" loading="lazy" decoding="async">
+    <div class="ha-b"><h3>לרשויות ולמנהלי תרבות</h3><ul><li>עד <span class="ltr">5,000</span> מ״ר של מתקני ענק, עד <span class="ltr">3,000</span> משתתפים בו־זמנית.</li><li>אתם נותנים שטח. אנחנו מביאים, מקימים, מפעילים ומפרקים.</li><li>סדרן צמוד לכל מתקן, ביטוח ואישורים.</li></ul><a class="btn btn-red ha-btn" href="${GOV_CTA}" hreflang="he" data-aud="gov" data-k="card">קבלו הצעה לרשות</a></div></li>
+   <li class="ha-card"><img src="${W}petah-tikva-yellow-course-drone.jpg" alt="המסלולים הצהובים של WIPARK מלמעלה" width="1200" height="900" loading="lazy" decoding="async">
+    <div class="ha-b"><h3>לקייטנות ולקבוצות</h3><ul><li>לקבוצות של מעל <span class="ltr">15</span> משתתפים.</li><li>צוות מפעילים וסדרן צמוד לכל מתקן.</li><li>שריינו מקומות מראש, ונחזור אליכם עם כל הפרטים.</li></ul><a class="btn btn-red ha-btn" href="${KAY_CTA}" hreflang="he" data-aud="kay" data-k="card">שריינו מקום לקבוצה</a></div></li>
+  </ul>
+ </div>
+</section>
+<section class="hwhat" id="hFam" aria-labelledby="hW">
  <div class="wrap hw-grid">
-  <h2 class="d" id="hW"><span>מתקני ענק לגדולים,</span><span>מתחם לקטנטנים.</span><em>בכל חג – במקום אחר בארץ.</em></h2>
+  <h2 class="d" id="hW"><span>מתקני ענק לגדולים,</span><span>מתחם לקטנטנים.</span><em>בכל שנה – במקום אחר בארץ.</em></h2>
   <figure class="hw-win" id="hwWin"><img src="${H}double-course.jpg" srcset="${H}double-course-480.webp 480w, ${H}double-course-800.webp 800w, ${H}double-course-1200.webp 1200w" sizes="(max-width:820px) 100vw, 55vw" alt="מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה" width="1280" height="720" loading="lazy" decoding="async"></figure>
  </div>
 </section>
@@ -936,6 +1079,7 @@ function homeHtml(A, U, TIX) {
    <figure class="hr-card" style="--i:1"><img src="${A}assets/web/climbing-wall.jpg" srcset="${A}assets/web/climbing-wall-480.webp 480w, ${A}assets/web/climbing-wall-800.webp 800w, ${A}assets/web/climbing-wall-1200.webp 1200w" sizes="(max-width:820px) 92vw, 31vw" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
    <figure class="hr-card tod" style="--i:2"><img src="${A}assets/web/lego-toddlers-drone.jpg" srcset="${A}assets/web/lego-toddlers-drone-480.webp 480w, ${A}assets/web/lego-toddlers-drone-800.webp 800w, ${A}assets/web/lego-toddlers-drone-1200.webp 1200w" sizes="(max-width:820px) 92vw, 31vw" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span></figcaption></figure>
   </div>
+  <div class="hr-cta">${NTF('btn-red', '')}</div>
  </div>
 </section>
 <section class="hstats" aria-labelledby="hS">
@@ -946,6 +1090,16 @@ function homeHtml(A, U, TIX) {
    <li class="hs-item"><b class="ltr" data-n="5000">5,000</b><span>מ״ר בפארק הגדול שלנו</span></li>
    <li class="hs-item"><b class="ltr" data-n="20" data-s="+">20+</b><span>מתקני ענק</span></li>
    <li class="hs-item"><b class="ltr" data-n="7">7</b><span>מטרים: גובה קיר הטיפוס</span></li>
+  </ul>
+ </div>
+</section>
+<section class="hsafe" id="hSafe" aria-labelledby="hSf">
+ <div class="wrap">
+  <h2 class="d" id="hSf">בטיחות לפני הכול.</h2>
+  <ul class="hsf-list">
+   <li>${check}<span><span class="ltr">2</span> מטרים לפחות בין מתקן למתקן</span></li>
+   <li>${check}<span>סדרן צמוד לכל מתקן</span></li>
+   <li>${check}<span>ביטוח ואישורים לכל אירוע</span></li>
   </ul>
  </div>
 </section>
@@ -962,6 +1116,7 @@ function homeHtml(A, U, TIX) {
    <li><img src="${A}assets/web/venue-holon-toto.jpg" srcset="${A}assets/web/venue-holon-toto-480.webp 480w, ${A}assets/web/venue-holon-toto-800.webp 800w, ${A}assets/web/venue-holon-toto-1200.webp 1200w" sizes="(max-width:820px) 46vw, 24vw" alt="" loading="lazy" decoding="async"><b>היכל הטוטו, חולון</b></li>
    <li class="wide"><img src="${A}assets/web/venue-eilat-terminal-park.jpg" srcset="${A}assets/web/venue-eilat-terminal-park-480.webp 480w, ${A}assets/web/venue-eilat-terminal-park-800.webp 800w" sizes="(max-width:820px) 92vw, 48vw" alt="" loading="lazy" decoding="async"><b>טרמינל פארק, אילת</b></li>
   </ul>
+  <p class="hv-cta"><a href="${GOV_CTA}" hreflang="he" data-aud="gov">רוצים פארק כזה אצלכם? קבלו הצעה</a></p>
  </div>
 </section>
 <section class="hvid" id="hVideo" aria-label="סרטון WIPARK">
@@ -974,14 +1129,14 @@ function homeHtml(A, U, TIX) {
  <div class="wrap">
   <span class="wp-logo hf-logo"><img id="hfLogo" src="${logo}" alt="WIPARK – פארק האקסטרים הגדול בישראל" width="900" height="345" loading="lazy"></span>
   <h2 class="d" id="hF"><span>הפארק הבא</span><em>בדרך.</em></h2>
-  <div class="hf-acts" id="hfActs">${FIN}${WA}</div>
+  <div class="hf-acts" id="hfActs">${NTF('btn-red hf-btn', '')}<a class="btn btn-red hf-btn" href="${GOV_CTA}" hreflang="he" data-aud="gov" data-k="fin">קבלו הצעה לרשות</a><a class="btn btn-red hf-btn" href="${KAY_CTA}" hreflang="he" data-aud="kay" data-k="fin">שריינו מקום לקבוצה</a></div>
  </div>
 </section>
 </main>
 <footer class="hfoot">
  <div class="wrap">
   <img src="${logo}" alt="WIPARK" width="900" height="345" loading="lazy">
-  <nav class="hft-links" aria-label="עוד באתר"><a href="${U.kaytana}">קייטנות וקבוצות</a><a href="${U.tarbut}">למנהלי תרבות</a><a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a><a href="/negishut/">הצהרת נגישות</a></nav>
+  <nav class="hft-links" aria-label="עוד באתר"><a href="${U.kaytana}">קייטנות וקבוצות</a><a href="${U.tarbut}">למנהלי תרבות</a><a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a><a href="${wa}" target="_blank" rel="noopener">דברו איתנו בוואטסאפ</a><a href="/negishut/">הצהרת נגישות</a></nav>
   <div class="hft-soc">
    <a href="https://www.instagram.com/wipark_isr/" target="_blank" rel="noopener" aria-label="WIPARK באינסטגרם">${ICON.ig}</a>
    <a href="https://www.facebook.com/wipark.israel/" target="_blank" rel="noopener" aria-label="WIPARK בפייסבוק">${ICON.fb}</a>
@@ -990,7 +1145,14 @@ function homeHtml(A, U, TIX) {
   <p class="hft-by">WIPARK · <span class="ltr">14</span> שנים</p>
  </div>
 </footer>
-<nav class="hmb" id="hmb" aria-label="פעולות מהירות">${TIX('btn-red', 'כרטיסים')}${WA}</nav>
+<nav class="hmb" id="hmb" aria-label="פעולות מהירות">
+ <div class="hmb-g" data-g="">
+  <a class="btn hmb-a" href="#hFam" data-to="hFam" data-aud="fam" data-k="bar">משפחות</a><a class="btn hmb-a" href="${GOV}" hreflang="he" data-aud="gov" data-k="bar">רשויות</a><a class="btn hmb-a" href="${KAY}" hreflang="he" data-aud="kay" data-k="bar">קייטנות</a>
+ </div>
+ <div class="hmb-g" data-g="fam" hidden>${NTF('btn-red hmb-cta', 'bar')}<a class="btn btn-wa hmb-wa" href="${wa}" target="_blank" rel="noopener">${ICON.wa}וואטסאפ</a><button class="hmb-sw" type="button" aria-label="החלפה: בחירת מסלול אחר">החלפה</button></div>
+ <div class="hmb-g" data-g="gov" hidden><a class="btn btn-red hmb-cta" href="${GOV_CTA}" hreflang="he" data-k="bar">קבלו הצעה לרשות</a><a class="btn btn-wa hmb-wa" href="${waUrl(HOME_GOV)}" target="_blank" rel="noopener">${ICON.wa}וואטסאפ</a><button class="hmb-sw" type="button" aria-label="החלפה: בחירת מסלול אחר">החלפה</button></div>
+ <div class="hmb-g" data-g="kay" hidden><a class="btn btn-red hmb-cta" href="${KAY_CTA}" hreflang="he" data-k="bar">שריינו מקום לקבוצה</a><a class="btn btn-wa hmb-wa" href="${waUrl(HOME_KAY)}" target="_blank" rel="noopener">${ICON.wa}וואטסאפ</a><button class="hmb-sw" type="button" aria-label="החלפה: בחירת מסלול אחר">החלפה</button></div>
+</nav>
 </div>`;
 }
 function setupHome(host) {
@@ -1026,6 +1188,23 @@ function setupHome(host) {
   /* links */
   R.querySelectorAll('a[data-top]').forEach(a => on(a, 'click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); }));
   R.querySelectorAll('a[data-to]').forEach(a => on(a, 'click', e => { const t = R.getElementById(a.dataset.to); if (!t) return; e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY, behavior: RM ? 'auto' : 'smooth' }); }));
+
+  /* three audiences: the choice is kept for this visit, and the phone bar follows it */
+  const AUD = ['fam', 'gov', 'kay'];
+  let aud = '';
+  try { const v = sessionStorage.getItem('wipark-aud'); if (AUD.includes(v)) aud = v; } catch (e) {}
+  const setAud = (k, focus) => {
+    aud = AUD.includes(k) ? k : '';
+    try { if (aud) sessionStorage.setItem('wipark-aud', aud); else sessionStorage.removeItem('wipark-aud'); } catch (e) {}
+    let shown = null;
+    mb.querySelectorAll('.hmb-g').forEach(g => { const on = g.dataset.g === aud; g.hidden = !on; if (on) shown = g; });
+    if (focus && shown) { const f = shown.querySelector('a,button'); if (f) f.focus({ preventScroll: true }); }
+  };
+  setAud(aud);
+  R.querySelectorAll('[data-aud]').forEach(a => on(a, 'click', () => setAud(a.dataset.aud, a.closest('.hmb'))));
+  R.querySelectorAll('.hmb-sw').forEach(b => on(b, 'click', () => setAud('', true)));
+  /* coming back with Back: show the bar for the choice made before leaving */
+  on(window, 'pageshow', e => { if (!e.persisted) return; let v = ''; try { v = sessionStorage.getItem('wipark-aud') || ''; } catch (x) {} setAud(v); });
 
   /* 4. the video: the loop loads only near the screen; a click plays the sales cut with sound in the same place */
   const vert = () => innerWidth / innerHeight < .9;
@@ -1281,6 +1460,14 @@ class WiparkScroll extends HTMLElement {
       }
     }
     requestAnimationFrame(() => this.classList.add('ready'));
+    /* links like tarbut/#contact: the target lives inside the shadow root, so the browser can't find it by itself */
+    const jump = () => {
+      let id = ''; try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { return; }
+      const t = id && root.getElementById(id); if (!t) return;
+      scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + scrollY), behavior: 'auto' });
+    };
+    if (location.hash.length > 1) { requestAnimationFrame(jump); if (document.readyState === 'complete') setTimeout(jump, 120); else addEventListener('load', () => setTimeout(jump, 120), { once: true }); }
+    addEventListener('hashchange', jump);
   }
   disconnectedCallback() { if (this._off) this._off(); }
 
