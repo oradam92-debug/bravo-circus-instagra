@@ -44,6 +44,7 @@ h1,h2,h3,p,ul,ol,figure{margin:0}
 .btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(236,19,50,.35)}.btn-red:hover{background:var(--red-2)}
 .btn-ghost{background:rgba(7,11,34,.35);color:#fff;border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(6px)}.btn-ghost:hover{background:rgba(7,11,34,.6)}
 .btn-wa{background:#fff;color:#0B7A3D}.btn-wa:hover{background:#EAF7EF}
+#waGo{white-space:normal;text-align:center;line-height:1.3;height:auto;min-height:52px;padding:10px 18px;background:#25D366;color:#073B1E;border:0}#waGo:hover{background:#1FBE5B}
 .btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:#18245c}
 .dimline{display:flex;align-items:center;gap:12px;color:var(--yel);font:700 15px/1.2 var(--ft)}
 .dimline i{flex:1;min-width:40px;height:2px;background:var(--yel);position:relative}
@@ -871,7 +872,7 @@ class WiparkScroll extends HTMLElement {
       if (need.length) { need.forEach(n => f[n].setAttribute('aria-invalid', 'true')); err.textContent = 'כדי שנחזור אליכם, מלאו שם מלא, רשות או ארגון וטלפון.'; f[need[0]].focus(); return; }
       if (!telOk(f.tel.value)) return bad('tel', 'מספר הטלפון לא נראה תקין. כתבו מספר ישראלי, למשל 050-1234567.');
       if (!mailOk(f.email.value.trim())) return bad('email', 'כתובת האימייל לא נראית תקינה. אפשר גם להשאיר את השדה ריק.');
-      err.textContent = '';
+      err.textContent = ''; $('#ok').hidden = true;
       const data = { name: f.name.value.trim(), org: f.org.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), when: f.when.value.trim(), area: f.area.value.trim() };
       const lines = ['היי, ראיתי אתכם בכנס ואשמח להצעה ותוכנית העמדה.', 'שם: ' + data.name, 'רשות/ארגון: ' + data.org, 'טלפון: ' + data.tel];
       if (data.email) lines.push('אימייל: ' + data.email);
@@ -891,8 +892,8 @@ class WiparkScroll extends HTMLElement {
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
-        $('#ok').hidden = false; f.reset();
-      } catch (x) { err.textContent = 'המייל לא נשלח. אפשר לשלוח את אותם פרטים בוואטסאפ, או להתקשר: 050-266-8089.'; go.hidden = false; go.focus(); }
+        $('#ok').hidden = false; f.reset(); const ch = $('#chosen'); if (ch) ch.hidden = true;
+      } catch (x) { err.innerHTML = 'המייל לא נשלח. אפשר לשלוח את אותם פרטים בוואטסאפ, או להתקשר: <span style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">050-266-8089</span>.'; go.hidden = false; go.focus(); }
       busy = false; btn.disabled = false; btn.textContent = label;
     });
 

@@ -807,10 +807,13 @@ const HCSS = LOGO_CSS + `
 @media (max-width:820px){
   .hwhat{padding:64px 0 52px}
   .hr-grid{display:block}
-  .hr-card{display:block;position:sticky;top:calc(72px + var(--i,0) * 18px);margin:0 0 22px;border-radius:26px;transform-origin:50% 0;box-shadow:0 -8px 40px rgba(16,26,68,.2);will-change:transform}
+  .hr-card{display:block;position:static;margin:0 0 22px;border-radius:26px;transform-origin:50% 0;box-shadow:0 -8px 40px rgba(16,26,68,.2);will-change:transform}
   .hr-card img{aspect-ratio:4/3;height:auto}
   .hr-card figcaption{padding:18px 20px 24px;gap:8px}.hr-card b{font-size:30px}.hr-card span{font-size:16px}
   .hrides{padding-bottom:70px}
+}
+@media (max-width:820px) and (min-height:600px){
+  .hr-card{position:sticky;top:calc(72px + var(--i,0) * 18px)}
   .hs-grid{grid-template-columns:1fr 1fr;gap:34px 18px}
   .hs-item b{font-size:64px}
   .hven{padding:80px 0}
@@ -1201,9 +1204,16 @@ function setupKaytana(host) {
       err.textContent = 'חסרים פרטים בשדות שמסומנים באדום: שם פרטי, שם משפחה, טלפון, שם הקייטנה וכמות משתתפים.';
       f[need[0]].focus(); return;
     }
-    err.textContent = '';
+    const telOk = /^(?:\+?972|0)(?:[23489]|5\d|7\d)\d{7}$/.test(f.tel.value.replace(/[\s\-().]/g, ''));
+    const mailOk = !f.email.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim());
+    const cnt = parseInt(f.count.value, 10);
+    const bad = (n, m) => { f[n].setAttribute('aria-invalid', 'true'); err.textContent = m; f[n].focus(); };
+    if (!telOk) return bad('tel', 'מספר הטלפון לא נראה תקין. כתבו מספר ישראלי, למשל 050-1234567.');
+    if (!mailOk) return bad('email', 'כתובת האימייל לא נראית תקינה. אפשר גם להשאיר את השדה ריק.');
+    if (!(cnt >= 1)) return bad('count', 'כתבו כמה משתתפים בערך יגיעו (מספר גדול מאפס).');
+    err.textContent = ''; $('#ok').hidden = true;
     const d = { first: f.first.value.trim(), last: f.last.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), camp: f.camp.value.trim(), count: f.count.value.trim(), details: f.details.value.trim() };
-    const btn = $('#send'); btn.disabled = true;
+    const btn = $('#send'); if (btn.disabled) return; btn.disabled = true;
     try {
       const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
