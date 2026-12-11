@@ -32,7 +32,7 @@
     '.tab:focus-visible,.p a:focus-visible,.x:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
     '.sc{position:fixed;inset:0;z-index:2147483001;background:rgba(7,11,34,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}' +
     '.p:lang(en) a{direction:ltr}.p{position:fixed;top:0;right:0;bottom:0;z-index:2147483002;width:min(300px,84vw);box-sizing:border-box;padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:#101A44;color:#fff;font-family:Heebo,system-ui,sans-serif;display:flex;flex-direction:column;gap:8px;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-12px 0 40px rgba(0,0,0,.35)}' +
-    '.open .sc{opacity:1;visibility:visible}.open .p{transform:none}' +
+    '.p[hidden]{display:none}.open .sc{opacity:1;visibility:visible}.open .p{transform:none}' +
     '.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}' +
     '.hd b{font-size:15px;font-weight:800;letter-spacing:.04em;color:#C3CAE6}' +
     '.x{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}' +
@@ -66,7 +66,15 @@
   tab.addEventListener('click', function () { open(true); });
   x.addEventListener('click', function () { open(false); });
   sc.addEventListener('click', function () { open(false); });
-  r.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('open')) open(false); });
-  var add = function () { document.body.appendChild(host); };
+  r.addEventListener('keydown', function (e) {
+    if (!wrap.classList.contains('open')) return;
+    if (e.key === 'Escape') { open(false); return; }
+    if (e.key !== 'Tab') return;
+    /* keep focus inside the open menu */
+    var f = [x].concat([].slice.call(p.querySelectorAll('a'))), a = r.activeElement, i = f.indexOf(a);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
+  var add = function () { document.body.insertBefore(host, document.body.firstChild); };
   if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
 })();

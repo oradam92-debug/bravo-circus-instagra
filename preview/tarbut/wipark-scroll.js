@@ -474,7 +474,7 @@ function html(A, KAY_URL) {
      <button class="size" type="button" role="radio" aria-checked="true" data-size="1000"><span class="ltr">1,000</span> מ״ר</button>
      <button class="size" type="button" role="radio" aria-checked="false" data-size="5000"><span class="ltr">5,000</span> מ״ר</button>
     </div>
-    <p class="readout" aria-live="polite"><b class="ltr" id="roRides">6</b><span>מתקני ענק נכנסים לשטח הזה, עם 2 מטרים לפחות ביניהם</span></p>
+    <p class="readout" aria-live="polite"><b class="ltr" id="roRides">6</b> <span>מתקני ענק נכנסים לשטח הזה, עם 2 מטרים לפחות ביניהם</span></p>
    </div>
   </div>
   <div class="col col-park">
@@ -743,7 +743,7 @@ class WiparkScroll extends HTMLElement {
       for (let y = 5; y < H; y += 5) el('line', { x1: 0, y1: y, x2: W, y2: y }, g);
       el('rect', { class: 'ground', x: 0, y: 0, width: W, height: H });
       el('line', { class: 'dm', x1: 0, y1: -3, x2: W, y2: -3 }); el('line', { class: 'dm', x1: 0, y1: -4.2, x2: 0, y2: -1.8 }); el('line', { class: 'dm', x1: W, y1: -4.2, x2: W, y2: -1.8 });
-      const t = el('text', { class: 'dmt', x: W / 2, y: H + 4.4, 'text-anchor': 'middle', direction: 'ltr' }); t.textContent = fsize.toLocaleString('en-US') + ' m²';
+      const t = el('text', { class: 'dmt', x: W / 2, y: H + 4.4, 'text-anchor': 'middle', direction: 'rtl' }); t.textContent = fsize.toLocaleString('en-US') + ' מ״ר';
       rides = pack(W, H, G, M).map(r => { const gg = el('g', { class: 'ride off' }); el('rect', { x: r.x, y: r.y, width: r.w, height: r.h, rx: .6, fill: r.c }, gg); return { g: gg, r }; });
       for (let i = 0; i < rides.length; i++) for (let j = i + 1; j < rides.length; j++) {
         const a = rides[i].r, b = rides[j].r;

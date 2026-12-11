@@ -835,6 +835,10 @@ const ICON = {
 
 /* English home: same page, translated strings, left-to-right */
 const HOME_EN = [
+  ['alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה"','alt="A giant red-and-black inflatable WIPARK ninja course from above"'],
+  ['alt="קיר טיפוס מתנפח של WIPARK"','alt="A WIPARK inflatable climbing wall"'],
+  ['alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה"','alt="The WIPARK toddler zone with a Lego arena and soft play, from above"'],
+  ['alt="מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה"','alt="A giant red-and-white WIPARK double obstacle course from above"'],
   ['עדכנו אותי כשהמכירה נפתחת', 'Tell me when tickets go on sale'],
   ['<h2 class="sr" id="hS">WIPARK במספרים</h2>','<h2 class="sr" id="hS">WIPARK in numbers</h2>'],
   ['<span>מבקרים ביום הראשון בפארק אוחיון</span>','<span>visitors on day one at Ohayon Park</span>'],
@@ -918,16 +922,16 @@ function homeHtml(A, U, TIX) {
 <section class="hwhat" aria-labelledby="hW">
  <div class="wrap hw-grid">
   <h2 class="d" id="hW"><span>מתקני ענק לגדולים,</span><span>מתחם לקטנטנים.</span><em>בכל חג – במקום אחר בארץ.</em></h2>
-  <figure class="hw-win" id="hwWin"><img src="${H}double-course.jpg" alt="מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה" width="1280" height="720" loading="lazy" decoding="async"></figure>
+  <figure class="hw-win" id="hwWin"><img src="${H}double-course.jpg" srcset="${H}double-course-480.webp 480w, ${H}double-course-800.webp 800w, ${H}double-course-1200.webp 1200w" sizes="(max-width:820px) 100vw, 55vw" alt="מסלול מכשולים כפול ענק של WIPARK, אדום ולבן, מלמעלה" width="1280" height="720" loading="lazy" decoding="async"></figure>
  </div>
 </section>
 <section class="hrides" aria-labelledby="hR">
  <div class="wrap">
   <h2 class="d" id="hR"><span>מה מחכה</span><em>לכם בפארק.</em></h2>
   <div class="hr-grid">
-   <figure class="hr-card" style="--i:0"><img src="${A}assets/web/meah-meter-ninja-drone.jpg" alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span></figcaption></figure>
-   <figure class="hr-card" style="--i:1"><img src="${A}assets/web/climbing-wall.jpg" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
-   <figure class="hr-card tod" style="--i:2"><img src="${A}assets/web/lego-toddlers-drone.jpg" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span></figcaption></figure>
+   <figure class="hr-card" style="--i:0"><img src="${A}assets/web/meah-meter-ninja-drone.jpg" srcset="${A}assets/web/meah-meter-ninja-drone-480.webp 480w, ${A}assets/web/meah-meter-ninja-drone-800.webp 800w, ${A}assets/web/meah-meter-ninja-drone-1200.webp 1200w" sizes="(max-width:820px) 92vw, 31vw" alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span></figcaption></figure>
+   <figure class="hr-card" style="--i:1"><img src="${A}assets/web/climbing-wall.jpg" srcset="${A}assets/web/climbing-wall-480.webp 480w, ${A}assets/web/climbing-wall-800.webp 800w, ${A}assets/web/climbing-wall-1200.webp 1200w" sizes="(max-width:820px) 92vw, 31vw" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
+   <figure class="hr-card tod" style="--i:2"><img src="${A}assets/web/lego-toddlers-drone.jpg" srcset="${A}assets/web/lego-toddlers-drone-480.webp 480w, ${A}assets/web/lego-toddlers-drone-800.webp 800w, ${A}assets/web/lego-toddlers-drone-1200.webp 1200w" sizes="(max-width:820px) 92vw, 31vw" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span></figcaption></figure>
   </div>
  </div>
 </section>
@@ -947,13 +951,13 @@ function homeHtml(A, U, TIX) {
   <h2 class="d" id="hV"><span>איפה</span><em>כבר היינו.</em></h2>
   <p class="hv-sub">בפארקים עירוניים, בהיכלים ובאצטדיונים בכל הארץ.</p>
   <ul class="hv-grid">
-   <li><img src="${A}assets/web/hero-ohayon-park.jpg" alt="" loading="lazy" decoding="async"><b>פארק אוחיון, פתח תקווה</b></li>
-   <li><img src="${A}assets/web/venue-ramat-gan-stadium.jpg" alt="" loading="lazy" decoding="async"><b>אצטדיון רמת גן</b></li>
-   <li><img src="${A}assets/web/venue-tlv-heichal-shlomo.jpg" alt="" loading="lazy" decoding="async"><b>היכל קבוצת שלמה, תל אביב</b></li>
-   <li><img src="${A}assets/web/venue-rishon-beit-maccabi-crop.jpg" alt="" loading="lazy" decoding="async"><b>היכל בית מכבי, ראשון לציון</b></li>
-   <li><img src="${A}assets/web/venue-tlv-hangar-11.jpg" alt="" loading="lazy" decoding="async"><b>האנגר 11, נמל תל אביב</b></li>
-   <li><img src="${A}assets/web/venue-holon-toto.jpg" alt="" loading="lazy" decoding="async"><b>היכל הטוטו, חולון</b></li>
-   <li class="wide"><img src="${A}assets/web/venue-eilat-terminal-park.jpg" alt="" loading="lazy" decoding="async"><b>טרמינל פארק, אילת</b></li>
+   <li><img src="${A}assets/web/hero-ohayon-park.jpg" srcset="${A}assets/web/hero-ohayon-park-480.webp 480w, ${A}assets/web/hero-ohayon-park-800.webp 800w, ${A}assets/web/hero-ohayon-park-1200.webp 1200w" sizes="(max-width:820px) 46vw, 24vw" alt="" loading="lazy" decoding="async"><b>פארק אוחיון, פתח תקווה</b></li>
+   <li><img src="${A}assets/web/venue-ramat-gan-stadium.jpg" srcset="${A}assets/web/venue-ramat-gan-stadium-480.webp 480w, ${A}assets/web/venue-ramat-gan-stadium-800.webp 800w, ${A}assets/web/venue-ramat-gan-stadium-1200.webp 1200w" sizes="(max-width:820px) 46vw, 24vw" alt="" loading="lazy" decoding="async"><b>אצטדיון רמת גן</b></li>
+   <li><img src="${A}assets/web/venue-tlv-heichal-shlomo.jpg" srcset="${A}assets/web/venue-tlv-heichal-shlomo-480.webp 480w, ${A}assets/web/venue-tlv-heichal-shlomo-800.webp 800w, ${A}assets/web/venue-tlv-heichal-shlomo-1200.webp 1200w" sizes="(max-width:820px) 46vw, 24vw" alt="" loading="lazy" decoding="async"><b>היכל קבוצת שלמה, תל אביב</b></li>
+   <li><img src="${A}assets/web/venue-rishon-beit-maccabi-crop.jpg" srcset="${A}assets/web/venue-rishon-beit-maccabi-crop-480.webp 480w, ${A}assets/web/venue-rishon-beit-maccabi-crop-800.webp 800w, ${A}assets/web/venue-rishon-beit-maccabi-crop-1200.webp 1200w" sizes="(max-width:820px) 46vw, 24vw" alt="" loading="lazy" decoding="async"><b>היכל בית מכבי, ראשון לציון</b></li>
+   <li><img src="${A}assets/web/venue-tlv-hangar-11.jpg" srcset="${A}assets/web/venue-tlv-hangar-11-480.webp 480w, ${A}assets/web/venue-tlv-hangar-11-800.webp 800w, ${A}assets/web/venue-tlv-hangar-11-1200.webp 1200w" sizes="(max-width:820px) 46vw, 24vw" alt="" loading="lazy" decoding="async"><b>האנגר 11, נמל תל אביב</b></li>
+   <li><img src="${A}assets/web/venue-holon-toto.jpg" srcset="${A}assets/web/venue-holon-toto-480.webp 480w, ${A}assets/web/venue-holon-toto-800.webp 800w, ${A}assets/web/venue-holon-toto-1200.webp 1200w" sizes="(max-width:820px) 46vw, 24vw" alt="" loading="lazy" decoding="async"><b>היכל הטוטו, חולון</b></li>
+   <li class="wide"><img src="${A}assets/web/venue-eilat-terminal-park.jpg" srcset="${A}assets/web/venue-eilat-terminal-park-480.webp 480w, ${A}assets/web/venue-eilat-terminal-park-800.webp 800w" sizes="(max-width:820px) 92vw, 48vw" alt="" loading="lazy" decoding="async"><b>טרמינל פארק, אילת</b></li>
   </ul>
  </div>
 </section>
