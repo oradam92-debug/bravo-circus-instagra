@@ -1519,6 +1519,9 @@ posts:
   approved: true
   approved_by: ישראל 11.12 10:20
   note: 'tlv-A "בלי אפקטים" (הופק 9.12, QA 8.5, 8 ש׳). ישיבת בוקר 10.12: מוצע ל-11.12 13:30'
+  buffer_id: 6b1bdac0b3df1db4e3f6e5cb
+  status: scheduled
+  scheduled_for: 2026-12-11 13:30
 - id: tt-watched-3x-m2
   date: '2026-12-12'
   time: '12:00'
@@ -1530,6 +1533,9 @@ posts:
   bank: true
   hold_history: 'ישראל 11.12 10:20: הוחלף ב-18:00 ב-tt-advice-vs-me – לבנק. ישיבת בוקר 11.12: מוצע ל-12.12 12:00'
   note: 'סבב ערב 10.12 + מוזיקה חדשה C43 (ישיבת בוקר 10.12), QA 8.4 (MD5 144b866f). תשובה מוכנה: "שנים של אימונים ורצועה אחת 💪 ואת השאר רואים רק באולם 🎪"'
+  buffer_id: 6b1bdac194a7ff696d7282e0
+  status: scheduled
+  scheduled_for: 2026-12-12 12:00
 - id: tt-advice-vs-me
   date: '2026-12-11'
   time: '18:00'
@@ -1539,6 +1545,9 @@ posts:
   approved: true
   approved_by: ישראל 11.12 10:20
   note: 'סבב טרנד 11.12 (I can''t be Nikki soulmates), QA 8.1 (MD5 f46547b7). מחליף את tt-watched-3x-m2. מוזיקה: C44 מקורי (-m2, בקשת ישראל 11.12; QA 8.3, MD5 e64fd707). תשובה מוכנה: "אצלנו תמיד 2 😅 ולפעמים גם באולם 🎪"'
+  buffer_id: 6b1bdac194a7ff696d7282de
+  status: scheduled
+  scheduled_for: 2026-12-11 18:00
 - id: tt-which-are-you
   date: '2026-12-12'
   time: '18:00'
@@ -1548,3 +1557,6 @@ posts:
   approved: true
   approved_by: ישראל 11.12
   note: 'ישיבת בוקר 11.12 (סקאוט 11.12 #1 Category-labelled picks). 7.16 ש׳, C45 מקורי, QA 8.5 (MD5 5d2ebdb2). תשובה מוכנה: "מעופף? אז אתם צריכים לראות את זה מהכיסא באולם 🎪"'
+  buffer_id: 6b1bdac294a7ff696d7282e1
+  status: scheduled
+  scheduled_for: 2026-12-12 18:00
