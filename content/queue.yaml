@@ -2138,6 +2138,10 @@ posts:
   approved: true
   approved_by: ישראל 11.12 10:20
   ai_generated: false
+  status: published
+  ig_id: '18136912321765178'
+  published_at: 2026-12-11T13:33+02:00
+  story_id: '17948342334371927'
 - date: '2026-12-11'
   time: '19:00'
   media:
