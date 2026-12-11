@@ -1001,7 +1001,7 @@ function setupHome(host) {
   let hmode = '';
   const pickHero = () => {
     const m = innerWidth / innerHeight < .9 ? '9x16' : '16x9'; if (m === hmode) return; hmode = m;
-    const bg = $('#hhBg'), base = m === '9x16' ? A + 'assets/web/loop-9x16' : HB + 'hero-' + m; bg.poster = base + '.jpg';
+    const bg = $('#hhBg'), base = m === '9x16' ? HB + 'safe-9x16' : HB + 'hero-' + m; bg.poster = base + '.jpg';
     if (!RM) { bg.src = base + '.mp4'; bg.play().catch(() => {}); }
 
   };
@@ -1025,8 +1025,8 @@ function setupHome(host) {
   let vmode = '', near = false, saleOn = false, inView = false;
   const pickLoop = () => {
     const m = vert() ? '9x16' : '16x9'; if (m === vmode) return; vmode = m;
-    loop.poster = HB + 'hero-' + m + '.jpg';
-    if (!RM) { loop.src = HB + 'hero-' + m + '.mp4'; if (inView && !saleOn) loop.play().catch(() => {}); }
+    loop.poster = HB + 'safe-16x9.jpg';
+    if (!RM) { loop.src = HB + 'safe-16x9.mp4'; if (inView && !saleOn) loop.play().catch(() => {}); }
   };
   const ioNear = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && !near) { near = true; pickLoop(); } }, { rootMargin: '120% 0px' });
   ioNear.observe(vs);
@@ -1080,6 +1080,9 @@ function setupHome(host) {
     }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
     rvs.forEach(el => ioRv.observe(el)); offs.push(() => ioRv.disconnect());
   }
+  /* the venue photos load early, so fast scrolling never shows empty cards */
+  const eager = () => R.querySelectorAll('.hv-grid img,.hr-card img').forEach(i => { i.loading = 'eager'; });
+  if (document.readyState === 'complete') setTimeout(eager, 600); else on(window, 'load', () => setTimeout(eager, 600));
   /* phone: the ride cards stack as you scroll; the one underneath steps back */
   const stack = () => {
     if (RM || !mob.matches) { cards.forEach(c => { c.style.transform = ''; c.style.filter = ''; }); return; }

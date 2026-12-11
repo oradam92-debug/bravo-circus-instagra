@@ -8,6 +8,7 @@
 if (customElements.get('wipark-scroll')) return;
 
 const LEAD_EMAIL = 'bravo@bravo-group.co.il';
+const W3F_KEY = '98db2cf3-f572-4fec-94e0-1de9d41a7d80'; /* Web3Forms public access key, mail goes to LEAD_EMAIL */
 const PHONE_INTL = '972502668089';
 const SCRIPT_BASE = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
 const WA_TEXT = 'היי, ראיתי אתכם בכנס ואשמח להצעה ותוכנית העמדה. אני מ־___ (רשות), ואנחנו מתכננים אירוע ל־___ (חג/תאריך).';
@@ -27,7 +28,7 @@ function injectFonts(A) {
 }
 
 const CSS = `
-:host{display:block;position:relative;direction:rtl;text-align:right;--navy:#101A44;--navy-2:#0A1030;--deep:#070B22;--red:#EC1332;--red-2:#C40E28;--coral:#F5576B;--blue:#1C5EA2;--yel:#FFD21F;--ice:#EEF2F9;--ink:#F4F6FC;--soft:#C3CAE6;--mute:#4E5878;--split:50%;
+:host{display:block;position:relative;direction:rtl;text-align:right;--navy:#101A44;--navy-2:#0A1030;--deep:#070B22;--red:#DE0E2C;--red-2:#C40E28;--coral:#F5576B;--blue:#1C5EA2;--yel:#FFD21F;--ice:#EEF2F9;--ink:#F4F6FC;--soft:#C3CAE6;--mute:#4E5878;--split:50%;
   --fd:"WP Karantina","Karantina","WP Heebo",system-ui,sans-serif;--ft:"WP Heebo","Heebo",system-ui,sans-serif;
   background:var(--deep);color:var(--ink);font-family:var(--ft);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 *,*::before,*::after{box-sizing:border-box}
@@ -249,6 +250,7 @@ label{display:flex;flex-direction:column;gap:7px;font-size:15.5px;font-weight:70
 label em{font-style:normal;font-weight:400;color:var(--mute)}
 input{height:54px;border:2px solid #D5DBEA;border-radius:12px;padding:0 14px;font:500 17px var(--ft);color:var(--navy);background:#fff;width:100%}
 input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+input[aria-invalid="true"]{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(222,14,44,.25)}
 form .btn{grid-column:1/-1;min-height:62px;font-size:20px;margin-top:6px}
 .full{grid-column:1/-1}
 .err{grid-column:1/-1;color:var(--red-2);font-weight:700;font-size:15px}
@@ -388,7 +390,7 @@ function html(A, KAY_URL) {
    <div class="m in"><div class="bl"></div><div class="v ltr" data-count="5000">5,000</div><div class="k">מ״ר בפארק הגדול שלנו. הקטן ביותר: <span class="ltr">1,000</span> מ״ר.</div></div>
    <div class="m in"><div class="bl"></div><div class="v ltr" data-count="3000">3,000</div><div class="k">משתתפים בו־זמנית</div></div>
    <div class="m in"><div class="bl"></div><div class="v"><span class="ltr"><span data-count="20">20</span>+</span></div><div class="k">מתקני ענק שמהם מרכיבים את הפארק שלכם</div></div>
-   <div class="m in"><div class="bl"></div><div class="v">מיליון+</div><div class="k">מבקרים בפארקים שלנו עד היום</div></div>
+   <div class="m in"><div class="bl"></div><div class="v">2 מיליון+</div><div class="k">מבקרים בפארקים שלנו עד היום</div></div>
   </div>
  </div>
 </section>
@@ -540,7 +542,7 @@ function html(A, KAY_URL) {
   </div>
   <div class="in">
    <p class="chosen" id="chosen" hidden></p>
-   <form id="form" novalidate action="#" method="post">
+   <form id="form" novalidate action="#" method="post"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <label>שם מלא<input name="name" type="text" autocomplete="name" required></label>
     <label>רשות / ארגון<input name="org" type="text" autocomplete="organization" required></label>
     <label>טלפון<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
@@ -558,7 +560,7 @@ function html(A, KAY_URL) {
 </section>
 </main>
 <footer>
- <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></span></div>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
 </footer>
 <nav class="mbar" aria-label="פעולות מהירות"><a class="btn btn-red" href="#contact" data-jump>קבלו הצעה</a><a class="btn btn-wa wa" href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener">וואטסאפ</a></nav>`;
 }
@@ -591,7 +593,7 @@ function kayHtml(A, HOME_URL) {
      <a class="tel" href="tel:+${PHONE_INTL}">או התקשרו: <b class="ltr">050-266-8089</b></a>
     </div>
    </div>
-   <form id="form" novalidate action="#" method="post">
+   <form id="form" novalidate action="#" method="post"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <label>שם פרטי<input name="first" type="text" autocomplete="given-name" required></label>
     <label>שם משפחה<input name="last" type="text" autocomplete="family-name" required></label>
     <label>מספר טלפון לחזרה<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
@@ -608,7 +610,7 @@ function kayHtml(A, HOME_URL) {
  </section>
 </main>
 <footer>
- <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a></span></div>
+ <div class="wrap"><img src="${img('wipark-logo.webp')}" alt="WIPARK" width="900" height="345" loading="lazy"><span>WIPARK · <a href="tel:+${PHONE_INTL}" class="ltr">050-266-8089</a> · <a href="/negishut/">הצהרת נגישות</a></span></div>
 </footer>`;
 }
 
@@ -631,10 +633,10 @@ function setupKaytana(host) {
     const d = { first: f.first.value.trim(), last: f.last.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), camp: f.camp.value.trim(), count: f.count.value.trim(), details: f.details.value.trim() };
     const btn = $('#send'); btn.disabled = true;
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(LEAD_EMAIL), {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'הרשמת קייטנה מאתר WIPARK: ' + d.camp, _template: 'table', _captcha: 'false',
-          'שם פרטי': d.first, 'שם משפחה': d.last, 'טלפון': d.tel, 'אימייל': d.email || '-', 'שם הקייטנה': d.camp, 'כמות משתתפים מוערכת': d.count, 'פרטי הפנייה': d.details || '-', _replyto: d.email || undefined })
+        body: JSON.stringify({ access_key: W3F_KEY, botcheck: !!(f.botcheck && f.botcheck.checked), from_name: 'אתר WIPARK', subject: 'הרשמת קייטנה מאתר WIPARK: ' + d.camp,
+          'שם פרטי': d.first, 'שם משפחה': d.last, 'טלפון': d.tel, 'אימייל': d.email || '-', 'שם הקייטנה': d.camp, 'כמות משתתפים מוערכת': d.count, 'פרטי הפנייה': d.details || '-', replyto: d.email || undefined })
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
@@ -674,10 +676,10 @@ class WiparkScroll extends HTMLElement {
     const page = this.getAttribute('page') || 'home';
     this.A = A; this.root = root;
     if (page === 'kaytana') {
-      root.innerHTML = '<style>' + CSS + '</style>' + kayHtml(A, this.getAttribute('home-url') || '../');
+      root.innerHTML = '<style>' + CSS + '.bar,.hbar{padding-right:66px!important}' + '</style>' + kayHtml(A, this.getAttribute('home-url') || '../');
       setupKaytana(this);
     } else {
-      root.innerHTML = '<style>' + CSS + '</style>' + html(A, this.getAttribute('kaytana-url') || 'kaytana/');
+      root.innerHTML = '<style>' + CSS + '.bar,.hbar{padding-right:66px!important}' + '</style>' + html(A, this.getAttribute('kaytana-url') || 'kaytana/');
       this.setup();
     }
     requestAnimationFrame(() => this.classList.add('ready'));
@@ -855,12 +857,20 @@ class WiparkScroll extends HTMLElement {
 
     /* form: WhatsApp inside the click, email through FormSubmit; "קיבלנו" only on a confirmed send */
     const form = $('#form');
-    $('#note').textContent = LEAD_EMAIL ? 'הפרטים נשלחים אלינו במייל, ובמקביל נפתחת הודעת וואטסאפ מוכנה.' : 'הפרטים יגיעו אלינו בוואטסאפ: בלחיצה נפתחת הודעה מוכנה, ואתם שולחים.';
+    $('#note').textContent = LEAD_EMAIL ? 'הפרטים נשלחים אלינו במייל, ונחזור אליכם בהקדם.' : 'הפרטים יגיעו אלינו בוואטסאפ: בלחיצה נפתחת הודעה מוכנה, ואתם שולחים.';
+    const telOk = v => /^(?:\+?972|0)(?:[23489]|5\d|7\d)\d{7}$/.test(v.replace(/[\s\-().]/g, ''));
+    const mailOk = v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    let busy = false;
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
-      const f = form, err = $('#err');
+      if (busy) return;
+      const f = form, err = $('#err'), go = $('#waGo');
+      [...f.querySelectorAll('[aria-invalid]')].forEach(x => x.removeAttribute('aria-invalid'));
       const need = ['name', 'org', 'tel'].filter(n => !f[n].value.trim());
-      if (need.length) { err.textContent = 'כדי שנחזור אליכם, מלאו שם מלא, רשות או ארגון וטלפון.'; f[need[0]].focus(); return; }
+      const bad = (n, msg) => { f[n].setAttribute('aria-invalid', 'true'); err.textContent = msg; f[n].focus(); };
+      if (need.length) { need.forEach(n => f[n].setAttribute('aria-invalid', 'true')); err.textContent = 'כדי שנחזור אליכם, מלאו שם מלא, רשות או ארגון וטלפון.'; f[need[0]].focus(); return; }
+      if (!telOk(f.tel.value)) return bad('tel', 'מספר הטלפון לא נראה תקין. כתבו מספר ישראלי, למשל 050-1234567.');
+      if (!mailOk(f.email.value.trim())) return bad('email', 'כתובת האימייל לא נראית תקינה. אפשר גם להשאיר את השדה ריק.');
       err.textContent = '';
       const data = { name: f.name.value.trim(), org: f.org.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), when: f.when.value.trim(), area: f.area.value.trim() };
       const lines = ['היי, ראיתי אתכם בכנס ואשמח להצעה ותוכנית העמדה.', 'שם: ' + data.name, 'רשות/ארגון: ' + data.org, 'טלפון: ' + data.tel];
@@ -868,21 +878,22 @@ class WiparkScroll extends HTMLElement {
       if (data.when) lines.push('מועד: ' + data.when);
       if (data.area) lines.push('שטח: ' + data.area);
       const url = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(lines.join('\n'));
-      let win = null; try { win = window.open(url, '_blank', 'noopener'); } catch (x) {}
-      const go = $('#waGo'); go.href = url; go.hidden = false;
-      if (!LEAD_EMAIL) { if (!win) go.focus(); return; }
-      const btn = $('#send'); btn.disabled = true;
+      go.href = url;
+      /* no email address set: WhatsApp is the only channel */
+      if (!LEAD_EMAIL) { let win = null; try { win = window.open(url, '_blank', 'noopener'); } catch (x) {} go.hidden = false; if (!win) go.focus(); return; }
+      /* one inquiry only: the email goes first; WhatsApp is offered only if the email fails */
+      const btn = $('#send'), label = btn.textContent; busy = true; btn.disabled = true; btn.textContent = 'שולחים…'; go.hidden = true;
       try {
-        const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(LEAD_EMAIL), {
+        const r = await fetch('https://api.web3forms.com/submit', {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: 'פנייה חדשה מאתר WIPARK: ' + data.org, _template: 'table', _captcha: 'false',
-            'שם מלא': data.name, 'רשות / ארגון': data.org, 'טלפון': data.tel, 'אימייל': data.email || '-', 'מועד': data.when || '-', 'שטח': data.area || '-', _replyto: data.email || undefined })
+          body: JSON.stringify({ access_key: W3F_KEY, botcheck: !!(f.botcheck && f.botcheck.checked), from_name: 'אתר WIPARK', subject: 'פנייה חדשה מאתר WIPARK: ' + data.org,
+            'שם מלא': data.name, 'רשות / ארגון': data.org, 'טלפון': data.tel, 'אימייל': data.email || '-', 'מועד': data.when || '-', 'שטח': data.area || '-', replyto: data.email || undefined })
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
         $('#ok').hidden = false; f.reset();
-      } catch (x) { err.textContent = 'המייל לא נשלח. הפרטים מוכנים בוואטסאפ, או התקשרו: 050-266-8089.'; }
-      btn.disabled = false;
+      } catch (x) { err.textContent = 'המייל לא נשלח. אפשר לשלוח את אותם פרטים בוואטסאפ, או להתקשר: 050-266-8089.'; go.hidden = false; go.focus(); }
+      busy = false; btn.disabled = false; btn.textContent = label;
     });
 
     draw();
