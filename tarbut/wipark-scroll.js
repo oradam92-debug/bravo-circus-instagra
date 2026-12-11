@@ -250,6 +250,7 @@ label{display:flex;flex-direction:column;gap:7px;font-size:15.5px;font-weight:70
 label em{font-style:normal;font-weight:400;color:var(--mute)}
 input{height:54px;border:2px solid #D5DBEA;border-radius:12px;padding:0 14px;font:500 17px var(--ft);color:var(--navy);background:#fff;width:100%}
 input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+input[aria-invalid="true"]{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(222,14,44,.25)}
 form .btn{grid-column:1/-1;min-height:62px;font-size:20px;margin-top:6px}
 .full{grid-column:1/-1}
 .err{grid-column:1/-1;color:var(--red-2);font-weight:700;font-size:15px}
@@ -856,12 +857,20 @@ class WiparkScroll extends HTMLElement {
 
     /* form: WhatsApp inside the click, email through FormSubmit; "קיבלנו" only on a confirmed send */
     const form = $('#form');
-    $('#note').textContent = LEAD_EMAIL ? 'הפרטים נשלחים אלינו במייל, ובמקביל נפתחת הודעת וואטסאפ מוכנה.' : 'הפרטים יגיעו אלינו בוואטסאפ: בלחיצה נפתחת הודעה מוכנה, ואתם שולחים.';
+    $('#note').textContent = LEAD_EMAIL ? 'הפרטים נשלחים אלינו במייל, ונחזור אליכם בהקדם.' : 'הפרטים יגיעו אלינו בוואטסאפ: בלחיצה נפתחת הודעה מוכנה, ואתם שולחים.';
+    const telOk = v => /^(?:\+?972|0)(?:[23489]|5\d|7\d)\d{7}$/.test(v.replace(/[\s\-().]/g, ''));
+    const mailOk = v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    let busy = false;
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
-      const f = form, err = $('#err');
+      if (busy) return;
+      const f = form, err = $('#err'), go = $('#waGo');
+      [...f.querySelectorAll('[aria-invalid]')].forEach(x => x.removeAttribute('aria-invalid'));
       const need = ['name', 'org', 'tel'].filter(n => !f[n].value.trim());
-      if (need.length) { err.textContent = 'כדי שנחזור אליכם, מלאו שם מלא, רשות או ארגון וטלפון.'; f[need[0]].focus(); return; }
+      const bad = (n, msg) => { f[n].setAttribute('aria-invalid', 'true'); err.textContent = msg; f[n].focus(); };
+      if (need.length) { need.forEach(n => f[n].setAttribute('aria-invalid', 'true')); err.textContent = 'כדי שנחזור אליכם, מלאו שם מלא, רשות או ארגון וטלפון.'; f[need[0]].focus(); return; }
+      if (!telOk(f.tel.value)) return bad('tel', 'מספר הטלפון לא נראה תקין. כתבו מספר ישראלי, למשל 050-1234567.');
+      if (!mailOk(f.email.value.trim())) return bad('email', 'כתובת האימייל לא נראית תקינה. אפשר גם להשאיר את השדה ריק.');
       err.textContent = '';
       const data = { name: f.name.value.trim(), org: f.org.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), when: f.when.value.trim(), area: f.area.value.trim() };
       const lines = ['היי, ראיתי אתכם בכנס ואשמח להצעה ותוכנית העמדה.', 'שם: ' + data.name, 'רשות/ארגון: ' + data.org, 'טלפון: ' + data.tel];
@@ -869,10 +878,11 @@ class WiparkScroll extends HTMLElement {
       if (data.when) lines.push('מועד: ' + data.when);
       if (data.area) lines.push('שטח: ' + data.area);
       const url = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(lines.join('\n'));
-      let win = null; try { win = window.open(url, '_blank', 'noopener'); } catch (x) {}
-      const go = $('#waGo'); go.href = url; go.hidden = false;
-      if (!LEAD_EMAIL) { if (!win) go.focus(); return; }
-      const btn = $('#send'); btn.disabled = true;
+      go.href = url;
+      /* no email address set: WhatsApp is the only channel */
+      if (!LEAD_EMAIL) { let win = null; try { win = window.open(url, '_blank', 'noopener'); } catch (x) {} go.hidden = false; if (!win) go.focus(); return; }
+      /* one inquiry only: the email goes first; WhatsApp is offered only if the email fails */
+      const btn = $('#send'), label = btn.textContent; busy = true; btn.disabled = true; btn.textContent = 'שולחים…'; go.hidden = true;
       try {
         const r = await fetch('https://api.web3forms.com/submit', {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -882,8 +892,8 @@ class WiparkScroll extends HTMLElement {
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
         $('#ok').hidden = false; f.reset();
-      } catch (x) { err.textContent = 'המייל לא נשלח. הפרטים מוכנים בוואטסאפ, או התקשרו: 050-266-8089.'; }
-      btn.disabled = false;
+      } catch (x) { err.textContent = 'המייל לא נשלח. אפשר לשלוח את אותם פרטים בוואטסאפ, או להתקשר: 050-266-8089.'; go.hidden = false; go.focus(); }
+      busy = false; btn.disabled = false; btn.textContent = label;
     });
 
     draw();

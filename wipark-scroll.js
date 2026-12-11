@@ -670,12 +670,13 @@ const W_LAYOUT = {
 };
 const SALE_VIDEO = 'assets/home/sale-16x9.mp4', SALE_POSTER = 'assets/home/sale-16x9.jpg';
 const HOME_WA = 'היי WIPARK, אשמח לשמוע על הפארק הבא';
+const HOME_NTF = 'היי WIPARK, אשמח לעדכון כשמכירת הכרטיסים לפארק הבא נפתחת';
 const HCSS = LOGO_CSS + `
 .hm{background:var(--deep);color:#fff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hm :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hm .btn.off{opacity:1;cursor:default;pointer-events:none;background:rgba(236,19,50,.16);color:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:none}
 .hm .btn.off i{background:#fff;color:var(--navy);font-weight:800}
-.hm .btn-wa svg{width:22px;height:22px;flex:none}
+.hm .btn-wa svg,.hm .btn-ntf svg{width:22px;height:22px;flex:none}
 /* bar: small logo (after the big one is gone) + tickets */
 .hbar{position:fixed;top:0;inset-inline:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,40px);background:linear-gradient(rgba(7,11,34,.6),rgba(7,11,34,0));transition:background-color .3s}
 .hbar.solid{background:rgba(7,11,34,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -793,14 +794,37 @@ const HCSS = LOGO_CSS + `
   .hvid.on .hv-sale{top:50px;height:calc(100% - 50px)}
   .hfoot{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 }
+/* numbers */
+.hstats{background:var(--red);color:#fff;padding:clamp(56px,9vh,96px) 0;overflow:hidden}
+.hs-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.hs-item{display:flex;flex-direction:column;gap:8px;border-inline-start:3px solid rgba(255,255,255,.45);padding-inline-start:18px}
+.hs-item b{font:700 clamp(58px,6vw,104px)/.9 var(--fd);letter-spacing:.01em}
+.hs-item span{font:700 clamp(15px,1.25vw,19px)/1.35 var(--ft);color:rgba(255,255,255,.92)}
+/* motion: things arrive as you scroll */
+.rv{opacity:0;transform:translateY(46px);transition:opacity .7s ease-out,transform .9s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+.hv-grid li.rv img{transform:scale(1.18);transition:transform 1.8s cubic-bezier(.2,.8,.3,1)}.hv-grid li.rv.in img{transform:none}
+@media (max-width:820px){
+  .hwhat{padding:64px 0 52px}
+  .hr-grid{display:block}
+  .hr-card{display:block;position:sticky;top:calc(72px + var(--i,0) * 18px);margin:0 0 22px;border-radius:26px;transform-origin:50% 0;box-shadow:0 -8px 40px rgba(16,26,68,.2);will-change:transform}
+  .hr-card img{aspect-ratio:4/3;height:auto}
+  .hr-card figcaption{padding:18px 20px 24px;gap:8px}.hr-card b{font-size:30px}.hr-card span{font-size:16px}
+  .hrides{padding-bottom:70px}
+  .hs-grid{grid-template-columns:1fr 1fr;gap:34px 18px}
+  .hs-item b{font-size:64px}
+  .hven{padding:80px 0}
+}
 @media (max-height:500px) and (min-aspect-ratio:1/1){.h-cap{gap:6px}.h-cap::before{inset:-10px 15% -14px}.h-soon{padding:5px 14px}.h-watch{padding:6px}}
 @media (prefers-reduced-motion:reduce){
   .h-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:1}
   .hb-track{animation:none}.hb-strip{transform:none;width:auto;margin:0}
+  .hr-card{position:static}
   .hbar,.hbar .lg,.hmb,.hv-circle{transition:none}
 }
 `;
 const ICON = {
+  bell: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
   ig: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
   fb: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.6 22v-8.1h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.5 1.6-1.5h1.7V4.3a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V22z"/></svg>',
@@ -811,6 +835,12 @@ const ICON = {
 
 /* English home: same page, translated strings, left-to-right */
 const HOME_EN = [
+  ['עדכנו אותי כשהמכירה נפתחת', 'Tell me when tickets go on sale'],
+  ['<h2 class="sr" id="hS">WIPARK במספרים</h2>','<h2 class="sr" id="hS">WIPARK in numbers</h2>'],
+  ['<span>מבקרים ביום הראשון בפארק אוחיון</span>','<span>visitors on day one at Ohayon Park</span>'],
+  ['<span>מ״ר בפארק הגדול שלנו</span>','<span>m² in our biggest park</span>'],
+  ['<span>מתקני ענק</span></li>','<span>giant rides</span></li>'],
+  ['<span>מטרים: גובה קיר הטיפוס</span>','<span>meters: the climbing wall</span>'],
   ['<span>מה מחכה</span><em>לכם בפארק.</em>', '<span>What\'s waiting</span><em>for you.</em>'],
   ['<b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span>', '<b>Giant rides</b><span>More than <span class="ltr">20</span> giant rides: obstacle courses, slides and ninja.</span>'],
   ['<b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span>', '<b>A <span class="ltr">7</span>-metre climbing wall</b><span>For big kids who want to see the whole park from the top.</span>'],
@@ -844,6 +874,7 @@ const HOME_EN = [
   ['פעולות מהירות', 'Quick actions'],
   ['באינסטגרם', 'on Instagram'], ['בפייסבוק', 'on Facebook'], ['בטיקטוק', 'on TikTok'],
   ['כרטיסים', 'Tickets'], ['בקרוב', 'Soon'], ['מאז ', 'Since '],
+  [encodeURIComponent('היי WIPARK, אשמח לעדכון כשמכירת הכרטיסים לפארק הבא נפתחת'), encodeURIComponent('Hi WIPARK, please let me know when tickets for the next park go on sale')],
   [encodeURIComponent('היי WIPARK, אשמח לשמוע על הפארק הבא'), encodeURIComponent('Hi WIPARK, I would love to hear about the next park')],
   ['כבר <span class="ltr">14</span> שנים', '<span class="ltr">14</span> years'],
   ['כבר 14 שנים', '14 years'],
@@ -856,6 +887,8 @@ function homeHtml(A, U, TIX) {
   const logo = A + 'assets/web/wipark-logo.webp', H = A + 'assets/home/';
   const wa = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(HOME_WA);
   const WA = `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${ICON.wa}דברו איתנו בוואטסאפ</a>`;
+  const ntf = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(HOME_NTF);
+  const FIN = TICKETS_URL ? TIX('btn-red', 'כרטיסים') : `<a class="btn btn-red btn-ntf" href="${ntf}" target="_blank" rel="noopener">${ICON.bell}עדכנו אותי כשהמכירה נפתחת</a>`;
   const band = '<div class="hb-run"><span>כבר <span class="ltr">14</span> שנים</span><i></i><span>מעל 2 מיליון מבקרים</span><i></i><span>בכל חג פארק במקום אחר בארץ</span><i></i></div>';
   return `<div class="hm" id="top">
 <header class="hbar" id="hbar">
@@ -892,10 +925,21 @@ function homeHtml(A, U, TIX) {
  <div class="wrap">
   <h2 class="d" id="hR"><span>מה מחכה</span><em>לכם בפארק.</em></h2>
   <div class="hr-grid">
-   <figure class="hr-card"><img src="${A}assets/web/meah-meter-ninja-drone.jpg" alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span></figcaption></figure>
-   <figure class="hr-card"><img src="${A}assets/web/climbing-wall.jpg" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
-   <figure class="hr-card tod"><img src="${A}assets/web/lego-toddlers-drone.jpg" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span></figcaption></figure>
+   <figure class="hr-card" style="--i:0"><img src="${A}assets/web/meah-meter-ninja-drone.jpg" alt="מסלול נינג׳ה מתנפח ענק של WIPARK, אדום ושחור, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתקני ענק</b><span>יותר מ־<span class="ltr">20</span> מתקני ענק: מסלולי מכשולים, מגלשות ונינג׳ה.</span></figcaption></figure>
+   <figure class="hr-card" style="--i:1"><img src="${A}assets/web/climbing-wall.jpg" alt="קיר טיפוס מתנפח של WIPARK" width="1280" height="720" loading="lazy" decoding="async"><figcaption><b>קיר טיפוס בגובה <span class="ltr">7</span> מטרים</b><span>לגדולים שרוצים לראות את כל הפארק מלמעלה.</span></figcaption></figure>
+   <figure class="hr-card tod" style="--i:2"><img src="${A}assets/web/lego-toddlers-drone.jpg" alt="מתחם הקטנטנים של WIPARK עם זירת לגו וג׳ימבורי, מלמעלה" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b>מתחם לקטנטנים</b><span>מתחם משלהם, עם זירת לגו וג׳ימבורי.</span></figcaption></figure>
   </div>
+ </div>
+</section>
+<section class="hstats" aria-labelledby="hS">
+ <div class="wrap">
+  <h2 class="sr" id="hS">WIPARK במספרים</h2>
+  <ul class="hs-grid">
+   <li class="hs-item"><b class="ltr" data-n="4600">4,600</b><span>מבקרים ביום הראשון בפארק אוחיון</span></li>
+   <li class="hs-item"><b class="ltr" data-n="5000">5,000</b><span>מ״ר בפארק הגדול שלנו</span></li>
+   <li class="hs-item"><b class="ltr" data-n="20" data-s="+">20+</b><span>מתקני ענק</span></li>
+   <li class="hs-item"><b class="ltr" data-n="7">7</b><span>מטרים: גובה קיר הטיפוס</span></li>
+  </ul>
  </div>
 </section>
 <section class="hven" aria-labelledby="hV">
@@ -923,7 +967,7 @@ function homeHtml(A, U, TIX) {
  <div class="wrap">
   <span class="wp-logo hf-logo"><img id="hfLogo" src="${logo}" alt="WIPARK – פארק האקסטרים הגדול בישראל" width="900" height="345" loading="lazy"></span>
   <h2 class="d" id="hF"><span>הפארק הבא</span><em>בדרך.</em></h2>
-  <div class="hf-acts" id="hfActs">${TIX('btn-red', 'כרטיסים')}${WA}</div>
+  <div class="hf-acts" id="hfActs">${FIN}${WA}</div>
  </div>
 </section>
 </main>
@@ -957,8 +1001,8 @@ function setupHome(host) {
   let hmode = '';
   const pickHero = () => {
     const m = innerWidth / innerHeight < .9 ? '9x16' : '16x9'; if (m === hmode) return; hmode = m;
-    const bg = $('#hhBg'); bg.poster = HB + 'hero-' + m + '.jpg';
-    if (!RM) { bg.src = HB + 'hero-' + m + '.mp4'; bg.play().catch(() => {}); }
+    const bg = $('#hhBg'), base = m === '9x16' ? HB + 'safe-9x16' : HB + 'hero-' + m; bg.poster = base + '.jpg';
+    if (!RM) { bg.src = base + '.mp4'; bg.play().catch(() => {}); }
 
   };
   const place = () => {};
@@ -981,8 +1025,8 @@ function setupHome(host) {
   let vmode = '', near = false, saleOn = false, inView = false;
   const pickLoop = () => {
     const m = vert() ? '9x16' : '16x9'; if (m === vmode) return; vmode = m;
-    loop.poster = HB + 'hero-' + m + '.jpg';
-    if (!RM) { loop.src = HB + 'hero-' + m + '.mp4'; if (inView && !saleOn) loop.play().catch(() => {}); }
+    loop.poster = HB + 'safe-16x9.jpg';
+    if (!RM) { loop.src = HB + 'safe-16x9.mp4'; if (inView && !saleOn) loop.play().catch(() => {}); }
   };
   const ioNear = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && !near) { near = true; pickLoop(); } }, { rootMargin: '120% 0px' });
   ioNear.observe(vs);
@@ -1015,8 +1059,44 @@ function setupHome(host) {
   const ioActs = new IntersectionObserver(es => { finOn = es[es.length - 1].isIntersecting; render(); }, { threshold: 0 });
   ioActs.observe($('#hfActs'));
 
+  /* things arrive as you scroll; the numbers count up */
+  const mob = matchMedia('(max-width:820px)');
+  const cards = [...R.querySelectorAll('.hr-card')];
+  if (!RM && 'IntersectionObserver' in window) {
+    const rvs = [...R.querySelectorAll('.hrides h2,.hven h2,.hv-sub,.hv-grid li,.hs-item,.hfin h2,.hf-acts')];
+    if (!mob.matches) rvs.push(...cards);
+    R.querySelectorAll('.hv-grid li').forEach((li, i) => { li.style.transitionDelay = (i % 2) * 90 + 'ms'; });
+    R.querySelectorAll('.hs-item').forEach((li, i) => { li.style.transitionDelay = (i % (mob.matches ? 2 : 4)) * 110 + 'ms'; });
+    cards.forEach((c, i) => { if (!mob.matches) c.style.transitionDelay = i * 110 + 'ms'; });
+    rvs.forEach(el => el.classList.add('rv'));
+    const count = b => {
+      const n = +b.dataset.n, suf = b.dataset.s || '', t0 = performance.now(), d = n > 100 ? 1400 : 900;
+      const f = t => { const k = ease((t - t0) / d), v = Math.round(n * k); b.textContent = v.toLocaleString('en-US') + (k >= 1 ? suf : ''); if (k < 1) requestAnimationFrame(f); };
+      b.textContent = '0'; requestAnimationFrame(f);
+    };
+    const ioRv = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; ioRv.unobserve(e.target); e.target.classList.add('in');
+      const b = e.target.querySelector && e.target.querySelector('b[data-n]'); if (b) count(b);
+    }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+    rvs.forEach(el => ioRv.observe(el)); offs.push(() => ioRv.disconnect());
+  }
+  /* the venue photos load early, so fast scrolling never shows empty cards */
+  const eager = () => R.querySelectorAll('.hv-grid img,.hr-card img').forEach(i => { i.loading = 'eager'; });
+  if (document.readyState === 'complete') setTimeout(eager, 600); else on(window, 'load', () => setTimeout(eager, 600));
+  /* phone: the ride cards stack as you scroll; the one underneath steps back */
+  const stack = () => {
+    if (RM || !mob.matches) { cards.forEach(c => { c.style.transform = ''; c.style.filter = ''; }); return; }
+    for (let i = 0; i < cards.length - 1; i++) {
+      const a = cards[i].getBoundingClientRect(), b = cards[i + 1].getBoundingClientRect();
+      const k = clamp(1 - (b.top - a.top) / a.height, 0, 1);
+      cards[i].style.transform = k ? 'scale(' + (1 - .07 * k).toFixed(3) + ')' : '';
+      cards[i].style.filter = k ? 'brightness(' + (1 - .3 * k).toFixed(3) + ')' : '';
+    }
+  };
+
   let winIn = false;
   const render = () => {
+    stack();
     const a = RM ? 0 : prog(hero);
     if (!RM) {
       const e = ease(seg(a, 0, .5));
