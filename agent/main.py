@@ -264,9 +264,15 @@ def cmd_reply(cfg: Config, _args) -> None:
         except Exception as e:  # tour file problems must never block the message
             log.warning("sales_text tour: %s", e)
         shows = ("\n\nהמופעים הקרובים:\n" + "\n".join(lines[:5])) if lines else ""
+        tlv = ""
+        if now(cfg).date() <= dt.date(2026, 12, 12):  # Israel 11.12: last show TLV 12.12 10:00 + benefits page
+            tlv = ("\n\n🎟️ כרטיסים אחרונים לשבת 12.12 ב-10:00, תל אביב:\n"
+                   "https://tickets.kupat.co.il/booking/features/3013?display=list&prsntId=56593\n"
+                   "💡 לפני שמזמינים – בדקו אם יש לכם הטבה דרך האשראי או מועדון העובדים:\n"
+                   "https://www.circusbravo.co.il/hatavot")
         return ("היי! תודה שהגבתם לקרקס החלומות 🎪✨\n"
                 "רצינו לשלוח לכם ישר את הקישור לכל המועדים והכרטיסים:\n"
-                "https://www.kupat.co.il/bravo_circus" + shows +
+                "https://www.kupat.co.il/bravo_circus" + tlv + shows +
                 "\n\nיש שאלה? פשוט עונים כאן ונשמח לעזור 💛\n(הודעה אוטומטית מצוות הקרקס)")
 
     def sales_dm(user_key: str, user: str, platform: str, send) -> None:
