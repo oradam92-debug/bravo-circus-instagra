@@ -465,11 +465,11 @@ function html(A, page, U) {
   <h2 class="d in" id="hVen">איפה כבר היינו</h2>
   <p class="lede in">שני מודלים, אותו פארק: בשיתוף עם העירייה בפארק העירוני, או כאירוע בהיכל עם מכירת כרטיסים פתוחה לקהל.</p>
   <div class="vgrid">
-   <figure class="vn v1 in"><img src="${img('venue-tlv-heichal-shlomo.jpg')}" alt="פארק WIPARK בהיכל קבוצת שלמה בתל אביב" loading="lazy"><figcaption><i class="vt tk">מכירת כרטיסים פתוחה</i>תל אביב, היכל קבוצת שלמה<small>מקורה וממוזג</small></figcaption></figure>
-   <figure class="vn v2 in"><img src="${img('venue-rishon-beit-maccabi-crop.jpg')}" alt="פארק WIPARK בהיכל בית מכבי בראשון לציון" loading="lazy"><figcaption><i class="vt tk">מכירת כרטיסים פתוחה</i>ראשון לציון, היכל בית מכבי<small>כ־<span class="ltr">1,500</span> מ״ר, כולל זירת לגו וג׳ימבורי</small></figcaption></figure>
+   <figure class="vn v1 in"><img src="${img('venue-tlv-heichal-shlomo.jpg')}" alt="פארק WIPARK בהיכל קבוצת שלמה בתל אביב" loading="lazy"><figcaption>תל אביב, היכל קבוצת שלמה<small>מקורה וממוזג</small></figcaption></figure>
+   <figure class="vn v2 in"><img src="${img('venue-rishon-beit-maccabi-crop.jpg')}" alt="פארק WIPARK בהיכל בית מכבי בראשון לציון" loading="lazy"><figcaption>ראשון לציון, היכל בית מכבי<small>כ־<span class="ltr">1,500</span> מ״ר, כולל זירת לגו וג׳ימבורי</small></figcaption></figure>
    <figure class="vn v3 in"><img src="${img('venue-ramat-gan-stadium.jpg')}" alt="מסלול הנינג׳ה של WIPARK באצטדיון רמת גן" loading="lazy"><figcaption>אצטדיון רמת גן<small>מסלול הנינג׳ה לאורך מסלול הריצה</small></figcaption></figure>
-   <figure class="vn v4 in"><img src="${img('venue-tlv-hangar-11.jpg')}" alt="פארק WIPARK בהאנגר 11 בנמל תל אביב" loading="lazy"><figcaption><i class="vt tk">מכירת כרטיסים פתוחה</i>תל אביב, האנגר 11<small>פארק מקורה בלב הנמל</small></figcaption></figure>
-   <figure class="vn v5 in"><img src="${img('venue-holon-toto.jpg')}" alt="פארק WIPARK בהיכל הטוטו בחולון" loading="lazy"><figcaption><i class="vt tk">מכירת כרטיסים פתוחה</i>חולון, היכל הטוטו<small>פארק מקורה על מגרש ההיכל</small></figcaption></figure>
+   <figure class="vn v4 in"><img src="${img('venue-tlv-hangar-11.jpg')}" alt="פארק WIPARK בהאנגר 11 בנמל תל אביב" loading="lazy"><figcaption>תל אביב, האנגר 11<small>פארק מקורה בלב הנמל</small></figcaption></figure>
+   <figure class="vn v5 in"><img src="${img('venue-holon-toto.jpg')}" alt="פארק WIPARK בהיכל הטוטו בחולון" loading="lazy"><figcaption>חולון, היכל הטוטו<small>פארק מקורה על מגרש ההיכל</small></figcaption></figure>
    <figure class="vn v6 in"><img src="${img('venue-eilat-terminal-park.jpg')}" alt="פארק WIPARK בטרמינל פארק באילת, מול הים" loading="lazy" style="object-position:50% 72%"><figcaption><i class="vt mu">בשיתוף עיריית אילת</i>אילת, טרמינל פארק<small>פארק אקסטרים מול הים</small></figcaption></figure>
    <figure class="vn v7 in"><img src="${img('hero-ohayon-park.jpg')}" alt="פארק WIPARK בפארק אוחיון בפתח תקווה" loading="lazy" style="object-position:50% 70%"><figcaption><i class="vt mu">בשיתוף עיריית פתח תקווה</i>פתח תקווה, פארק אוחיון<small>כ־<span class="ltr">5,000</span> מ״ר בפארק העירוני</small></figcaption></figure>
   </div>
