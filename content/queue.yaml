@@ -2207,3 +2207,35 @@ posts:
   story_id: '18119678093163488'
   status: published
   published_at: 2026-12-12T08:32+02:00
+- date: '2026-12-13'
+  time: '13:00'
+  media:
+  - incoming/2026-12-12_hidden-word-2-toda.mp4
+  caption: 'עוד מילה מוסתרת 👀 ארבע אותיות, ארבעה רגעים אמיתיים מהמופע. מה המילה? כתבו בתגובות 👇 (רמז: זה מה שיש לנו להגיד לכם אחרי 15 ימים של קרקס)
+
+    צילום אמיתי מהמופע, בלי AI
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה #מופעלילדים #קרקס'
+  idea: 'רילס "מצאו את המילה #2 – תודה" (ישיבת בוקר 12.12, QA 8.4, MD5 24599789, C47). המשך לפורמט שהביא 18 תגובות'
+  approved: false
+  hold: ממתין לאישור ישראל
+  ai_generated: false
+- date: '2026-12-13'
+  time: '19:30'
+  media:
+  - incoming/2026-12-12_carousel-toda/01.jpg
+  - incoming/2026-12-12_carousel-toda/02.jpg
+  - incoming/2026-12-12_carousel-toda/03.jpg
+  - incoming/2026-12-12_carousel-toda/04.jpg
+  - incoming/2026-12-12_carousel-toda/05.jpg
+  - incoming/2026-12-12_carousel-toda/06.jpg
+  - incoming/2026-12-12_carousel-toda/07.jpg
+  caption: '15 ימים של חלום – והכול בזכותכם 💛 תודה לכל המשפחות שבאו לקרקס החלומות בחנוכה. איזה רגע הכי זכרתם? כתבו מספר מ-1 עד 6 👇
+
+    צילום: Alena Circus Photo
+
+    #קרקסבראבו #קרקסהחלומות #חנוכה2026 #מופעלילדים'
+  idea: 'קרוסלת תודה "15 ימים של חלום" – 7 שקפים, צילומי אלנה (ישיבת בוקר 12.12, QA 8.6)'
+  approved: false
+  hold: ממתין לאישור ישראל
+  ai_generated: false

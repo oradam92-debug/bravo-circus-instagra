@@ -1560,3 +1560,21 @@ posts:
   buffer_id: 6b1bdac294a7ff696d7282e1
   status: scheduled
   scheduled_for: 2026-12-12 18:00
+- id: tt-hidden-word-2-toda
+  date: '2026-12-13'
+  time: '13:30'
+  media: incoming/2026-12-12_hidden-word-2-toda.mp4
+  caption: 'עוד מילה מוסתרת 👀 4 אותיות, 4 רגעים אמיתיים מהמופע. מה המילה? 👇 #קרקס #חנוכה #קרקסהחלומות #קרקסבראבו #חנוכה2026'
+  ai: false
+  approved: false
+  hold: ממתין לאישור ישראל
+  note: 'ישיבת בוקר 12.12. 7.2 ש׳, C47 מקורי, QA 8.4 (MD5 24599789). תשובה מוכנה: "בדיוק – תודה! 💛"'
+- id: tt-aura-color
+  date: '2026-12-13'
+  time: '18:00'
+  media: incoming/2026-12-12_tt-aura-color.mp4
+  caption: '6 אמנים בשחור-לבן… ואז הצבע חוזר 🔥 צילום אמיתי מהמופע, בלי AI. מה עדיף – 🖤 או 🌈? 👇 #קרקס #קרקסהחלומות #קרקסבראבו #אאורה'
+  ai: false
+  approved: false
+  hold: ממתין לאישור ישראל
+  note: 'סבב 2 12.12 (טרנד Aura Flex). 7.28 ש׳, C46 מקורי, QA 8.4 (MD5 ea9415f0). תשובה מוכנה: "אנחנו? 🌈 תמיד"'
