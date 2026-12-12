@@ -1,4 +1,4 @@
-# סטורי תודה – סיום סבב חנוכה 12.12 (בקשת ישראל 15:14). צילום אמיתי מה-recap, בלי מוזיקה (כלל: לא חוזרים על מוזיקה).
+# סטורי תודה – סיום סבב חנוכה 12.12 (בקשת ישראל 15:14). צילום אמיתי מה-recap. מוזיקה: C48 (studio/sound/src/c48.py) נוספה אחרי הבילד.
 import subprocess, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R = os.path.dirname(os.path.abspath(__file__)) + "/../../.."
@@ -28,7 +28,7 @@ def card(lines, path, y0, size=112, tags=False):
     sh = Image.new("RGBA", (W, H)); sh.putalpha(lay.getchannel("A").point(lambda v: int(v * .5))); sh = sh.filter(ImageFilter.GaussianBlur(10)); sh.alpha_composite(lay); sh.save(path)
 cards = [([("תודה לכל מי", GOLD), ("שהגיע!", GOLD)], 0.0, 2.7, 300, False),
          ([("סבב החנוכה של", WHITE), ("קרקס החלומות", GOLD), ("הסתיים", WHITE)], 2.7, 5.8, 280, False),
-         ([("נתראה", GOLD), ("בהופעה הבאה!", GOLD)], 5.8, dur, 300, True)]
+         ([("נתראה", GOLD), ("בהופעה הבאה!", GOLD)], 5.8, dur, 300, False)]  # ישראל 15:22: תיוג בלתי נראה – רק user_tags]
 ins, fc, last = ["-i", f"{T}/seq.mp4"], [], "[0:v]"
 for k, (ln, a, b, y0, tg) in enumerate(cards):
     p = f"{T}/c{k}.png"; card(ln, p, y0, tags=tg); ins += ["-loop", "1", "-t", f"{b - a:.2f}", "-i", p]
