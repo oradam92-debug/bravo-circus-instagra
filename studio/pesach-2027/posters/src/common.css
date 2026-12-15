@@ -1,0 +1,19 @@
+@font-face{font-family:Suez;src:url(suez-one-hebrew-400-normal.woff2);unicode-range:U+0590-05FF}
+@font-face{font-family:Suez;src:url(suez-one-latin-400-normal.woff2)}
+@font-face{font-family:Frank;font-weight:700;src:url(frank-ruhl-libre-hebrew-700-normal.woff2);unicode-range:U+0590-05FF}
+@font-face{font-family:Frank;font-weight:700;src:url(frank-ruhl-libre-latin-700-normal.woff2)}
+@font-face{font-family:Rub;font-weight:700;src:url(rubik-hebrew-700-normal.woff2);unicode-range:U+0590-05FF}
+@font-face{font-family:Rub;font-weight:700;src:url(rubik-latin-700-normal.woff2)}
+@font-face{font-family:Rub;font-weight:400;src:url(rubik-hebrew-400-normal.woff2);unicode-range:U+0590-05FF}
+@font-face{font-family:Rub;font-weight:400;src:url(rubik-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#000}
+.poster{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Rub,sans-serif;direction:rtl}
+.presents{font:700 30px Rub;letter-spacing:.06em;color:#f6d98f}
+.title{font-family:Suez;line-height:.92;background:linear-gradient(180deg,#fff6d2 0%,#f7d27a 38%,#d99a34 62%,#fbe3a0 78%,#b9772a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #5a2e08) drop-shadow(0 14px 30px rgba(0,0,0,.55))}
+.tag{font:700 42px Frank;color:#fff4dc;text-shadow:0 3px 18px rgba(0,0,0,.7)}
+.date{font-family:Suez;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.where{font:700 34px Rub;color:#fff;letter-spacing:.02em}
+.cta{font:700 28px Rub;color:#fff}
+.ticket{display:inline-flex;align-items:center}
+.credit{position:absolute;font:400 15px Rub;color:rgba(255,255,255,.55);direction:ltr}
