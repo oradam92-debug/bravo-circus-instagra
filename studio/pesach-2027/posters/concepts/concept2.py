@@ -51,23 +51,26 @@ rope = np.zeros(aer.shape[:2], bool); rope[:int(t0 + 0.38*(ys.max()-t0))] = True
 aer[..., :3] = np.where(rope[..., None], aer[..., :3]*np.array([1.12, 0.98, 0.72], np.float32), aer[..., :3])
 aer[..., :3] *= np.array([1.06, 1.0, 0.9], np.float32)                                    # into the gold light
 girl = rgba(L + 'girl-shira-rembg.png')
-G = bg(N + 'gate1.png')
-m = np.zeros((H, W), np.uint8); cv2.ellipse(m, (W//2, int(H*0.865)), (70, 190), 0, 0, 360, 255, -1)
-dark = (cv2.cvtColor(np.clip(G, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY) < 120).astype(np.uint8)*255
-m = cv2.dilate(m & dark, np.ones((15, 15), np.uint8))
-G = cv2.inpaint(np.clip(G, 0, 255).astype(np.uint8), m, 15, cv2.INPAINT_TELEA).astype(np.float32)
+BGF = os.environ.get('BG', 'gate1.png')
+G = bg(N + BGF)
+if BGF == 'gate1.png':        # the first gate render had Kling's own child on the path: remove it
+    m = np.zeros((H, W), np.uint8); cv2.ellipse(m, (W//2, int(H*0.865)), (70, 190), 0, 0, 360, 255, -1)
+    dark = (cv2.cvtColor(np.clip(G, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY) < 120).astype(np.uint8)*255
+    m = cv2.dilate(m & dark, np.ones((15, 15), np.uint8))
+    G = cv2.inpaint(np.clip(G, 0, 255).astype(np.uint8), m, 15, cv2.INPAINT_TELEA).astype(np.float32)
 # happier: lift the dark side columns and warm the floor
 xx = np.abs(np.arange(W) - W/2)/(W/2); side = np.clip((xx - 0.55)/0.45, 0, 1)[None, :, None]
 G = G*(1 + 0.18*side) + side*np.array([18, 10, 4], np.float32)
 fl = np.clip((np.arange(H) - 1750)/600, 0, 1)[:, None, None]
 G = G*(1 + 0.12*fl*np.array([1.0, 0.85, 0.6], np.float32))
 # aerialist: twice as big, centred in the arch, glowing ball
-AH, AT, ACX = 1020, 470, 700
-G = glow(G, ACX, AT + AH*0.55, 300, (255, 214, 150), 0.20)
-G, ab = place(G, aer, ACX, AT, AH)
-tA = trim(aer); sA = AH/tA.shape[0]
-bx, by = ab[0] + 0.90*tA.shape[1]*sA, ab[1] + 0.67*AH
-G = glow(G, bx, by, 22, (255, 250, 230), 0.9); G = glow(G, bx, by, 70, (255, 214, 150), 0.45); G = glow(G, bx, by, 160, (255, 200, 120), 0.15)
+if not os.environ.get('NO_AER'):     # (with the silks render, the artist is already in the Kling image)
+    AH, AT, ACX = 1020, 470, 700
+    G = glow(G, ACX, AT + AH*0.55, 300, (255, 214, 150), 0.20)
+    G, ab = place(G, aer, ACX, AT, AH)
+    tA = trim(aer); sA = AH/tA.shape[0]
+    bx, by = ab[0] + 0.90*tA.shape[1]*sA, ab[1] + 0.67*AH
+    G = glow(G, bx, by, 22, (255, 250, 230), 0.9); G = glow(G, bx, by, 70, (255, 214, 150), 0.45); G = glow(G, bx, by, 160, (255, 200, 120), 0.15)
 # girl: smaller and younger-reading, crisp silhouette, contact + long shadow, back-light halo
 sil = girl.copy()
 a = cv2.GaussianBlur(sil[..., 3], (0, 0), 2.2)/255; a = np.clip((a - 0.45)*4, 0, 1)
@@ -94,4 +97,4 @@ for _ in range(140):
     cv2.ellipse(cf, (int(x), int(y)), (int(rng.uniform(3, 7)), int(rng.uniform(1, 3))), rng.uniform(0, 180), 0, 360, float(rng.uniform(0.5, 1)), -1, cv2.LINE_AA)
 cf = cv2.GaussianBlur(cf, (0, 0), 0.8)
 G = G*(1-cf[..., None]*0.8) + cf[..., None]*np.array([255, 214, 120], np.float32)*0.8 + glow(np.zeros_like(G), 0, 0, 1, (0, 0, 0), 0)
-save(grain(G), 'c2r2_art.png')
+save(grain(G), os.environ.get('OUT', 'c2r2_art.png'))
