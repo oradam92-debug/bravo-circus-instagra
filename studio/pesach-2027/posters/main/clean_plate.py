@@ -21,6 +21,18 @@ if cube: M[1295:1452, 95:385] = cv2.morphologyEx(M[1295:1452, 95:385], cv2.MORPH
 out = cv2.inpaint(P, M*255, 15, cv2.INPAINT_TELEA).astype(np.float32)
 soft = cv2.GaussianBlur(out, (0, 0), 9); mm = cv2.GaussianBlur(M.astype(np.float32), (0, 0), 6)[..., None]
 out = out*(1-mm) + soft*mm
+# wide soft hand-over back to the original sky so no rectangle edge shows (the spotlights fade back in)
+wide = cv2.GaussianBlur(cv2.dilate(M, np.ones((61, 61), np.uint8)).astype(np.float32), (0, 0), 28)
+wide = np.maximum(wide, M.astype(np.float32))[..., None]
+big = cv2.GaussianBlur(out, (0, 0), 22)
+fill = out*0.5 + big*0.5
+out = fill*wide + P.astype(np.float32)*(1-wide)
+# keep overall brightness of the cleared band equal to its surroundings
+ring = (cv2.dilate(M, np.ones((121, 121), np.uint8)) > 0) & (wide[..., 0] < 0.2)
+core = wide[..., 0] > 0.8
+if ring.any() and core.any():
+    gain = out[ring].mean(0)/np.maximum(out[core].mean(0), 1)
+    out = out*(1 + (np.clip(gain, 0.8, 1.4)-1)*wide)
 # put a few stars back into the cleared sky
 rng = np.random.default_rng(11)
 for _ in range(60):
