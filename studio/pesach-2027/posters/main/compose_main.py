@@ -19,7 +19,7 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
     a = cv2.GaussianBlur(cv2.erode(a, np.ones((5, 5) if gain > 1 else (3, 3), np.uint8)), (0, 0), 0.8)
     if net_top:   # the net: make the gaps between the cords transparent (local-contrast key)
         L = rgb.mean(2); n = int(hh*net_top)
-        key = np.clip((L - cv2.GaussianBlur(L, (0, 0), 6))/18 + 0.5, 0, 1)
+        key = np.clip((L - cv2.GaussianBlur(L, (0, 0), 3))/10 + 0.5, 0, 1)
         ramp = np.clip((np.arange(hh) - n*0.85)/(n*0.15), 0, 1)[:, None]      # blend back to solid below the net
         a = a*(key*(1-ramp) + ramp)
     if fade_band:   # alpha 0 above fade_band[0], full below fade_band[1] (fractions of the cutout height)
@@ -47,14 +47,14 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
         g_ = rgb.mean(2, keepdims=True); net_rows = (np.arange(hh) < 0.46*hh)[:, None, None]
         rgb = np.where(net_rows, g_*(np.array([1.14, 0.98, 0.74]) if os.environ.get('SHOW_NET') else np.array([1.05, 0.98, 0.88])), rgb)   # net: warm gold when shown
         hsv_ = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)
-        green = (rows < 0.55*hh) & (hsv_[..., 0] >= 22) & (hsv_[..., 0] <= 45) & (hsv_[..., 1] > 35)     # olive net around the wrist -> rope beige
+        green = (rows < 0.58*hh) & (hsv_[..., 0] >= 22) & (hsv_[..., 0] <= 45) & (hsv_[..., 1] > 35)     # olive net around the wrist -> rope beige
         rgb = np.where(green[..., None], g_*np.array([1.08, 0.96, 0.80]), rgb)
         hem = (rows > 0.55*hh) & (rows < 0.75*hh) & (rgb[..., 2] > rgb[..., 0])                          # bluish leftover under the hem -> warm grey
         rgb = np.where(hem[..., None], g_*np.array([1.03, 1.0, 0.95]), rgb)
         hsv2 = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)
-        olive = (rows > 0.66*hh) & (rows < 0.82*hh) & (hsv2[..., 0] >= 25) & (hsv2[..., 0] <= 50) & (hsv2[..., 1] > 30) & (hsv2[..., 2] < 175)
+        olive = (rows > 0.66*hh) & (rows < 0.90*hh) & (hsv2[..., 0] >= 25) & (hsv2[..., 0] <= 50) & (hsv2[..., 1] > 15) & (hsv2[..., 2] < 175)
         rgb = np.where(olive[..., None], g_*np.array([1.06, 1.0, 0.92]), rgb)
-        teal = (rows > 0.64*hh) & (rows < 0.80*hh) & (hsv2[..., 0] >= 75) & (hsv2[..., 0] <= 105) & (hsv2[..., 1] > 25)
+        teal = (rows > 0.64*hh) & (rows < 0.90*hh) & (hsv2[..., 0] >= 75) & (hsv2[..., 0] <= 105) & (hsv2[..., 1] > 25)
         rgb = np.where(teal[..., None], g_*np.array([1.06, 1.0, 0.92]), rgb)                           # teal cut-out leftover at the hem -> warm                          # olive leftover under the hem -> warm (recolour, never cut)
         dark = (rows < 0.62*hh) & (rows > 0.45*hh) & (rgb.mean(2) < 70)                               # hard dark hair edge: choke + feather
         a = np.where(dark, cv2.GaussianBlur(cv2.erode(a, np.ones((9, 9), np.uint8)), (0, 0), 2.0), a)
@@ -68,7 +68,7 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
         rgb = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
         a = a*np.clip(1 - (np.arange(hh)/hh - 0.86)/0.13*0.8, 0.2, 1)[:, None]                         # feet dissolve into the light
         legs = cv2.bilateralFilter(np.clip(rgb, 0, 255).astype(np.uint8), 7, 30, 7).astype(np.float32)   # calm the blotchy stockings (gentle - stronger posterised them)
-        lw = np.clip((np.arange(hh)/hh - 0.66)/0.04, 0, 1)[:, None, None]*0.45
+        lw = np.clip((np.arange(hh)/hh - 0.66)/0.04, 0, 1)[:, None, None]*0.25
         rgb = rgb*(1-lw) + legs*lw
         hue = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)[..., 0]
         band_ = ((np.arange(hh) > 0.55*hh) & (np.arange(hh) < 0.70*hh))[:, None]
