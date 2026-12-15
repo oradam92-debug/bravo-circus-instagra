@@ -11,7 +11,7 @@ K = np.array(Image.open(sys.argv[1]).convert('RGB').resize((W, H), Image.LANCZOS
 SIDE = np.array(Image.open(sys.argv[2]).convert('RGB').resize((W, H), Image.LANCZOS)).astype(np.float32)
 HERO = np.array(Image.open(sys.argv[3]).convert('RGB').resize((W, H), Image.LANCZOS)).astype(np.float32)
 # (source, centre x, centre y, half size) on the 1440x2560 plate
-FACES = [('hero', 817, 1039, 50), ('side', 273, 800, 22), ('side', 233, 1407, 22), ('side', 253, 1487, 26),
+FACES = [('side', 1220, 530, 22), ('side', 273, 800, 22), ('side', 233, 1407, 22), ('side', 253, 1487, 26),
          ('side', 513, 1520, 28), ('side', 1093, 1167, 24), ('side', 1340, 1120, 24), ('side', 1307, 1360, 26)]
 gK = cv2.cvtColor(K.astype(np.uint8), cv2.COLOR_RGB2GRAY)
 out = K.copy()

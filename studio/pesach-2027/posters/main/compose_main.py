@@ -3,7 +3,7 @@ Plate + backlit real performers coming out of the dream gate + finishing.
 usage: python3 compose_main.py plate.jpg hero.png fairy.png girl.png out.png
 Coordinates are in 1080x1920 poster px; the plate is any 9:16 size.
 """
-import sys, numpy as np, cv2
+import sys, os, numpy as np, cv2
 from PIL import Image
 plate_p, hero_p, fairy_p, girl_p, out_p = sys.argv[1:6]
 P = np.array(Image.open(plate_p).convert('RGB')).astype(np.float32)
@@ -45,7 +45,7 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
     if gain > 1 and not clean:   # old stage-photo cutout only: warm-grey net, kill the blue cut-out leftover under the skirt hem
         rows = np.arange(hh)[:, None]
         g_ = rgb.mean(2, keepdims=True); net_rows = (np.arange(hh) < 0.46*hh)[:, None, None]
-        rgb = np.where(net_rows, g_*np.array([1.05, 0.98, 0.88]), rgb)
+        rgb = np.where(net_rows, g_*(np.array([1.14, 0.98, 0.74]) if os.environ.get('SHOW_NET') else np.array([1.05, 0.98, 0.88])), rgb)   # net: warm gold when shown
         hsv_ = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)
         green = (rows < 0.55*hh) & (hsv_[..., 0] >= 22) & (hsv_[..., 0] <= 45) & (hsv_[..., 1] > 35)     # olive net around the wrist -> rope beige
         rgb = np.where(green[..., None], g_*np.array([1.08, 0.96, 0.80]), rgb)
@@ -133,7 +133,8 @@ else:
     BALL = (0.905, 0.685)
     _im = Image.open(hero_p); _bb = _im.split()[3].getbbox(); _w = (_bb[2]-_bb[0])*HERO['height']/(_bb[3]-_bb[1])
     HERO['left'] = 540 - 0.4*_w
-    Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, net_top=0.50, gain=1.02, warm=(1.0, 0.98, 1.0), fade_band=(0.47, 0.50))
+    NET = os.environ.get('SHOW_NET')            # show her full aerial net from under the ribbon down to her hand
+    Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, net_top=0.0 if NET else 0.50, gain=1.02, warm=(1.0, 0.98, 1.0), fade_band=(0.20, 0.24) if NET else (0.47, 0.50))
 # separation: a soft warm-dark halo around her silhouette so she does not melt into the light
 sep = cv2.GaussianBlur(Ah, (0, 0), 90*k); sep = sep/sep.max()*0.32          # broad soft pool, no visible ring
 P = P*(1 - sep[..., None]*np.array([0.8, 0.85, 0.95]))
@@ -143,7 +144,7 @@ rope = np.zeros_like(P); ra = np.zeros((H, W), np.float32)
 cv2.line(rope, (rx0, ry0), (rx1, ry1), (150, 118, 72), int(14*k), cv2.LINE_AA); cv2.line(ra, (rx0, ry0), (rx1, ry1), 1.0, int(14*k), cv2.LINE_AA)
 cv2.line(rope, (rx0-int(3*k), ry0), (rx1-int(3*k), ry1), (236, 208, 150), int(4*k), cv2.LINE_AA)
 ra = cv2.GaussianBlur(ra, (0, 0), 1.2)*np.clip((yy-ry1)/(80*k), 0, 1)                              # fades in under the ribbon
-if not CLEAN:
+if not CLEAN and not os.environ.get('SHOW_NET'):
     P = P*(1-ra[..., None]) + cv2.GaussianBlur(rope, (0, 0), 1.0)*ra[..., None]
 out = comp(P, Ah, Rh, rim=0.7, wrap=0.22, halo=0, pull=0.03, rim_col=(255, 196, 110))
 # contact shadows under the baked-in side artists (mimes, juggler) on the 0.95 plate
