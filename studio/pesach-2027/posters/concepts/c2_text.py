@@ -14,12 +14,12 @@ html = f'''<!doctype html><html lang="he"><head><meta charset="utf-8">
 <img class="a" src="file://{S}/up/emblem.png" style="left:427px;top:69px;width:225px">
 <img class="a" src="{LG}bravo-logo-3d-gold.png" style="left:247px;top:171px;width:585px">
 {{HEADER}}<div class="a" style="left:0;right:0;top:1560px;height:360px;background:linear-gradient(rgba(14,8,30,0),rgba(14,8,30,.6) 40%,rgba(14,8,30,.8))"></div>
-<div class="a" style="left:60px;top:1640px;width:460px;text-align:center">
- <img src="{LG}title-pesach-2027.png" style="height:60px;filter:drop-shadow(0 6px 10px rgba(10,6,30,.85))">
- <div class="sh" style="font-weight:900;font-size:38px;margin-top:8px">בכל רחבי הארץ</div></div>
-<div class="a" style="right:60px;top:1640px;width:460px;text-align:center">
- <img src="{LG}title-mofa-international.png" style="height:60px;filter:drop-shadow(0 6px 10px rgba(10,6,30,.85))">
- <div class="sh" style="font-weight:900;font-size:38px;margin-top:8px">לכל המשפחה</div></div>
+<div class="a" style="left:24px;top:1660px;width:370px;text-align:center">
+ <img src="{LG}title-pesach-2027.png" style="height:50px;filter:drop-shadow(0 6px 10px rgba(10,6,30,.85))">
+ <div class="sh" style="font-weight:900;font-size:34px;margin-top:6px">בכל רחבי הארץ</div></div>
+<div class="a" style="right:24px;top:1660px;width:370px;text-align:center">
+ <img src="{LG}title-mofa-international.png" style="height:50px;filter:drop-shadow(0 6px 10px rgba(10,6,30,.85))">
+ <div class="sh" style="font-weight:900;font-size:34px;margin-top:6px">לכל המשפחה</div></div>
 <div class="a c" style="top:1792px"><img src="file://{S}/up/kupat_orig.png" style="width:264px;height:95px;object-fit:contain;border-radius:12px;box-shadow:0 0 0 2px #e3b54a,0 8px 18px rgba(0,0,0,.5)"></div>
 </div></body></html>'''
 html = html.replace('{HEADER}', open('/home/user/bravo-circus-instagra/studio/pesach-2027/posters/concepts/header_original.html').read())
