@@ -48,7 +48,7 @@ d = np.sqrt(((xx-W*0.5)/(W*0.26))**2 + ((yy-H*0.47)/(H*0.19))**2)
 P = P + (np.clip(1-d, 0, 1)**2*14)[..., None]*np.array([1.0, 0.92, 0.75])
 
 # --- aerialist (hero), a bit smaller so the walkers fit under her
-HERO = dict(left=0, top=515, height=720)
+HERO = dict(left=0, top=518, height=650)
 _im = Image.open(hero_p); _bb = _im.split()[3].getbbox(); _w = (_bb[2]-_bb[0])*HERO['height']/(_bb[3]-_bb[1])
 HERO['left'] = 540 - 0.4*_w
 Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, top_fade=0.16)
