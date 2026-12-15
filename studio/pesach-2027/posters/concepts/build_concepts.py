@@ -79,9 +79,28 @@ m = cv2.dilate(m & dark, np.ones((15, 15), np.uint8))
 G = cv2.inpaint(np.clip(G, 0, 255).astype(np.uint8), m, 15, cv2.INPAINT_TELEA).astype(np.float32)
 G, _ = place(G, aer, 760, 830, 560)                                     # aerialist flying inside the gate light
 sil = girl.copy(); sil[..., :3] = sil[..., :3]*0.04 + np.array([16, 10, 26], np.float32)   # backlit silhouette, face not shown
-G, gb = place(G, sil, W//2, 1830, 600, rim=((255, 220, 150), 0.9), flip=True)
-# contact shadow + light spill on the floor
-yy, xx = np.mgrid[0:H, 0:W]; sh = np.exp(-(((xx-W/2)/150)**2 + ((yy-2430)/26)**2))[..., None]; G = G*(1-0.55*sh)
+sil[..., 3] = np.clip((sil[..., 3]/255 - 0.35)*3.2, 0, 1)*255                              # crisp edge (soft rembg alpha)
+_a = (sil[..., 3] > 128).astype(np.uint8); _f = _a.copy(); _h, _w = _a.shape
+cv2.floodFill(_f, np.zeros((_h+2, _w+2), np.uint8), (0, 0), 1)                         # fill holes (the ball/gap inside her)
+sil[..., 3] = np.maximum(sil[..., 3], (1 - _f)*255.0)
+GH, GT = 640, 1800
+# her long shadow toward the viewer (the light is behind her): the silhouette flipped down, stretched, blurred
+st = trim(sil)[..., 3]; st = cv2.resize(st, (round(st.shape[1]*GH/st.shape[0]), GH))[::-1, ::-1]
+st = cv2.resize(st, (st.shape[1], int(GH*0.75))); st = cv2.GaussianBlur(st, (0, 0), 6)/255
+sh = np.zeros((H, W), np.float32); y0 = GT+GH-6; h2 = min(H-y0, st.shape[0]); x0 = W//2 - st.shape[1]//2
+sh[y0:y0+h2, x0:x0+st.shape[1]] = st[:h2]*np.linspace(1, 0.35, h2)[:, None]
+G = G*(1 - 0.72*sh[..., None])
+# a soft glow of the gate light around her
+G = glow(G, W//2, GT+GH*0.35, 230, (255, 200, 120), 0.22)
+G, gb = place(G, sil, W//2, GT, GH, flip=True)
+# second, wider halo rim on hair/shoulders (back light wrapping)
+al = np.zeros((H, W), np.float32); X0, Y0, X1, Y1 = gb
+tA = trim(sil); tA = cv2.resize(tA, (X1-X0, Y1-Y0))[:, ::-1]; al[Y0:Y1, X0:X1] = tA[..., 3]/255
+halo = np.clip(cv2.GaussianBlur(al, (0, 0), 5) - al, 0, 1)*1.4*np.clip(1 - (np.arange(H)-GT)/(GH*0.8), 0, 1)[:, None]
+G = G + halo[..., None]*np.array([255, 205, 130], np.float32)*0.9
+# the glowing ball she really holds in the photo: let it shine through the silhouette
+ss = (Y1-Y0)/2480; bxp, byp = X0 + (854-385)*ss, Y0 + 668*ss
+pass  # (tried: a glowing ball through the silhouette reads as a light on her back - dropped)
 save(grain(G), 'c2_art.png')
 
 # ---------- concept 4: the whole circus in her hand ----------
