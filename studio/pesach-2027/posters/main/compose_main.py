@@ -16,7 +16,7 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
     im = im.resize((ww, hh), Image.LANCZOS)
     h = np.array(im).astype(np.float32); rgb, a = h[..., :3], h[..., 3]/255
     # matte: choke 1px + soften (no hard threshold -> no dark blobby hair edge)
-    a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
+    a = cv2.GaussianBlur(cv2.erode(a, np.ones((5, 5) if gain > 1 else (3, 3), np.uint8)), (0, 0), 0.8)
     if net_top:   # the net: make the gaps between the cords transparent (local-contrast key)
         L = rgb.mean(2); n = int(hh*net_top)
         key = np.clip((L - cv2.GaussianBlur(L, (0, 0), 6))/18 + 0.5, 0, 1)
@@ -28,7 +28,7 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
         a *= np.clip((np.arange(hh)/hh - top_fade*0.2)/top_fade, 0, 1)[:, None]
     # detail: luminance sharpen inside the body
     inner = cv2.erode((a > 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)[..., None]
-    rgb = rgb + 0.9*(rgb - cv2.GaussianBlur(rgb, (0, 0), 1.6))*inner
+    rgb = rgb + (0.4 if gain > 1 else 0.9)*(rgb - cv2.GaussianBlur(rgb, (0, 0), 1.6))*inner
     # grade: neutral-warm, calmer contrast, skin smoothing
     rgb = np.clip(rgb*np.array(warm), 0, 255); g = rgb.mean(2, keepdims=True); rgb = g+(rgb-g)*0.85
     rgb = np.clip(128+(rgb-128)*1.06, 0, 255)
@@ -39,6 +39,12 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
     smooth = cv2.bilateralFilter(rgb.astype(np.uint8), 9, 30, 7).astype(np.float32)
     rgb = rgb*(1-skin*0.5) + smooth*skin*0.5
     rgb = rgb*gain + np.random.default_rng(3).normal(0, 3.0, rgb.shape)*inner   # own grain to match plate
+    if gain > 1:   # hero only: warm-grey net, kill the blue cut-out leftover under the skirt hem
+        g_ = rgb.mean(2, keepdims=True); net_rows = (np.arange(hh) < 0.46*hh)[:, None, None]
+        rgb = np.where(net_rows, g_*np.array([1.05, 0.98, 0.88]), rgb)
+        hue = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)[..., 0]
+        band_ = ((np.arange(hh) > 0.55*hh) & (np.arange(hh) < 0.70*hh))[:, None]
+        a = np.where(band_ & (hue >= 95) & (hue <= 130), 0, a)
     x0, y0 = int(left*k), int(top*k)
     A = np.zeros((H, W), np.float32); R = np.zeros((H, W, 3), np.float32)
     ys, xs = slice(y0, y0+hh), slice(x0, x0+ww)
@@ -74,8 +80,10 @@ MZ = (1120, 1389, 46)          # centre x, y, radius on the 1440x2560 plate
 mx, my, mr = MZ; big = int(mr*1.8)
 src_ = P[my-mr:my+mr, mx-mr:mx+mr].copy()
 mz = cv2.resize(src_, (2*big, 2*big), interpolation=cv2.INTER_CUBIC)
-mm_ = np.zeros((2*big, 2*big), np.float32); cv2.circle(mm_, (big, big), big-3, 1.0, -1, cv2.LINE_AA); mm_ = cv2.GaussianBlur(mm_, (0, 0), 1.2)[..., None]
-cy_ = my-20
+mm_ = np.zeros((2*big, 2*big), np.float32); cv2.circle(mm_, (big, big), big-3, 1.0, -1, cv2.LINE_AA); mm_ = cv2.GaussianBlur(mm_, (0, 0), 2.2)[..., None]
+rimc = np.zeros((2*big, 2*big), np.float32); cv2.circle(rimc, (big, big), big-4, 1.0, 3, cv2.LINE_AA); rimc = cv2.GaussianBlur(rimc, (0, 0), 1.0)[..., None]*0.4
+mz = mz*(1-rimc) + np.array([200, 150, 90])*rimc
+cy_ = my+mr-big-4
 gd = np.sqrt((xx-mx)**2 + (yy-cy_)**2); P += (np.exp(-(gd/(big*1.25))**2)*26)[..., None]*np.array([1, 0.85, 0.55])
 sh_ = np.zeros((H, W), np.float32); cv2.circle(sh_, (mx+8, cy_+12), big, 1.0, -1, cv2.LINE_AA); sh_ = cv2.GaussianBlur(sh_, (0, 0), 10)*0.35
 P *= (1-sh_[..., None])
@@ -91,11 +99,11 @@ P = P*dim[..., None] + (1-dim[..., None])*np.array([40, 26, 70])*0.35
 HERO = dict(left=0, top=296, height=880)     # body ~23% of the poster height
 _im = Image.open(hero_p); _bb = _im.split()[3].getbbox(); _w = (_bb[2]-_bb[0])*HERO['height']/(_bb[3]-_bb[1])
 HERO['left'] = 540 - 0.4*_w
-Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, net_top=0.50, gain=1.02, warm=(0.99, 1.0, 1.04), fade_band=(0.30, 0.38))   # brighter + a touch cooler than the warm gate
+Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, net_top=0.50, gain=1.02, warm=(0.99, 1.0, 1.04), fade_band=(0.37, 0.43))   # brighter + a touch cooler than the warm gate
 # separation: a soft warm-dark halo around her silhouette so she does not melt into the light
 sep = cv2.GaussianBlur(Ah, (0, 0), 90*k); sep = sep/sep.max()*0.32          # broad soft pool, no visible ring
 P = P*(1 - sep[..., None]*np.array([0.8, 0.85, 0.95]))
-out = comp(P, Ah, Rh, rim=0.18, wrap=0.04, halo=0, pull=0.03)
+out = comp(P, Ah, Rh, rim=0.45, wrap=0.22, halo=0, pull=0.03)
 # contact shadows under the baked-in side artists (mimes, juggler) on the 0.95 plate
 for cx, fy, w in [(190, 1398, 120), (344, 1410, 120), (962, 1342, 95)]:
     out = floor_shadow(out, cx, fy, w)
@@ -129,12 +137,15 @@ out += cv2.GaussianBlur(bright, (0, 0), W*0.014)*0.10
 dv = np.sqrt(((xx-W/2)/(W/2))**2 + ((yy-H*0.45)/(H*0.62))**2)
 out *= np.clip(1.04-0.12*dv**2, 0.82, 1.0)[..., None]
 # --- festive confetti (gold, red, turquoise, pink) in the sky, away from the logo and the hero
+PERFORMERS = [(50, 740, 460, 1010), (90, 1290, 570, 1910), (1100, 490, 1350, 790), (990, 930, 1390, 1210), (1140, 1290, 1370, 1830)]   # baked-in side acts (plate px)
 rng = np.random.default_rng(5); conf = np.zeros_like(out); ca = np.zeros((H, W), np.float32)
 cols = [(255, 214, 90), (240, 60, 70), (40, 200, 200), (255, 120, 190), (255, 240, 200)]
 for _ in range(60):
     x, y = rng.uniform(0, W), rng.uniform(H*0.05, H*0.62)
     if abs(x-W/2) < W*0.32 and H*0.06 < y < H*0.21: continue      # logo area
     if abs(x-W/2) < W*0.14 and H*0.19 < y < H*0.60: continue       # hero
+    if any(x0_ <= x <= x1_ and y0_ <= y <= y1_ for x0_, y0_, x1_, y1_ in PERFORMERS): continue
+    if np.hypot(x-mx, y-cy_) < big*1.3: continue
     w_, h_ = rng.uniform(5, 13)*k, rng.uniform(3, 6)*k; ang = rng.uniform(0, 180)
     pts = cv2.boxPoints(((x, y), (w_, h_), ang)).astype(np.int32)
     c = cols[rng.integers(len(cols))]
