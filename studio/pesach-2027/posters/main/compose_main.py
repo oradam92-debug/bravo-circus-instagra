@@ -30,7 +30,9 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
     inner = cv2.erode((a > 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)[..., None]
     rgb = rgb + (0.4 if gain > 1 else 0.9)*(rgb - cv2.GaussianBlur(rgb, (0, 0), 1.6))*inner
     # grade: neutral-warm, calmer contrast, skin smoothing
-    rgb = np.clip(rgb*np.array(warm), 0, 255); g = rgb.mean(2, keepdims=True); rgb = g+(rgb-g)*0.85
+    lum_ = (rgb.mean(2, keepdims=True)/255)
+    tint = np.array([1.06, 1.0, 0.92])*(1-lum_) + np.array(warm)*lum_ if gain > 1 else np.array(warm)
+    rgb = np.clip(rgb*tint, 0, 255); g = rgb.mean(2, keepdims=True); rgb = g+(rgb-g)*0.85
     rgb = np.clip(128+(rgb-128)*1.06, 0, 255)
     if gain > 1: rgb = np.clip(128+(rgb-128)*1.12, 0, 255)          # hero-only extra contrast
     hsv = cv2.cvtColor(rgb.astype(np.uint8), cv2.COLOR_RGB2HSV)
@@ -40,8 +42,17 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
     rgb = rgb*(1-skin*0.5) + smooth*skin*0.5
     rgb = rgb*gain + np.random.default_rng(3).normal(0, 3.0, rgb.shape)*inner   # own grain to match plate
     if gain > 1:   # hero only: warm-grey net, kill the blue cut-out leftover under the skirt hem
+        rows = np.arange(hh)[:, None]
         g_ = rgb.mean(2, keepdims=True); net_rows = (np.arange(hh) < 0.46*hh)[:, None, None]
         rgb = np.where(net_rows, g_*np.array([1.05, 0.98, 0.88]), rgb)
+        hsv_ = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)
+        green = (rows < 0.55*hh) & (hsv_[..., 0] >= 22) & (hsv_[..., 0] <= 45) & (hsv_[..., 1] > 35)     # olive net around the wrist -> rope beige
+        rgb = np.where(green[..., None], g_*np.array([1.08, 0.96, 0.80]), rgb)
+        hem = (rows > 0.55*hh) & (rows < 0.75*hh) & (rgb[..., 2] > rgb[..., 0])                          # bluish leftover under the hem -> warm grey
+        rgb = np.where(hem[..., None], g_*np.array([1.03, 1.0, 0.95]), rgb)
+        legs = cv2.bilateralFilter(np.clip(rgb, 0, 255).astype(np.uint8), 7, 30, 7).astype(np.float32)   # calm the blotchy stockings
+        lw = np.clip((np.arange(hh)/hh - 0.70)/0.04, 0, 1)[:, None, None]*0.5
+        rgb = rgb*(1-lw) + legs*lw
         hue = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)[..., 0]
         band_ = ((np.arange(hh) > 0.55*hh) & (np.arange(hh) < 0.70*hh))[:, None]
         a = np.where(band_ & (hue >= 95) & (hue <= 130), 0, a)
@@ -99,7 +110,7 @@ P = P*dim[..., None] + (1-dim[..., None])*np.array([40, 26, 70])*0.35
 HERO = dict(left=0, top=296, height=880)     # body ~23% of the poster height
 _im = Image.open(hero_p); _bb = _im.split()[3].getbbox(); _w = (_bb[2]-_bb[0])*HERO['height']/(_bb[3]-_bb[1])
 HERO['left'] = 540 - 0.4*_w
-Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, net_top=0.50, gain=1.02, warm=(0.99, 1.0, 1.04), fade_band=(0.37, 0.43))   # brighter + a touch cooler than the warm gate
+Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, net_top=0.50, gain=1.02, warm=(0.99, 1.0, 1.04), fade_band=(0.42, 0.47))   # brighter + a touch cooler than the warm gate
 # separation: a soft warm-dark halo around her silhouette so she does not melt into the light
 sep = cv2.GaussianBlur(Ah, (0, 0), 90*k); sep = sep/sep.max()*0.32          # broad soft pool, no visible ring
 P = P*(1 - sep[..., None]*np.array([0.8, 0.85, 0.95]))
@@ -143,7 +154,7 @@ cols = [(255, 214, 90), (240, 60, 70), (40, 200, 200), (255, 120, 190), (255, 24
 for _ in range(60):
     x, y = rng.uniform(0, W), rng.uniform(H*0.05, H*0.62)
     if abs(x-W/2) < W*0.32 and H*0.06 < y < H*0.21: continue      # logo area
-    if abs(x-W/2) < W*0.14 and H*0.19 < y < H*0.60: continue       # hero
+    if abs(x-W/2) < W*0.20 and H*0.19 < y < H*0.66: continue       # hero
     if any(x0_ <= x <= x1_ and y0_ <= y <= y1_ for x0_, y0_, x1_, y1_ in PERFORMERS): continue
     if np.hypot(x-mx, y-cy_) < big*1.3: continue
     w_, h_ = rng.uniform(5, 13)*k, rng.uniform(3, 6)*k; ang = rng.uniform(0, 180)
