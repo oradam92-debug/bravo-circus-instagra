@@ -353,6 +353,8 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 
 function html(A, KAY_URL) {
   const img = (f) => A + 'assets/web/' + f;
+  /* responsive WebP: the JPG stays as a fallback. desk = width the photo really covers on desktop (vw) */
+  const pic = (n, widths, mob, desk) => `src="${img(n + '.jpg')}" srcset="${widths.map(w => img(n + '-' + w + '.webp') + ' ' + w + 'w').join(', ')}" sizes="(max-width:820px) ${mob}px, ${desk}vw"`;
   return `
 <header class="bar" id="bar">
  <a href="#top" aria-label="WIPARK, לראש העמוד"><img class="logo" src="${img('wipark-logo.webp')}" alt="WIPARK – פארק האקסטרים הגדול בישראל" width="900" height="345"></a>
@@ -361,7 +363,7 @@ function html(A, KAY_URL) {
 <main id="top">
 <section class="act hero" id="hero" data-span="2.6" aria-labelledby="h1">
  <div class="stage">
-  <div class="pl p-far"><img class="mv" id="pFar" src="${img('hero-ohayon-park.jpg')}" alt="פארק WIPARK בפארק יצחק אוחיון בפתח תקווה, צילום רחפן: מסלולי מכשולים ענקיים על הדשא, ומאחור קו הרקיע"></div>
+  <div class="pl p-far"><img class="mv" id="pFar" src="${img('hero-ohayon-park-1600.webp')}" alt="פארק WIPARK בפארק יצחק אוחיון בפתח תקווה, צילום רחפן: מסלולי מכשולים ענקיים על הדשא, ומאחור קו הרקיע"></div>
   <div class="pl p-haze" id="pHaze"><div class="haze"></div><div class="sweep"></div></div>
   <div class="pl p-title" id="pTitle"><div class="ht"><p class="kick">WIPARK · פארק האקסטרים הגדול בישראל</p><h1 class="d" id="h1"><span>פארק אקסטרים שלם.</span><span>מגיע לעיר שלכם.</span></h1></div></div>
   <div class="pl p-mid"><div class="pl mv" id="pMid"><img src="${A}assets/hero/mid.webp" alt="" aria-hidden="true">
@@ -398,7 +400,7 @@ function html(A, KAY_URL) {
 
 <section class="act proof" id="proof" data-span="1.5" aria-labelledby="hProof">
  <div class="stage">
-  <div class="ph" id="proofPh"><img src="${img('petah-tikva-yellow-course-drone.jpg')}" alt="המסלולים הצהובים של WIPARK והקהל בפארק אוחיון בפתח תקווה, צילום רחפן" loading="lazy"></div>
+  <div class="ph" id="proofPh"><img src="${img('petah-tikva-yellow-course-drone-1200.webp')}" alt="המסלולים הצהובים של WIPARK והקהל בפארק אוחיון בפתח תקווה, צילום רחפן" loading="lazy"></div>
   <div class="side" id="proofSide">
    <span class="tag">בשיתוף עיריית פתח תקווה</span>
    <h2 class="d" id="hProof">פתח תקווה, פארק יצחק אוחיון</h2>
@@ -418,13 +420,13 @@ function html(A, KAY_URL) {
   <h2 class="d in" id="hVen">איפה כבר היינו</h2>
   <p class="lede in">בפארקים עירוניים, בהיכלים ובאצטדיונים בכל הארץ. בחוץ בקיץ, ובמקומות מקורים בחנוכה ובחורף.</p>
   <div class="vgrid">
-   <figure class="vn v1 in"><img src="${img('venue-tlv-heichal-shlomo.jpg')}" alt="פארק WIPARK בהיכל קבוצת שלמה בתל אביב" loading="lazy"><figcaption>תל אביב, היכל קבוצת שלמה<small>כ־<span class="ltr">2,000</span> מ״ר, מקורה וממוזג</small></figcaption></figure>
-   <figure class="vn v2 in"><img src="${img('venue-rishon-beit-maccabi.jpg')}" alt="פארק WIPARK בהיכל בית מכבי בראשון לציון" loading="lazy"><figcaption>ראשון לציון, היכל בית מכבי<small>כ־<span class="ltr">1,500</span> מ״ר, כולל זירת לגו וג׳ימבורי</small></figcaption></figure>
-   <figure class="vn v3 in"><img src="${img('venue-ramat-gan-stadium.jpg')}" alt="מסלול הנינג׳ה של WIPARK באצטדיון רמת גן" loading="lazy"><figcaption>אצטדיון רמת גן<small>מסלול הנינג׳ה לאורך מסלול הריצה</small></figcaption></figure>
-   <figure class="vn v4 in"><img src="${img('venue-tlv-hangar-11.jpg')}" alt="פארק WIPARK בהאנגר 11 בנמל תל אביב" loading="lazy"><figcaption>תל אביב, האנגר 11 בנמל<small>פארק מקורה בלב הנמל</small></figcaption></figure>
-   <figure class="vn v5 in"><img src="${img('venue-holon-toto.jpg')}" alt="פארק WIPARK בהיכל הטוטו בחולון" loading="lazy"><figcaption>חולון, היכל הטוטו<small>פארק מקורה על מגרש ההיכל</small></figcaption></figure>
-   <figure class="vn v6 in"><img src="${img('venue-eilat-terminal-park.jpg')}" alt="פארק WIPARK בטרמינל פארק באילת, מול הים" loading="lazy" style="object-position:50% 72%"><figcaption>אילת, טרמינל פארק<small>פארק אקסטרים מול הים</small></figcaption></figure>
-   <figure class="vn v7 in"><img src="${img('hero-ohayon-park.jpg')}" alt="פארק WIPARK בפארק אוחיון בפתח תקווה" loading="lazy" style="object-position:50% 70%"><figcaption>פתח תקווה, פארק אוחיון<small>כ־<span class="ltr">5,000</span> מ״ר בפארק העירוני</small></figcaption></figure>
+   <figure class="vn v1 in"><img ${pic('venue-tlv-heichal-shlomo', [480, 800, 1200], 400, 64)} alt="פארק WIPARK בהיכל קבוצת שלמה בתל אביב" loading="lazy"><figcaption>תל אביב, היכל קבוצת שלמה<small>כ־<span class="ltr">2,000</span> מ״ר, מקורה וממוזג</small></figcaption></figure>
+   <figure class="vn v2 in"><img ${pic('venue-rishon-beit-maccabi', [480, 800, 1280], 260, 54)} alt="פארק WIPARK בהיכל בית מכבי בראשון לציון" loading="lazy"><figcaption>ראשון לציון, היכל בית מכבי<small>כ־<span class="ltr">1,500</span> מ״ר, כולל זירת לגו וג׳ימבורי</small></figcaption></figure>
+   <figure class="vn v3 in"><img ${pic('venue-ramat-gan-stadium', [480, 800, 1200], 260, 40)} alt="מסלול הנינג׳ה של WIPARK באצטדיון רמת גן" loading="lazy"><figcaption>אצטדיון רמת גן<small>מסלול הנינג׳ה לאורך מסלול הריצה</small></figcaption></figure>
+   <figure class="vn v4 in"><img ${pic('venue-tlv-hangar-11', [480, 800, 1200], 260, 40)} alt="פארק WIPARK בהאנגר 11 בנמל תל אביב" loading="lazy"><figcaption>תל אביב, האנגר 11 בנמל<small>פארק מקורה בלב הנמל</small></figcaption></figure>
+   <figure class="vn v5 in"><img ${pic('venue-holon-toto', [480, 800, 1200], 260, 40)} alt="פארק WIPARK בהיכל הטוטו בחולון" loading="lazy"><figcaption>חולון, היכל הטוטו<small>פארק מקורה על מגרש ההיכל</small></figcaption></figure>
+   <figure class="vn v6 in"><img ${pic('venue-eilat-terminal-park', [480, 800], 260, 40)} alt="פארק WIPARK בטרמינל פארק באילת, מול הים" loading="lazy" style="object-position:50% 72%"><figcaption>אילת, טרמינל פארק<small>פארק אקסטרים מול הים</small></figcaption></figure>
+   <figure class="vn v7 in"><img src="${img('hero-ohayon-park-1600.webp')}" alt="פארק WIPARK בפארק אוחיון בפתח תקווה" loading="lazy" style="object-position:50% 70%"><figcaption>פתח תקווה, פארק אוחיון<small>כ־<span class="ltr">5,000</span> מ״ר בפארק העירוני</small></figcaption></figure>
   </div>
   <div class="vcta"><a class="btn btn-red" href="#contact" data-jump>גם אצלכם? קבלו הצעה</a></div>
  </div>
@@ -443,14 +445,14 @@ function html(A, KAY_URL) {
     </div>
    </div>
    <div class="colr" id="colA">
-    <img src="${img('meah-meter-ninja-drone.jpg')}" alt="מסלול נינג׳ה ארוך בצורת U, מלמעלה" loading="lazy">
-    <img class="wide" src="${img('castle-punch-drone.jpg')}" alt="טירה מתנפחת ומתקן אגרוף מסתובב" loading="lazy">
-    <img src="${img('lego-toddlers-drone.jpg')}" alt="מתחם לגו וג׳ימבורי לקטנטנים" loading="lazy" style="object-position:50% 72%">
+    <img ${pic('meah-meter-ninja-drone', [480, 800, 1200], 260, 48)} alt="מסלול נינג׳ה ארוך בצורת U, מלמעלה" loading="lazy">
+    <img class="wide" ${pic('castle-punch-drone', [480, 800, 1280], 260, 39)} alt="טירה מתנפחת ומתקן אגרוף מסתובב" loading="lazy">
+    <img ${pic('lego-toddlers-drone', [480, 800, 1200], 260, 48)} alt="מתחם לגו וג׳ימבורי לקטנטנים" loading="lazy" style="object-position:50% 72%">
    </div>
    <div class="colr" id="colB">
-    <img class="wide" src="${img('double-course-drone.jpg')}" alt="מסלול מכשולים כפול באדום, שחור ולבן" loading="lazy">
-    <img src="${img('climbing-wall.jpg')}" alt="ילדה מטפסת על קיר טיפוס מתנפח בגובה 7 מטרים" loading="lazy" style="object-position:58% 50%">
-    <img class="wide" src="${img('petah-tikva-yellow-course-drone.jpg')}" alt="מסלולים צהובים ענקיים מלמעלה" loading="lazy">
+    <img class="wide" ${pic('double-course-drone', [480, 800, 1280], 260, 39)} alt="מסלול מכשולים כפול באדום, שחור ולבן" loading="lazy">
+    <img ${pic('climbing-wall', [480, 800, 1200], 260, 64)} alt="ילדה מטפסת על קיר טיפוס מתנפח בגובה 7 מטרים" loading="lazy" style="object-position:58% 50%">
+    <img class="wide" ${pic('petah-tikva-yellow-course-drone', [480, 800, 1200], 260, 39)} alt="מסלולים צהובים ענקיים מלמעלה" loading="lazy">
    </div>
   </div>
  </div>
@@ -491,7 +493,7 @@ function html(A, KAY_URL) {
    </div>
   </div>
   <div class="real" id="real" aria-hidden="true">
-   <img id="realImg" src="${img('hero-ohayon-park.jpg')}" alt="">
+   <img id="realImg" src="${img('hero-ohayon-park-1600.webp')}" alt="">
    <div class="shade"></div>
    <div class="rt" id="realTxt">
     <p class="d">זה כבר לא שרטוט.<br>זה פארק.</p>
