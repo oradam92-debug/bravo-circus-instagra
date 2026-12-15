@@ -148,7 +148,10 @@ cv2.line(rope, (rx0-int(3*k), ry0), (rx1-int(3*k), ry1), (236, 208, 150), int(4*
 ra = cv2.GaussianBlur(ra, (0, 0), 1.2)*np.clip((yy-ry1)/(80*k), 0, 1)                              # fades in under the ribbon
 if not CLEAN and not os.environ.get('SHOW_NET'):
     P = P*(1-ra[..., None]) + cv2.GaussianBlur(rope, (0, 0), 1.0)*ra[..., None]
-out = comp(P, Ah, Rh, rim=0.7, wrap=0.22, halo=0, pull=0.03, rim_col=(255, 196, 110))
+if CLEAN:   # the studio render already carries its own backlight: a gentler, less orange rim (round-11 note)
+    out = comp(P, Ah, Rh, rim=0.32, wrap=0.18, halo=0, pull=0.03, rim_col=(255, 222, 178))
+else:
+    out = comp(P, Ah, Rh, rim=0.7, wrap=0.22, halo=0, pull=0.03, rim_col=(255, 196, 110))
 # contact shadows under the baked-in side artists (mimes, juggler) on the 0.95 plate
 for cx, fy, w in [(190, 1398, 120), (344, 1410, 120), (962, 1342, 95)]:
     out = floor_shadow(out, cx, fy, w)
