@@ -38,24 +38,37 @@ def rim(img, color=(255, 236, 190), strength=0.55, width=9):
 def place(layer, x, y):
     canvas.alpha_composite(layer, (int(x), int(y)))
 
-# glow behind hero
-glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-gd = ImageDraw.Draw(glow)
-cx, cy = W * cfg['hero_cx'], H * (cfg['hero_top'] + cfg['hero_h'] * 0.45)
-rr = W * 0.30
-gd.ellipse([cx - rr, cy - rr * 1.25, cx + rr, cy + rr * 1.25], fill=(255, 244, 215, 120))
-glow = glow.filter(ImageFilter.GaussianBlur(W * 0.08))
-canvas.alpha_composite(glow)
-
 # hero
 hero = Image.open(R + 'real/hero-cut.png').convert('RGBA')
 hh = int(H * cfg['hero_h']); hw = int(hero.width * hh / hero.height)
 hero = hero.resize((hw, hh), Image.LANCZOS)
-hero = rim(grade(hero, warm=(1.03, 1.0, 0.93), lift=2, sat=1.03))
-# fade top of rope into the light
+# local contrast on hero (S-curve) so she pops
+ha = np.array(hero).astype(float); rgb = ha[..., :3] / 255.0
+rgb = np.clip(0.5 + (rgb - 0.5) * cfg.get('hero_contrast', 1.18), 0, 1) ** 1.06
+ha[..., :3] = rgb * 255; hero = Image.fromarray(ha.astype(np.uint8), 'RGBA')
+hero = rim(grade(hero, warm=(1.0, 1.0, 0.98), lift=0, sat=0.92), color=(255, 248, 225), strength=0.6, width=7)
 a = np.array(hero); fade = np.clip(np.arange(hh) / (hh * 0.18), 0, 1); a[..., 3] = (a[..., 3] * fade[:, None]).astype(np.uint8)
 hero = Image.fromarray(a, 'RGBA')
-place(hero, W * cfg['hero_cx'] - hw / 2, H * cfg['hero_top'])
+hx, hy = W * cfg['hero_cx'] - hw / 2, H * cfg['hero_top']
+# separation: darken background around the silhouette (soft dark halo) + soft drop shadow
+sil = np.zeros((H, W), np.float32)
+x0, y0 = int(hx), int(hy)
+sil[y0:y0 + hh, x0:x0 + hw] = a[..., 3] / 255.0
+halo = cv2.GaussianBlur(cv2.dilate(sil, np.ones((61, 61), np.uint8)), (0, 0), W * 0.035)
+halo = np.clip(halo * 1.4, 0, 1) * cfg.get('halo', 0.55)
+bg = np.array(canvas).astype(np.float32)
+bg[..., :3] *= (1 - halo)[..., None]
+# also tone down the brightest clouds in the doorway
+cxm, cym = W * cfg['hero_cx'], H * (cfg['hero_top'] + cfg['hero_h'] * 0.5)
+yy, xx = np.mgrid[0:H, 0:W]
+dd = np.sqrt(((xx - cxm) / (W * 0.22)) ** 2 + ((yy - cym) / (H * 0.26)) ** 2)
+burn = np.clip(1 - dd, 0, 1) ** 1.5 * cfg.get('burn', 0.28)
+bg[..., :3] *= (1 - burn)[..., None]
+canvas = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8), 'RGBA')
+shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sp = Image.new('RGBA', (hw, hh), (10, 8, 30, 170)); sp.putalpha(Image.fromarray((a[..., 3] * 0.65).astype(np.uint8)))
+shadow.alpha_composite(sp, (int(hx + W * 0.012), int(hy + H * 0.01)))
+canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(W * 0.008)))
+place(hero, hx, hy)
 
 # fairy (Ahinoam)
 fairy = Image.open(R + 'real/fairy-cut.png').convert('RGBA')
