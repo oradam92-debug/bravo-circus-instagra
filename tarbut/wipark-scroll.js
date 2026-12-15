@@ -11,7 +11,7 @@ const LEAD_EMAIL = 'bravo@bravo-group.co.il';
 const W3F_KEY = '98db2cf3-f572-4fec-94e0-1de9d41a7d80'; /* Web3Forms public access key, mail goes to LEAD_EMAIL */
 const PHONE_INTL = '972502668089';
 const SCRIPT_BASE = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
-const WA_TEXT = 'היי, ראיתי אתכם בכנס ואשמח להצעה ותוכנית העמדה. אני מ־___ (רשות), ואנחנו מתכננים אירוע ל־___ (חג/תאריך).';
+const WA_TEXT = 'היי, הגעתי מהאתר ואשמח להצעה ותוכנית העמדה. אני מ־___ (רשות), ואנחנו מתכננים אירוע ל־___ (חג/תאריך).';
 
 /* fonts must be declared on the document, not inside the shadow root */
 function injectFonts(A) {
@@ -852,7 +852,7 @@ class WiparkScroll extends HTMLElement {
     /* video on request, with sound */
     $('#vframe').addEventListener('click', function () {
       const v = document.createElement('video');
-      v.src = host.A + 'assets/web/full-video-720.mp4'; v.poster = host.A + 'assets/web/video-poster.jpg';
+      v.src = host.A + 'assets/web/' + (phone() ? 'full-video-480.mp4' : 'full-video-720.mp4'); v.poster = host.A + 'assets/web/video-poster.jpg';
       v.controls = true; v.playsInline = true; v.autoplay = true; v.setAttribute('aria-label', 'סרטון WIPARK, דקה אחת בפארק');
       v.style.cssText = 'width:100%;aspect-ratio:16/9;border-radius:24px;background:#000';
       this.replaceWith(v); v.play().catch(() => {}); v.focus();
@@ -876,7 +876,7 @@ class WiparkScroll extends HTMLElement {
       if (!mailOk(f.email.value.trim())) return bad('email', 'כתובת האימייל לא נראית תקינה. אפשר גם להשאיר את השדה ריק.');
       err.textContent = ''; $('#ok').hidden = true;
       const data = { name: f.name.value.trim(), org: f.org.value.trim(), tel: f.tel.value.trim(), email: f.email.value.trim(), when: f.when.value.trim(), area: f.area.value.trim() };
-      const lines = ['היי, ראיתי אתכם בכנס ואשמח להצעה ותוכנית העמדה.', 'שם: ' + data.name, 'רשות/ארגון: ' + data.org, 'טלפון: ' + data.tel];
+      const lines = ['היי, הגעתי מהאתר ואשמח להצעה ותוכנית העמדה.', 'שם: ' + data.name, 'רשות/ארגון: ' + data.org, 'טלפון: ' + data.tel];
       if (data.email) lines.push('אימייל: ' + data.email);
       if (data.when) lines.push('מועד: ' + data.when);
       if (data.area) lines.push('שטח: ' + data.area);
