@@ -10,7 +10,7 @@ P = np.array(Image.open(plate_p).convert('RGB')).astype(np.float32)
 H, W = P.shape[:2]; k = W / 1080
 yy, xx = np.mgrid[0:H, 0:W]
 
-def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.84, net_top=0.0, fade_band=None):
+def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.84, net_top=0.0, fade_band=None, clean=False):
     im = Image.open(path).convert('RGBA'); im = im.crop(im.split()[3].getbbox())
     hh = int(height*k); ww = int(im.width*hh/im.height)
     im = im.resize((ww, hh), Image.LANCZOS)
@@ -28,7 +28,8 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
         a *= np.clip((np.arange(hh)/hh - top_fade*0.2)/top_fade, 0, 1)[:, None]
     # detail: luminance sharpen inside the body
     inner = cv2.erode((a > 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)[..., None]
-    rgb = rgb + (0.4 if gain > 1 else 0.9)*(rgb - cv2.GaussianBlur(rgb, (0, 0), 1.6))*inner
+    if not clean:   # a clean studio render is already sharp
+        rgb = rgb + (0.4 if gain > 1 else 0.9)*(rgb - cv2.GaussianBlur(rgb, (0, 0), 1.6))*inner
     # grade: neutral-warm, calmer contrast, skin smoothing
     lum_ = (rgb.mean(2, keepdims=True)/255)
     tint = np.array([1.06, 1.0, 0.92])*(1-lum_) + np.array(warm)*lum_ if gain > 1 else np.array(warm)
@@ -41,7 +42,7 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
     smooth = cv2.bilateralFilter(rgb.astype(np.uint8), 9, 30, 7).astype(np.float32)
     rgb = rgb*(1-skin*0.5) + smooth*skin*0.5
     rgb = rgb*gain + np.random.default_rng(3).normal(0, 3.0, rgb.shape)*inner   # own grain to match plate
-    if gain > 1:   # hero only: warm-grey net, kill the blue cut-out leftover under the skirt hem
+    if gain > 1 and not clean:   # old stage-photo cutout only: warm-grey net, kill the blue cut-out leftover under the skirt hem
         rows = np.arange(hh)[:, None]
         g_ = rgb.mean(2, keepdims=True); net_rows = (np.arange(hh) < 0.46*hh)[:, None, None]
         rgb = np.where(net_rows, g_*np.array([1.05, 0.98, 0.88]), rgb)
@@ -51,12 +52,21 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
         hem = (rows > 0.55*hh) & (rows < 0.75*hh) & (rgb[..., 2] > rgb[..., 0])                          # bluish leftover under the hem -> warm grey
         rgb = np.where(hem[..., None], g_*np.array([1.03, 1.0, 0.95]), rgb)
         hsv2 = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)
-        olive = (rows > 0.70*hh) & (rows < 0.78*hh) & (hsv2[..., 0] >= 25) & (hsv2[..., 0] <= 50) & (hsv2[..., 1] > 30) & (hsv2[..., 2] < 165)
+        olive = (rows > 0.66*hh) & (rows < 0.82*hh) & (hsv2[..., 0] >= 25) & (hsv2[..., 0] <= 50) & (hsv2[..., 1] > 30) & (hsv2[..., 2] < 175)
         rgb = np.where(olive[..., None], g_*np.array([1.06, 1.0, 0.92]), rgb)                          # olive leftover under the hem -> warm (recolour, never cut)
         dark = (rows < 0.62*hh) & (rows > 0.45*hh) & (rgb.mean(2) < 70)                               # hard dark hair edge: choke + feather
-        a = np.where(dark, cv2.GaussianBlur(cv2.erode(a, np.ones((5, 5), np.uint8)), (0, 0), 2.0), a)
-        legs = cv2.bilateralFilter(np.clip(rgb, 0, 255).astype(np.uint8), 9, 45, 9).astype(np.float32)   # calm the blotchy stockings
-        lw = np.clip((np.arange(hh)/hh - 0.58)/0.04, 0, 1)[:, None, None]*0.8
+        a = np.where(dark, cv2.GaussianBlur(cv2.erode(a, np.ones((9, 9), np.uint8)), (0, 0), 2.0), a)
+        halo_ = (rows < 0.62*hh) & (rows > 0.45*hh) & (rgb.max(2) < 90) & (a < 0.98)                    # soft dark hair halo -> thinner
+        a = np.where(halo_, a*0.6, a)
+        lab = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+        hsv3 = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)
+        grn = ((hsv3[..., 0] >= 17) & (hsv3[..., 0] <= 42) & (rows > 0.48*hh)).astype(np.float32)
+        grn = cv2.GaussianBlur(grn, (0, 0), 2)
+        lab[..., 1] += 6*grn; lab[..., 2] += 4*grn                                                      # lime stage cast -> warm ivory
+        rgb = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
+        a = a*np.clip(1 - (np.arange(hh)/hh - 0.86)/0.13*0.8, 0.2, 1)[:, None]                         # feet dissolve into the light
+        legs = cv2.bilateralFilter(np.clip(rgb, 0, 255).astype(np.uint8), 7, 30, 7).astype(np.float32)   # calm the blotchy stockings (gentle - stronger posterised them)
+        lw = np.clip((np.arange(hh)/hh - 0.66)/0.04, 0, 1)[:, None, None]*0.45
         rgb = rgb*(1-lw) + legs*lw
         hue = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)[..., 0]
         band_ = ((np.arange(hh) > 0.55*hh) & (np.arange(hh) < 0.70*hh))[:, None]
@@ -67,13 +77,13 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
     A[ys, xs] = a[:H-y0, :W-x0]; R[ys, xs] = rgb[:H-y0, :W-x0]
     return A, R, (x0, y0, ww, hh)
 
-def comp(base, A, R, rim=0.75, wrap=0.32, halo=8, pull=0.1):
+def comp(base, A, R, rim=0.75, wrap=0.32, halo=8, pull=0.1, rim_col=(255, 236, 196)):
     inner = cv2.erode((A > 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
     edge = cv2.GaussianBlur(np.clip(A-inner, 0, 1), (0, 0), 1.5)
     bgb = cv2.GaussianBlur(base, (0, 0), 18)
     R = R*(1-pull) + bgb*pull                             # pull her toward the scene colour
     wr = cv2.GaussianBlur(np.clip(A-cv2.erode(A, np.ones((25, 25), np.uint8)), 0, 1), (0, 0), 5)
-    lit = R*(1-edge[..., None]*rim) + np.array([255, 236, 196])*edge[..., None]*rim
+    lit = R*(1-edge[..., None]*rim) + np.array(rim_col)*edge[..., None]*rim
     lit = lit*(1-wr[..., None]*wrap) + bgb*wr[..., None]*wrap
     out = base*(1-A[..., None]) + lit*A[..., None]
     hl = cv2.GaussianBlur(cv2.dilate(A, np.ones((15, 15), np.uint8)), (0, 0), 22)
@@ -112,14 +122,30 @@ dim = (1 - (1-spot)*0.28*band)
 P = P*dim[..., None] + (1-dim[..., None])*np.array([40, 26, 70])*0.35
 
 # --- aerialist (hero), a bit smaller so the walkers fit under her
-HERO = dict(left=0, top=296, height=880)     # body ~23% of the poster height
-_im = Image.open(hero_p); _bb = _im.split()[3].getbbox(); _w = (_bb[2]-_bb[0])*HERO['height']/(_bb[3]-_bb[1])
-HERO['left'] = 540 - 0.4*_w
-Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, net_top=0.50, gain=1.02, warm=(1.0, 0.98, 1.0), fade_band=(0.47, 0.50))   # brighter + a touch cooler than the warm gate
+import os
+CLEAN = 'kling' in os.path.basename(hero_p)       # studio re-render (Kling 2) vs. the old stage-photo cutout
+if CLEAN:
+    HERO = dict(left=403, top=386, height=790)    # same body size/position as before; real rope fades in under the ribbon
+    BALL = (0.90, 0.67)
+    Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, gain=0.98, warm=(1.0, 0.99, 0.97), fade_band=(0.20, 0.27), clean=True)
+else:
+    HERO = dict(left=0, top=296, height=880)
+    BALL = (0.905, 0.685)
+    _im = Image.open(hero_p); _bb = _im.split()[3].getbbox(); _w = (_bb[2]-_bb[0])*HERO['height']/(_bb[3]-_bb[1])
+    HERO['left'] = 540 - 0.4*_w
+    Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, net_top=0.50, gain=1.02, warm=(1.0, 0.98, 1.0), fade_band=(0.47, 0.50))
 # separation: a soft warm-dark halo around her silhouette so she does not melt into the light
 sep = cv2.GaussianBlur(Ah, (0, 0), 90*k); sep = sep/sep.max()*0.32          # broad soft pool, no visible ring
 P = P*(1 - sep[..., None]*np.array([0.8, 0.85, 0.95]))
-out = comp(P, Ah, Rh, rim=0.45, wrap=0.22, halo=0, pull=0.03)
+# golden rope from her wrist up to the arch (replaces the cut-off net stub)
+rx0, ry0 = int(hx + 0.43*hw), int(hy + 0.478*hh); rx1, ry1 = int(hx + 0.445*hw), int(760)
+rope = np.zeros_like(P); ra = np.zeros((H, W), np.float32)
+cv2.line(rope, (rx0, ry0), (rx1, ry1), (150, 118, 72), int(14*k), cv2.LINE_AA); cv2.line(ra, (rx0, ry0), (rx1, ry1), 1.0, int(14*k), cv2.LINE_AA)
+cv2.line(rope, (rx0-int(3*k), ry0), (rx1-int(3*k), ry1), (236, 208, 150), int(4*k), cv2.LINE_AA)
+ra = cv2.GaussianBlur(ra, (0, 0), 1.2)*np.clip((yy-ry1)/(80*k), 0, 1)                              # fades in under the ribbon
+if not CLEAN:
+    P = P*(1-ra[..., None]) + cv2.GaussianBlur(rope, (0, 0), 1.0)*ra[..., None]
+out = comp(P, Ah, Rh, rim=0.7, wrap=0.22, halo=0, pull=0.03, rim_col=(255, 196, 110))
 # contact shadows under the baked-in side artists (mimes, juggler) on the 0.95 plate
 for cx, fy, w in [(190, 1398, 120), (344, 1410, 120), (962, 1342, 95)]:
     out = floor_shadow(out, cx, fy, w)
@@ -134,7 +160,7 @@ if fairy_p != '-':
     out = floor_shadow(out, (fx+fw/2)/k, FLOOR, fw/k*0.8); out = comp(out, Af, Rf, rim=0.6, halo=6)
 
 # --- emissive ball in the aerialist's hand
-bx, by = hx+int(0.905*hw), hy+int(0.685*hh)
+bx, by = hx+int(BALL[0]*hw), hy+int(BALL[1]*hh)
 db = np.sqrt((xx-bx)**2 + (yy-by)**2)
 A_all = np.clip(Ah+Ag+Af, 0, 1)
 out *= (1-np.exp(-((db-30*k)/(34*k))**2)*0.30*(1-A_all))[..., None]
@@ -179,10 +205,11 @@ def paste(img, rgba, cx, top, width):
     o_ = int(6*k); img[y0+o_:y0+o_+hh_, x0:x0+int(width)] *= (1-sh[:H-y0-o_])
     img[y0:y0+hh_, x0:x0+int(width)] = img[y0:y0+hh_, x0:x0+int(width)]*(1-al) + im[..., :3]*al
     return y0+hh_
-gl = np.exp(-(((xx-W/2)/(W*0.34))**2 + ((yy-340)/(115))**2))
-out += (gl*55)[..., None]*np.array([1, 0.8, 0.45])
-paste(out, os.path.join(here, '..', '..', '..', '..', 'brand', 'logos', 'bravo-candidates', 'typo-round4', 'emblem-C.png'), W/2, 92, 300)
-paste(out, os.path.join(here, 'logo3d', 'bravo-logo-3d.png'), W/2, 228, 780)
+if not os.environ.get('NO_LOGO'):
+    gl = np.exp(-(((xx-W/2)/(W*0.34))**2 + ((yy-340)/(115))**2))
+    out += (gl*55)[..., None]*np.array([1, 0.8, 0.45])
+    paste(out, os.path.join(here, '..', '..', '..', '..', 'brand', 'logos', 'bravo-candidates', 'typo-round4', 'emblem-C.png'), W/2, 92, 300)
+    paste(out, os.path.join(here, 'logo3d', 'bravo-logo-3d.png'), W/2, 228, 780)
 gn = np.random.default_rng(7).normal(0, 3.5, (H, W))
 gn *= 1 + 0.45*np.clip((yy/H-0.78)/0.05, 0, 1)
 out += gn[..., None]
