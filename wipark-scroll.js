@@ -668,7 +668,7 @@ const W_LAYOUT = {
     { k: 'ninja', x: -55, y: 345, w: 270, h: 150 },
     { k: 'logo', x: 0, y: -75, w: 340, h: 640 }] }
 };
-const SALE_VIDEO = 'assets/home/sale-16x9.mp4', SALE_POSTER = 'assets/home/sale-16x9.jpg';
+const SALE_VIDEO = 'assets/home/sale-16x9.mp4', SALE_VIDEO_PHONE = 'assets/home/sale-480.mp4', SALE_POSTER = 'assets/home/sale-16x9.jpg';
 const HOME_WA = 'היי WIPARK, אשמח לשמוע על הפארק הבא';
 const HOME_NTF = 'היי WIPARK, אשמח לעדכון כשמכירת הכרטיסים לפארק הבא נפתחת';
 const HCSS = LOGO_CSS + `
@@ -1046,7 +1046,7 @@ function setupHome(host) {
   const stopSale = () => { saleOn = false; vs.classList.remove('on'); sale.pause(); sale.hidden = true; if (inView && !RM) loop.play().catch(() => {}); };
   on(play, 'click', () => {
     saleOn = true; loop.pause();
-    if (!sale.getAttribute('src')) { sale.poster = A + SALE_POSTER; sale.src = A + SALE_VIDEO; }
+    if (!sale.getAttribute('src')) { sale.poster = A + SALE_POSTER; sale.src = A + (innerWidth <= 820 ? SALE_VIDEO_PHONE : SALE_VIDEO); }
     sale.hidden = false; vs.classList.add('on'); sale.muted = false; sale.volume = 1;
     const pr = sale.play(); if (pr) pr.catch(() => {});
     if (vert() && touch) { try { if (sale.requestFullscreen) sale.requestFullscreen().catch(() => {}); else if (sale.webkitEnterFullscreen) sale.webkitEnterFullscreen(); } catch (x) {} }
