@@ -1,5 +1,5 @@
 """3D render of the chosen Bravo logo (logo 2: Noto Serif Hebrew Black, gold 'קרקס' + red 'בראבו').
-usage: python3 render_logo.py font.ttf out.png [samples]
+usage: python3 render_logo.py font.ttf out.png [samples] [gold]
 Transparent PNG. Hebrew is typed in visual (left-to-right) order because Blender text is LTR.
 """
 import sys, math, bpy, bmesh
@@ -54,7 +54,8 @@ def text_obj(body, x, size, face_mat, side_mat, y=0.0, depth=0.11, bevel=0.022):
     return o
 
 # visual order: left word = בראבו (red), right word = קרקס (gold)
-red = text_obj('ובארב', -1.20, 1.0, RED, RIM)
+ALL_GOLD = len(sys.argv) > 4 and sys.argv[4] == 'gold'     # owner: 'קרקס בראבו' in the same gold as 'קרקס החלומות'
+red = text_obj('ובארב', -1.20, 1.0, mat_face('gold_face2', GOLD_STOPS, -0.42, 0.42) if ALL_GOLD else RED, SIDE if ALL_GOLD else RIM)
 gold = text_obj('סקרק', 1.12, 1.0, GOLD, SIDE)
 pres = text_obj('גיצמ', 0.0, 0.30, mat_face('pres_face', GOLD_STOPS, -0.13, 0.13), SIDE, y=-0.86, depth=0.08)
 

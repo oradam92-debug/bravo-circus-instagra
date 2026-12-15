@@ -18,7 +18,7 @@ def paste(img, rgba, cx, top, width):
 gl = np.exp(-(((xx-W/2)/(W*0.34))**2 + ((yy-340)/(115))**2))
 out += (gl*40)[..., None]*np.array([1, 0.8, 0.45])
 paste(out, os.path.join(here, '..', '..', '..', '..', 'brand', 'logos', 'bravo-candidates', 'typo-round4', 'emblem-C.png'), W/2, 92, 300)
-paste(out, os.path.join(here, 'logo3d', 'bravo-logo-3d.png'), W/2, 228, 780)
+paste(out, os.path.join(here, 'logo3d', os.environ.get('LOGO', 'bravo-logo-3d-gold.png')), W/2, 228, 780)   # owner: all gold, like 'קרקס החלומות'
 out += np.random.default_rng(7).normal(0, 2.0, (H, W))[..., None]
 Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(sys.argv[2], quality=95)
 print('saved', sys.argv[2])

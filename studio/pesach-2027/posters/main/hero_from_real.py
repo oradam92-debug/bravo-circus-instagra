@@ -7,11 +7,11 @@ from PIL import Image
 W, H = 1440, 2560
 K = np.array(Image.open(sys.argv[1]).convert('RGB').resize((W, H), Image.LANCZOS)).astype(np.float32)
 R = np.array(Image.open(sys.argv[2]).convert('RGB').resize((W, H), Image.LANCZOS)).astype(np.float32)
-R = cv2.fastNlMeansDenoisingColored(np.clip(R, 0, 255).astype(np.uint8), None, 3, 3, 7, 21).astype(np.float32)   # match Kling's clean grain
-R = R + 0.6*(R - cv2.GaussianBlur(R, (0, 0), 1.2))                                                                     # a touch crisper
+R = cv2.fastNlMeansDenoisingColored(np.clip(R, 0, 255).astype(np.uint8), None, 2, 2, 5, 15).astype(np.float32)   # match Kling's clean grain
+R = R + 0.25*(R - cv2.GaussianBlur(R, (0, 0), 0.8))                                                                     # a touch crisper
 m = np.zeros((H, W), np.float32)
 cv2.rectangle(m, (450, 700), (975, 1500), 1.0, -1)        # body, ball, legs
-cv2.rectangle(m, (640, 640), (820, 700), 1.0, -1)          # net column top (up under the ribbon)
+cv2.rectangle(m, (630, 600), (830, 700), 1.0, -1)          # net column top (up under the ribbon)
 cv2.rectangle(m, (650, 640), (810, 940), 1.0, -1)          # her aerial net down to the hand
 cv2.rectangle(m, (900, 1080), (1015, 1320), 1.0, -1)        # Kling's own ball near the door
 m = cv2.GaussianBlur(m, (0, 0), 38)

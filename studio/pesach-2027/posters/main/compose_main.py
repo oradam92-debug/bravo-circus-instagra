@@ -53,7 +53,9 @@ def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.
         rgb = np.where(hem[..., None], g_*np.array([1.03, 1.0, 0.95]), rgb)
         hsv2 = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV)
         olive = (rows > 0.66*hh) & (rows < 0.82*hh) & (hsv2[..., 0] >= 25) & (hsv2[..., 0] <= 50) & (hsv2[..., 1] > 30) & (hsv2[..., 2] < 175)
-        rgb = np.where(olive[..., None], g_*np.array([1.06, 1.0, 0.92]), rgb)                          # olive leftover under the hem -> warm (recolour, never cut)
+        rgb = np.where(olive[..., None], g_*np.array([1.06, 1.0, 0.92]), rgb)
+        teal = (rows > 0.64*hh) & (rows < 0.80*hh) & (hsv2[..., 0] >= 75) & (hsv2[..., 0] <= 105) & (hsv2[..., 1] > 25)
+        rgb = np.where(teal[..., None], g_*np.array([1.06, 1.0, 0.92]), rgb)                           # teal cut-out leftover at the hem -> warm                          # olive leftover under the hem -> warm (recolour, never cut)
         dark = (rows < 0.62*hh) & (rows > 0.45*hh) & (rgb.mean(2) < 70)                               # hard dark hair edge: choke + feather
         a = np.where(dark, cv2.GaussianBlur(cv2.erode(a, np.ones((9, 9), np.uint8)), (0, 0), 2.0), a)
         halo_ = (rows < 0.62*hh) & (rows > 0.45*hh) & (rgb.max(2) < 90) & (a < 0.98)                    # soft dark hair halo -> thinner
@@ -134,7 +136,7 @@ else:
     _im = Image.open(hero_p); _bb = _im.split()[3].getbbox(); _w = (_bb[2]-_bb[0])*HERO['height']/(_bb[3]-_bb[1])
     HERO['left'] = 540 - 0.4*_w
     NET = os.environ.get('SHOW_NET')            # show her full aerial net from under the ribbon down to her hand
-    Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, net_top=0.0 if NET else 0.50, gain=1.02, warm=(1.0, 0.98, 1.0), fade_band=(0.20, 0.24) if NET else (0.47, 0.50))
+    Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, net_top=0.46 if NET else 0.50, gain=1.02, warm=(1.0, 0.98, 1.0), fade_band=(0.17, 0.19) if NET else (0.47, 0.50))
 # separation: a soft warm-dark halo around her silhouette so she does not melt into the light
 sep = cv2.GaussianBlur(Ah, (0, 0), 90*k); sep = sep/sep.max()*0.32          # broad soft pool, no visible ring
 P = P*(1 - sep[..., None]*np.array([0.8, 0.85, 0.95]))
