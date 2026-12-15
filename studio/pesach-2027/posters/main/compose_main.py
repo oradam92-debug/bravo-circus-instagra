@@ -10,28 +10,45 @@ P = np.array(Image.open(plate_p).convert('RGB')).astype(np.float32)
 H, W = P.shape[:2]; k = W / 1080
 yy, xx = np.mgrid[0:H, 0:W]
 
-def load(path, left, top, height, top_fade=0.0, warm=(1.07, 0.97, 0.86), gain=0.93):
+def load(path, left, top, height, top_fade=0.0, warm=(1.02, 0.99, 0.95), gain=0.84, net_top=0.0):
     im = Image.open(path).convert('RGBA'); im = im.crop(im.split()[3].getbbox())
     hh = int(height*k); ww = int(im.width*hh/im.height)
     im = im.resize((ww, hh), Image.LANCZOS)
     h = np.array(im).astype(np.float32); rgb, a = h[..., :3], h[..., 3]/255
-    a[a < 0.25] = 0
+    # matte: choke 1px + soften (no hard threshold -> no dark blobby hair edge)
+    a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
+    if net_top:   # the net: make the gaps between the cords transparent (local-contrast key)
+        L = rgb.mean(2); n = int(hh*net_top)
+        key = np.clip((L - cv2.GaussianBlur(L, (0, 0), 6))/18 + 0.5, 0, 1)
+        ramp = np.clip((np.arange(hh) - n*0.85)/(n*0.15), 0, 1)[:, None]      # blend back to solid below the net
+        a = a*(key*(1-ramp) + ramp)
     if top_fade:
         a *= np.clip((np.arange(hh)/hh - top_fade*0.2)/top_fade, 0, 1)[:, None]
-    rgb = rgb*np.array(warm); g = rgb.mean(2, keepdims=True); rgb = g+(rgb-g)*0.9
-    rgb = np.clip(128+(rgb-128)*1.16, 0, 255)*gain
+    # detail: luminance sharpen inside the body
+    inner = cv2.erode((a > 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)[..., None]
+    rgb = rgb + 0.6*(rgb - cv2.GaussianBlur(rgb, (0, 0), 1.2))*inner
+    # grade: neutral-warm, calmer contrast, skin smoothing
+    rgb = np.clip(rgb*np.array(warm), 0, 255); g = rgb.mean(2, keepdims=True); rgb = g+(rgb-g)*0.85
+    rgb = np.clip(128+(rgb-128)*1.06, 0, 255)
+    hsv = cv2.cvtColor(rgb.astype(np.uint8), cv2.COLOR_RGB2HSV)
+    skin = ((hsv[..., 0] >= 3) & (hsv[..., 0] <= 13) & (hsv[..., 1] > 60)).astype(np.float32)   # OpenCV hue = deg/2
+    skin = cv2.GaussianBlur(skin, (0, 0), 2)[..., None]
+    smooth = cv2.bilateralFilter(rgb.astype(np.uint8), 9, 30, 7).astype(np.float32)
+    rgb = rgb*(1-skin*0.5) + smooth*skin*0.5
+    rgb = rgb*gain + np.random.default_rng(3).normal(0, 3.0, rgb.shape)*inner   # own grain to match plate
     x0, y0 = int(left*k), int(top*k)
     A = np.zeros((H, W), np.float32); R = np.zeros((H, W, 3), np.float32)
     ys, xs = slice(y0, y0+hh), slice(x0, x0+ww)
     A[ys, xs] = a[:H-y0, :W-x0]; R[ys, xs] = rgb[:H-y0, :W-x0]
     return A, R, (x0, y0, ww, hh)
 
-def comp(base, A, R, rim=0.55, wrap=0.18, halo=8):
+def comp(base, A, R, rim=0.75, wrap=0.32, halo=8):
     inner = cv2.erode((A > 0.5).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
-    edge = cv2.GaussianBlur(np.clip(A-inner, 0, 1), (0, 0), 3.5)
+    edge = cv2.GaussianBlur(np.clip(A-inner, 0, 1), (0, 0), 2.5)
     bgb = cv2.GaussianBlur(base, (0, 0), 18)
-    wr = cv2.GaussianBlur(np.clip(A-cv2.erode(A, np.ones((25, 25), np.uint8)), 0, 1), (0, 0), 8)
-    lit = R*(1-edge[..., None]*rim) + np.array([255, 240, 205])*edge[..., None]*rim
+    R = R*0.9 + bgb*0.1                                   # pull her toward the scene colour
+    wr = cv2.GaussianBlur(np.clip(A-cv2.erode(A, np.ones((25, 25), np.uint8)), 0, 1), (0, 0), 5)
+    lit = R*(1-edge[..., None]*rim) + np.array([255, 236, 196])*edge[..., None]*rim
     lit = lit*(1-wr[..., None]*wrap) + bgb*wr[..., None]*wrap
     out = base*(1-A[..., None]) + lit*A[..., None]
     hl = cv2.GaussianBlur(cv2.dilate(A, np.ones((15, 15), np.uint8)), (0, 0), 22)
@@ -44,15 +61,18 @@ def floor_shadow(base, cx, fy, w):
     return base*(1-s[..., None])
 
 # soft back-glow in the doorway
-d = np.sqrt(((xx-W*0.5)/(W*0.26))**2 + ((yy-H*0.47)/(H*0.19))**2)
+d = np.sqrt(((xx-W*0.5)/(W*0.26))**2 + ((yy-H*0.45)/(H*0.19))**2)
 P = P + (np.clip(1-d, 0, 1)**2*14)[..., None]*np.array([1.0, 0.92, 0.75])
 
 # --- aerialist (hero), a bit smaller so the walkers fit under her
-HERO = dict(left=0, top=518, height=650)
+HERO = dict(left=0, top=498, height=620)
 _im = Image.open(hero_p); _bb = _im.split()[3].getbbox(); _w = (_bb[2]-_bb[0])*HERO['height']/(_bb[3]-_bb[1])
 HERO['left'] = 540 - 0.4*_w
-Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, top_fade=0.16)
+Ah, Rh, (hx, hy, hw, hh) = load(hero_p, **HERO, top_fade=0.16, net_top=0.50)
 out = comp(P, Ah, Rh)
+# contact shadows under the baked-in side artists (mimes, juggler) on the 0.95 plate
+for cx, fy, w in [(190, 1398, 120), (344, 1410, 120), (962, 1342, 95)]:
+    out = floor_shadow(out, cx, fy, w)
 # --- optional walkers (girl / Ahinoam); pass "-" to leave them out
 FLOOR = 1312
 Ag = np.zeros((H, W), np.float32); Af = np.zeros((H, W), np.float32)
@@ -70,14 +90,48 @@ A_all = np.clip(Ah+Ag+Af, 0, 1)
 out *= (1-np.exp(-((db-30*k)/(34*k))**2)*0.30*(1-A_all))[..., None]
 out += (np.exp(-(db/(14*k))**2)*25 + np.exp(-(db/(70*k))**2)*30)[..., None]*np.array([1, 0.95, 0.82])
 
-# --- floor: deepen bottom gently, keep the compass floor visible
-t = np.clip((yy/H-0.74)/0.10, 0, 1)
-out = out*(1-t[..., None]*0.35) + np.array([20, 18, 58])*t[..., None]*0.35
-# --- finishing: bloom, vignette, grain
+# --- floor: blend the bottom into a warm royal purple (happier than navy)
+t = np.clip((yy/H-0.74)/0.12, 0, 1)
+top_c, bot_c = np.array([92, 34, 120]), np.array([54, 20, 86])
+plum = top_c*(1-np.clip((yy/H-0.78)/0.22, 0, 1))[..., None] + bot_c*np.clip((yy/H-0.78)/0.22, 0, 1)[..., None]
+out = out*(1-t[..., None]*0.55) + plum*t[..., None]*0.55
+# --- happy grade: brighter, more colour, lighter edges
+out = 255*np.clip(out/255, 0, 1)**0.88          # lift shadows + mids, keep highlights
+gm = out.mean(2, keepdims=True); out = gm + (out-gm)*1.18
 bright = np.clip((out-215)*1.8, 0, 255)
 out += cv2.GaussianBlur(bright, (0, 0), W*0.014)*0.18
 dv = np.sqrt(((xx-W/2)/(W/2))**2 + ((yy-H*0.45)/(H*0.62))**2)
-out *= np.clip(1.06-0.26*dv**2, 0.62, 1.0)[..., None]
-out += np.random.default_rng(7).normal(0, 2.6, out.shape)
+out *= np.clip(1.04-0.12*dv**2, 0.82, 1.0)[..., None]
+# --- festive confetti (gold, red, turquoise, pink) in the sky, away from the logo and the hero
+rng = np.random.default_rng(5); conf = np.zeros_like(out); ca = np.zeros((H, W), np.float32)
+cols = [(255, 214, 90), (240, 60, 70), (40, 200, 200), (255, 120, 190), (255, 240, 200)]
+for _ in range(120):
+    x, y = rng.uniform(0, W), rng.uniform(H*0.05, H*0.62)
+    if abs(x-W/2) < W*0.32 and H*0.06 < y < H*0.21: continue      # logo area
+    if abs(x-W/2) < W*0.14 and H*0.19 < y < H*0.60: continue       # hero
+    w_, h_ = rng.uniform(5, 13)*k, rng.uniform(3, 6)*k; ang = rng.uniform(0, 180)
+    pts = cv2.boxPoints(((x, y), (w_, h_), ang)).astype(np.int32)
+    c = cols[rng.integers(len(cols))]
+    cv2.fillPoly(conf, [pts], c, cv2.LINE_AA); cv2.fillPoly(ca, [pts], 1.0, cv2.LINE_AA)
+ca = cv2.GaussianBlur(ca, (0, 0), 0.7)[..., None]*0.9; conf = cv2.GaussianBlur(conf, (0, 0), 0.7)
+out = out*(1-ca) + conf*ca
+# --- logo: compass emblem + 3D wordmark (Blender render, logo3d/), warm glow behind
+import os
+here = os.path.dirname(os.path.abspath(__file__))
+def paste(img, rgba, cx, top, width):
+    im = Image.open(rgba).convert('RGBA'); im = im.crop(im.split()[3].getbbox())
+    hh_ = int(im.height*width/im.width); im = np.array(im.resize((int(width), hh_), Image.LANCZOS)).astype(np.float32)
+    x0, y0 = int(cx-width/2), int(top); al = im[..., 3:]/255
+    sh = cv2.GaussianBlur(im[..., 3]/255, (0, 0), 9)[..., None]*0.55          # soft drop shadow
+    img[y0+10:y0+10+hh_, x0:x0+int(width)] *= (1-sh[:H-y0-10])
+    img[y0:y0+hh_, x0:x0+int(width)] = img[y0:y0+hh_, x0:x0+int(width)]*(1-al) + im[..., :3]*al
+    return y0+hh_
+gl = np.exp(-(((xx-W/2)/(W*0.34))**2 + ((yy-340)/(115))**2))
+out += (gl*38)[..., None]*np.array([1, 0.8, 0.45])
+paste(out, os.path.join(here, '..', '..', '..', '..', 'brand', 'logos', 'bravo-candidates', 'typo-round4', 'emblem-C.png'), W/2, 92, 300)
+paste(out, os.path.join(here, 'logo3d', 'bravo-logo-3d.png'), W/2, 228, 780)
+gn = np.random.default_rng(7).normal(0, 3.5, (H, W))
+gn *= 1 + 0.45*np.clip((yy/H-0.78)/0.05, 0, 1)
+out += gn[..., None]
 Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(out_p)
 print('saved', out_p, (W, H), 'hero', hx/k, hy/k, hw/k, hh/k, 'ball', bx/k, by/k)
