@@ -71,25 +71,6 @@ if not os.environ.get('NO_AER'):     # (with the silks render, the artist is alr
     tA = trim(aer); sA = AH/tA.shape[0]
     bx, by = ab[0] + 0.90*tA.shape[1]*sA, ab[1] + 0.67*AH
     G = glow(G, bx, by, 22, (255, 250, 230), 0.9); G = glow(G, bx, by, 70, (255, 214, 150), 0.45); G = glow(G, bx, by, 160, (255, 200, 120), 0.15)
-# girl: smaller and younger-reading, crisp silhouette, contact + long shadow, back-light halo
-sil = girl.copy()
-a = cv2.GaussianBlur(sil[..., 3], (0, 0), 2.2)/255; a = np.clip((a - 0.45)*4, 0, 1)
-_f = (a > 0.5).astype(np.uint8).copy(); h_, w_ = _f.shape
-cv2.floodFill(_f, np.zeros((h_+2, w_+2), np.uint8), (0, 0), 1); a = np.maximum(a, 1 - _f)
-sil[..., 3] = a*255; sil[..., :3] = np.array([14, 9, 24], np.float32)
-GH, GT = 560, 1760
-st = trim(sil)[..., 3]; st = cv2.resize(st, (round(st.shape[1]*GH/st.shape[0]), GH))[::-1, ::-1]
-st = cv2.resize(st, (st.shape[1], int(GH*0.8))); st = cv2.GaussianBlur(st, (0, 0), 7)/255
-sh = np.zeros((H, W), np.float32); y0 = GT+GH-8; h2 = min(H-y0, st.shape[0]); x0 = W//2 - st.shape[1]//2
-sh[y0:y0+h2, x0:x0+st.shape[1]] = st[:h2]*np.linspace(0.9, 0.3, h2)[:, None]
-yy, xg = np.mgrid[0:H, 0:W]; sh = np.maximum(sh, 0.8*np.exp(-(((xg-W/2)/95)**2 + ((yy-(GT+GH-4))/14)**2)))
-G = G*(1 - 0.7*sh[..., None])
-G = glow(G, W//2, GT+GH*0.35, 220, (255, 205, 130), 0.22)
-G, gb = place(G, sil, W//2, GT, GH, flip=True)
-al = np.zeros((H, W), np.float32); X0, Y0, X1, Y1 = gb
-tS = trim(sil); tS = cv2.resize(tS, (X1-X0, Y1-Y0))[:, ::-1]; al[Y0:Y1, X0:X1] = tS[..., 3]/255
-halo = np.clip(cv2.GaussianBlur(al, (0, 0), 4) - al, 0, 1)*1.5*np.clip(1 - (np.arange(H)-GT)/(GH*0.85), 0.15, 1)[:, None]
-G = G + halo[..., None]*np.array([255, 210, 140], np.float32)
 # golden confetti drifting out of the gate toward her
 rng = np.random.default_rng(11); cf = np.zeros((H, W), np.float32)
 for _ in range(140):
@@ -97,4 +78,31 @@ for _ in range(140):
     cv2.ellipse(cf, (int(x), int(y)), (int(rng.uniform(3, 7)), int(rng.uniform(1, 3))), rng.uniform(0, 180), 0, 360, float(rng.uniform(0.5, 1)), -1, cv2.LINE_AA)
 cf = cv2.GaussianBlur(cf, (0, 0), 0.8)
 G = G*(1-cf[..., None]*0.8) + cf[..., None]*np.array([255, 214, 120], np.float32)*0.8 + glow(np.zeros_like(G), 0, 0, 1, (0, 0, 0), 0)
+# girl: smaller and younger-reading, crisp silhouette, contact + long shadow, back-light halo
+sil = girl.copy()
+a = cv2.GaussianBlur(sil[..., 3], (0, 0), 2.2)/255; a = np.clip((a - 0.45)*4, 0, 1)
+_f = (a > 0.5).astype(np.uint8).copy(); h_, w_ = _f.shape
+cv2.floodFill(_f, np.zeros((h_+2, w_+2), np.uint8), (0, 0), 1); a = np.maximum(a, 1 - _f)
+# close interior gaps (the gold book/ball corner showed through) and smooth the feet
+cl = cv2.morphologyEx((a > 0.5).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((35, 35), np.uint8))
+inner = cv2.erode(cl, np.ones((9, 9), np.uint8)).astype(np.float32)
+a = np.maximum(a, inner)
+fy = int(0.93*a.shape[0]); foot = cv2.morphologyEx((a[fy:] > 0.5).astype(np.uint8), cv2.MORPH_OPEN, np.ones((21, 21), np.uint8))
+a[fy:] = cv2.GaussianBlur(foot.astype(np.float32), (0, 0), 3)
+n, lab, st, _ = cv2.connectedComponentsWithStats((a > 0.3).astype(np.uint8))
+big = 1 + np.argmax(st[1:, cv2.CC_STAT_AREA]); a = a*(lab == big)
+sil[..., 3] = a*255; sil[..., :3] = np.array([14, 9, 24], np.float32)
+GH, GT = 520, 1640
+st = trim(sil)[..., 3]; st = cv2.resize(st, (round(st.shape[1]*GH/st.shape[0]), GH))[::-1, ::-1]
+st = cv2.resize(st, (st.shape[1], int(GH*0.8))); st = cv2.GaussianBlur(st, (0, 0), 7)/255
+sh = np.zeros((H, W), np.float32); y0 = GT+GH-14; h2 = min(H-y0, st.shape[0]); x0 = W//2 - st.shape[1]//2
+sh[y0:y0+h2, x0:x0+st.shape[1]] = st[:h2]*np.linspace(0.9, 0.3, h2)[:, None]
+yy, xg = np.mgrid[0:H, 0:W]; sh = np.maximum(sh, 0.8*np.exp(-(((xg-W/2)/95)**2 + ((yy-(GT+GH-10))/12)**2)))
+G = G*(1 - 0.7*sh[..., None])
+G = glow(G, W//2, GT+GH*0.35, 220, (255, 205, 130), 0.22)
+G, gb = place(G, sil, W//2, GT, GH, flip=True)
+al = np.zeros((H, W), np.float32); X0, Y0, X1, Y1 = gb
+tS = trim(sil); tS = cv2.resize(tS, (X1-X0, Y1-Y0))[:, ::-1]; al[Y0:Y1, X0:X1] = tS[..., 3]/255
+halo = np.clip(cv2.GaussianBlur(al, (0, 0), 5) - al, 0, 1)*1.8*(np.clip(1 - (np.arange(H)-GT)/(GH*0.75), 0, 1)**1.6)[:, None]
+G = G + halo[..., None]*np.array([255, 210, 140], np.float32)
 save(grain(G), os.environ.get('OUT', 'c2r2_art.png'))
