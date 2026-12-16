@@ -17,7 +17,7 @@
 html,body{margin:0;background:#070B22;color:#F4F6FC;font-family:Heebo,Arial,sans-serif;font-size:18px;line-height:1.7}
 a{color:#fff;font-weight:800;text-underline-offset:3px}
 a:focus-visible{outline:3px solid #F5576B;outline-offset:3px;border-radius:4px}
-.skip{position:absolute;right:12px;top:-60px;background:#fff;color:#070B22;padding:10px 16px;border-radius:8px;z-index:10}
+.skip{position:absolute;right:70px;top:-60px;background:#fff;color:#070B22;padding:10px 16px;border-radius:8px;z-index:10}
 .skip:focus{top:12px}
 header{background:#101A44;padding:28px 70px 24px 20px;border-bottom:4px solid #DE0E2C}
 header .in,main{max-width:820px;margin:0 auto}
@@ -33,6 +33,12 @@ li{margin:4px 0}
 .card p{margin:4px 0}
 .ltr{direction:ltr;unicode-bidi:embed}
 footer{border-top:1px solid rgba(195,202,230,.14);padding:24px 20px;text-align:center;color:#C3CAE6}
+/* narrow screens: a solid strip behind the fixed menu button, so it never covers text while scrolling */
+@media screen and (max-width:900px){
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top))}
+body::before{content:"";display:block;position:sticky;top:0;z-index:5;height:calc(66px + env(safe-area-inset-top));margin-bottom:calc(-66px - env(safe-area-inset-top));background:#101A44}
+header{position:relative;z-index:6}
+}
 </style>
 <link rel="canonical" href="https://www.wipark.co.il/negishut/">
 <meta property="og:type" content="website">
