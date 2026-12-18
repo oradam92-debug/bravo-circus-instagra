@@ -70,7 +70,7 @@ def cmd_plan(cfg: Config, args) -> None:
     fresh = [f for f in media if f.name not in used]
     pool = ([] if ai else (fresh + [f for f in media if f.name in used]))[:12]
 
-    recent = [p["caption"] for p in reversed(queue) if p.get("status") == "published"]
+    recent = [p["caption"] for p in reversed(queue) if p.get("status") == "published" and p.get("caption")]
     upcoming = sorted(d for d in planned_dates if d >= today.isoformat())
     posts = brain(cfg).plan_posts(pool, today.isoformat(), args.days, recent,
                                   os.getenv("WEEKLY_BRIEF", ""), ai_images=ai, skip_dates=upcoming,
