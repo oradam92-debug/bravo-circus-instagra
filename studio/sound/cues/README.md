@@ -64,3 +64,4 @@
 | C39 | מיתרים חגיגיים – נר 8 | strings16 | G מז׳ור | 140 | 15.24 | 10.44 | `media/incoming/2026-12-11_candle-night-8-m2.mp4` |
 | C40 | מרימבה שבת | marimba | D מז׳ור | 140 | 6.00 |  | `media/incoming/2026-12-12-08-story-v3-m2.mp4` |
 | C41 | פאנק סיכום | funk | A מז׳ור | 140 | 21.12 | 17.12 | `media/incoming/2026-12-12-0830-recap-m2.mp4` |
+| C60 | מדריך שקט | silent-film (honky-tonk + pizz) | F מז׳ור | 133.3 | 7.20 |  | `media/incoming/2026-12-23_tt-silent-tutorial.mp4` |
