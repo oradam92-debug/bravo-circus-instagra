@@ -1,0 +1,74 @@
+הודעה לקלוד דואט – העלאת קבצי פוסטר פסח 2027 לדרייב
+
+שלום, אני ישראל מקרקס בראבו. בבקשה תעלה לגוגל דרייב שלי את קבצי הפוסטר של פסח 2027 בגדלים של קופת תל אביב.
+
+לאן להעלות:
+לתיקייה "פוסטר פסח 2027 – גרסה סופית וגדלים לקופת תל אביב". היא נמצאת בתוך התיקייה "קרקס בראבו פסח 2027".
+קישור לתיקייה: https://drive.google.com/drive/folders/1iIut_-btOYKM70lvaoc8J2ZCMT7Y4TBU
+
+הוראות:
+1. תוריד כל קובץ מהקישורים שלמטה ותעלה אותו לתיקייה בדיוק כמו שהוא. לא לשנות שמות, לא לדחוס ולא להקטין.
+2. בלי קובץ ZIP. כל קובץ מועלה בנפרד, כדי שאורנית מקופת תל אביב תוכל להוריד כל אחד לבד.
+3. בסוף תבדוק שיש בתיקייה 27 קבצים, ושגודל כל קובץ זהה למקור.
+4. אל תשתף את התיקייה עם אף אחד. אני אשלח את הקישור לאורנית בעצמי.
+5. תחזיר לי את הקישור לתיקייה, ואם אפשר גם קישור לכל קובץ.
+
+הקבצים (27):
+- 00_overview.pdf
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/00_overview.pdf
+- 00_poster-master-3393x4800.jpg
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/00_poster-master-3393x4800.jpg
+- 01_show-image-full.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/01_show-image-full.png
+- 02_show-image-no-text.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/02_show-image-no-text.png
+- 03_content-desktop.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/03_content-desktop.png
+- 04_content-mobile.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/04_content-mobile.png
+- 05_slider.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/05_slider.png
+- 06_content-desktop-mobile.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/06_content-desktop-mobile.png
+- 07_kupat-card.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/07_kupat-card.png
+- 08_newsletter.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/08_newsletter.png
+- 09_instagram-story.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/09_instagram-story.png
+- 10_facebook-post.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/10_facebook-post.png
+- 11_poalim-wonder.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/11_poalim-wonder.png
+- 12_amex-1.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/12_amex-1.png
+- 13_amex-2.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/13_amex-2.png
+- 14_hanosea-1.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/14_hanosea-1.png
+- 15_hanosea-2.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/15_hanosea-2.png
+- 16_isracard.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/16_isracard.png
+- 17_max.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/17_max.png
+- 18_cal.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/18_cal.png
+- 19_histadrut-morim.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/19_histadrut-morim.png
+- 20_haver.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/20_haver.png
+- 21_dolce-vita.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/21_dolce-vita.png
+- 22_leumi-bonus.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/22_leumi-bonus.png
+- 23_visa.png
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/23_visa.png
+- README.txt
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/README.txt
+- sheet.jpg
+  https://raw.githubusercontent.com/oradam92-debug/bravo-circus-instagra/main/media/kupat-tlv-pesach-2027-final/sheet.jpg
+
+הערות:
+- 18 ו-23 הם אותו קובץ באותו גודל (573x492). אלה שני ערוצים שונים, אז צריך להעלות את שניהם.
+- 07, 19 ו-20 כוללים רק את הלוגו של קרקס החלומות, בלי כיתוב. זה מכוון.
